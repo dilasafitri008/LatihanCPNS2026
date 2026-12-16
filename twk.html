@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Simulasi CAT &amp; Latihan Soal TWK CPNS 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-container: #e4eef2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae9;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-container: #e4f2eb;
+      --warning: #8a5700;
+      --warning-container: #fdf3dc;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Portal Navigation */
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-back:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .module-nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-right: var(--space-xs);
+    }
+    .mod-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 56px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mod-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .mod-link.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Dossier Header & Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 72ch;
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Configuration Bar */
+    .config-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .config-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .select-input, .number-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      padding-right: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .number-input {
+      padding-right: var(--space-sm);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--control-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.25rem;
+    }
+
+    /* Main CAT Workspace: Asymmetric 2fr + 1fr */
+    .cat-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .cat-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .q-index-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .chip-tag--source {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .chip-tag--flag {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .question-stem {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .option-btn {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.is-selected {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-text {
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+    .option-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding-top: 6px;
+    }
+
+    /* Deep Explanation Box */
+    .explanation-box {
+      background: var(--surface-container);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explanation-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+    }
+    .verdict-pill--pass {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .verdict-pill--fail {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .explanation-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Sidebar Navigator */
+    .cat-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timer-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .timer-readout.is-warning { color: var(--warning); }
+    .timer-readout.is-critical { color: var(--error); }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .stat-mini-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+    }
+    .stat-mini {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+    }
+    .stat-mini-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+    .stat-mini-lbl {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .nav-map-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-node {
+      min-height: 44px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-node:hover { border-color: var(--outline); }
+    .q-node.is-answered {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .q-node.is-flagged {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+    .q-node.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .q-node.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .q-node.is-current {
+      box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid var(--control-border);
+      display: inline-block;
+    }
+    .swatch-empty { background: var(--surface-container-low); }
+    .swatch-answered { background: var(--secondary); border-color: var(--secondary); }
+    .swatch-flagged { background: var(--primary-container); border-color: var(--tertiary); }
+    .swatch-correct { background: var(--positive); border-color: var(--positive); }
+    .swatch-wrong { background: var(--error); border-color: var(--error); }
+
+    /* Evaluation Results Section */
+    .results-panel {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .results-panel[hidden] { display: none; }
+
+    .result-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+    }
+
+    .score-summary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .big-score {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .big-score-denom {
+      font-size: 1.25rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .pillar-breakdown-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pillar-bar-row {
+      display: grid;
+      gap: 4px;
+    }
+    .pillar-bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .pillar-bar-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .pillar-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .pillar-fill {
+      height: 100%;
+      border-radius: var(--badge-radius);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .fill-good { background: var(--positive); }
+    .fill-mid { background: var(--data-2); }
+    .fill-low { background: var(--error); }
+
+    /* SKD + SKB Score Integration Calculator */
+    .calc-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .calc-outputs {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .calc-formula {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Full Review List */
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item--correct { border-left: 4px solid var(--positive); }
+    .review-item--wrong { border-left: 4px solid var(--error); }
+    .review-item--blank { border-left: 4px solid var(--data-context); }
+
+    /* Reference Kisi-Kisi Section */
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subhead {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 70ch;
+    }
+
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .kisi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kisi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .kisi-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .kisi-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .cat-workspace,
+      .result-hero-grid,
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .cat-stage,
+      .figure-card,
+      .config-panel,
+      .calc-card {
+        padding: var(--space-md);
+      }
+      .q-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Navigasi Portal & Modul -->
+    <nav class="portal-nav" aria-label="Navigasi modul latihan CPNS">
+      <a href="index.html" class="nav-back">
+        <i data-lucide="arrow-left" aria-hidden="true" width="16" height="16"></i>
+        <span>Kembali ke Beranda (index.html)</span>
+      </a>
+      <div class="module-nav">
+        <span class="module-nav-label">Modul Seleksi:</span>
+        <a href="twk.html" class="mod-link is-active" aria-current="page">TWK</a>
+        <a href="tiu.html" class="mod-link">TIU</a>
+        <a href="tkp.html" class="mod-link">TKP</a>
+        <a href="skb.html" class="mod-link">SKB</a>
+      </div>
+    </nav>
+
+    <!-- Header Dossier -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">MODUL 01 · TWK</span>
+        <span class="dossier-meta">CAT BKN SKD 2026 · PERMENPANRB 18/2026 &amp; KEPMENPANRB 674/2026</span>
+      </div>
+      <h1 class="page-title">Latihan Soal &amp; Simulasi CAT Tes Wawasan Kebangsaan (TWK)</h1>
+      <p class="standfirst">
+        Uji penguasaan 30 butir soal terkurasi lintas 5 pilar kebangsaan lengkap dengan simulasi CAT ber-timer, perhitungan skor otomatis terhadap ambang batas resmi, serta kunci jawaban dan pembahasan mendalam.
+      </p>
+    </header>
+
+    <!-- Metrik Utama Resmi TWK -->
+    <section aria-label="Ringkasan ketentuan resmi TWK">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Jumlah Butir Soal</span>
+          <div class="figure-value">30 Soal</div>
+          <div class="figure-sub">Porsi dari total 110 soal SKD</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Skor Maksimal TWK</span>
+          <div class="figure-value">150 Poin</div>
+          <div class="figure-sub">Benar +5 · Salah atau kosong 0</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Ambang Batas Umum</span>
+          <div class="figure-value">65 Poin</div>
+          <div class="figure-sub">Minimal 13 soal benar wajib lulus</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Proporsi Durasi CAT</span>
+          <div class="figure-value">27 Menit</div>
+          <div class="figure-sub">Dari 100 menit total CAT SKD</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Konfigurasi Simulasi -->
+    <section class="config-panel" aria-label="Pengaturan simulasi dan mode belajar">
+      <div class="config-controls">
+        <div class="field-group">
+          <label for="select-mode" class="field-label">Mode Latihan</label>
+          <select id="select-mode" class="select-input" onchange="applyConfig()">
+            <option value="cat">Simulasi CAT (Pembahasan di Akhir)</option>
+            <option value="study">Mode Belajar (Pembahasan Langsung)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="select-topic" class="field-label">Filter Paket Soal</label>
+          <select id="select-topic" class="select-input" onchange="applyConfig()">
+            <option value="all">Paket Lengkap CAT (30 Soal)</option>
+            <option value="Pancasila">Pilar Pancasila (6 Soal)</option>
+            <option value="UUD 1945">UUD 1945 &amp; Ketatanegaraan (8 Soal)</option>
+            <option value="NKRI &amp; Sejarah">NKRI &amp; Sejarah Perjuangan (8 Soal)</option>
+            <option value="Bhinneka Tunggal Ika">Bhinneka Tunggal Ika (4 Soal)</option>
+            <option value="Nasionalisme &amp; Integritas">Nasionalisme, Integritas &amp; Bela Negara (4 Soal)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="select-duration" class="field-label">Pengaturan Timer</label>
+          <select id="select-duration" class="select-input" onchange="applyConfig()">
+            <option value="1620">27 Menit — Proporsi Resmi CAT</option>
+            <option value="2400">40 Menit — Latihan Teliti</option>
+            <option value="0">Tanpa Batas Waktu</option>
+          </select>
+        </div>
+        <div class="action-row">
+          <button type="button" id="btn-reset-quiz" class="btn btn-secondary" onclick="handleResetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            <span>Reset Latihan</span>
+          </button>
+        </div>
+      </div>
+      <div id="config-status" class="inline-notice" aria-live="polite"></div>
+    </section>
+
+    <!-- Panel Hasil Evaluasi Otomatis (muncul setelah selesai) -->
+    <section id="results-section" class="results-panel" hidden aria-label="Hasil evaluasi dan analisis skor TWK">
+      <div class="dossier-bar">
+        <span class="dossier-pill">LAPORAN HASIL</span>
+        <span class="dossier-meta">EVALUASI OTOMATIS · AMBANG BATAS KEPMENPANRB 674/2026</span>
+      </div>
+
+      <div class="result-hero-grid">
+        <div class="score-summary-card">
+          <div>
+            <span class="figure-label">Skor Akhir TWK Anda</span>
+            <div class="big-score">
+              <span id="res-score">0</span>
+              <span class="big-score-denom">/ <span id="res-max-score">150</span></span>
+            </div>
+          </div>
+          <div id="res-verdict-box"></div>
+          <div class="stat-mini-row">
+            <div class="stat-mini">
+              <span id="res-correct" class="stat-mini-val">0</span>
+              <span class="stat-mini-lbl">Benar (+5)</span>
+            </div>
+            <div class="stat-mini">
+              <span id="res-wrong" class="stat-mini-val">0</span>
+              <span class="stat-mini-lbl">Salah (0)</span>
+            </div>
+            <div class="stat-mini">
+              <span id="res-blank" class="stat-mini-val">0</span>
+              <span class="stat-mini-lbl">Kosong (0)</span>
+            </div>
+          </div>
+          <div class="figure-sub" id="res-meta-time"></div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="restartSamePacket()">
+              <i data-lucide="play" aria-hidden="true" width="16" height="16"></i>
+              <span>Ulangi Simulasi</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportResultsText()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              <span>Unduh Ringkasan (.txt)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pillar-breakdown-card">
+          <div>
+            <span class="figure-label">Pemetaan Penguasaan 5 Pilar TWK</span>
+            <h2 class="section-heading">Akurasi per Topik Kisi-Kisi</h2>
+          </div>
+          <div id="pillar-bars"></div>
+          <div id="pillar-advice" class="inline-notice"></div>
+        </div>
+      </div>
+
+      <!-- Kalkulator Proyeksi SKD + SKB -->
+      <div class="calc-card">
+        <div>
+          <span class="figure-label">Simulasi Integrasi Nilai Akhir CPNS (40% SKD + 60% SKB)</span>
+          <h2 class="section-heading">Proyeksi Kelulusan SKD Total &amp; Nilai Akhir</h2>
+          <p class="section-subhead">
+            Skor TWK hasil latihan Anda otomatis dimuat. Sesuaikan perkiraan skor TIU, TKP, dan SKB untuk menguji ketercapaian nilai ambang batas serentak dan proyeksi skor akhir PermenPANRB 18/2026.
+          </p>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="field-group">
+              <label for="input-twk" class="field-label">Skor TWK (Maks 150 · PG Umum 65)</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-twk" min="0" max="150" step="5" value="0" oninput="syncTwkFromSlider(this.value)">
+                <input type="number" id="input-twk" class="number-input" min="0" max="150" step="5" value="0" oninput="syncTwkFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="input-tiu" class="field-label">Proyeksi TIU (Maks 175 · PG Umum 80)</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-tiu" min="0" max="175" step="5" value="105" oninput="syncTiuFromSlider(this.value)">
+                <input type="number" id="input-tiu" class="number-input" min="0" max="175" step="5" value="105" oninput="syncTiuFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="input-tkp" class="field-label">Proyeksi TKP (Maks 225 · PG Umum 166)</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-tkp" min="0" max="225" step="1" value="185" oninput="syncTkpFromSlider(this.value)">
+                <input type="number" id="input-tkp" class="number-input" min="0" max="225" step="1" value="185" oninput="syncTkpFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="input-skb" class="field-label">Proyeksi SKB CAT (Maks 500 · Bobot 60%)</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-skb" min="0" max="500" step="5" value="350" oninput="syncSkbFromSlider(this.value)">
+                <input type="number" id="input-skb" class="number-input" min="0" max="500" step="5" value="350" oninput="syncSkbFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-outputs">
+            <div>
+              <span class="figure-label">Total Skor SKD (Skala 550)</span>
+              <div class="figure-value"><span id="calc-skd-total">0</span> / 550</div>
+              <div id="calc-pg-status" class="figure-sub"></div>
+            </div>
+            <div>
+              <span class="figure-label">Proyeksi Nilai Akhir Integrasi (Skala 100)</span>
+              <div class="figure-value" id="calc-final-score">0.00</div>
+              <div id="calc-breakdown" class="calc-formula"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pembahasan Lengkap Semua Soal -->
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">PEMBAHASAN LENGKAP</span>
+          <span class="dossier-meta">KUNCI JAWABAN &amp; ANALISIS PENGECOH PER BUTIR SOAL</span>
+        </div>
+        <div class="action-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-primary" id="rev-filter-all" onclick="setReviewFilter('all')">Semua Soal</button>
+          <button type="button" class="btn btn-secondary" id="rev-filter-wrong" onclick="setReviewFilter('wrong')">Salah &amp; Kosong</button>
+          <button type="button" class="btn btn-secondary" id="rev-filter-correct" onclick="setReviewFilter('correct')">Jawaban Benar</button>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- Workspace Utama Simulasi CAT -->
+    <section id="cat-workspace" class="cat-workspace" aria-label="Area pengerjaan soal TWK">
+      <div class="cat-stage">
+        <div class="question-meta-bar">
+          <span id="q-index-label" class="q-index-badge">SOAL 01 / 30</span>
+          <div class="q-tags">
+            <span id="q-pillar-tag" class="chip-tag">Pancasila</span>
+            <span id="q-source-tag" class="chip-tag chip-tag--source">Bank Soal TWK</span>
+            <span id="q-flag-tag" class="chip-tag chip-tag--flag" hidden>Ragu-Ragu</span>
+          </div>
+        </div>
+
+        <p id="q-stem" class="question-stem"></p>
+
+        <div id="q-options" class="options-list" role="radiogroup" aria-label="Pilihan jawaban soal"></div>
+
+        <!-- Pembahasan Instan (Mode Belajar atau setelah selesai) -->
+        <div id="instant-explanation" class="explanation-box" hidden>
+          <div class="explanation-header">
+            <span id="instant-verdict" class="verdict-pill"></span>
+            <span id="instant-key-badge" class="dossier-meta"></span>
+          </div>
+          <p id="instant-explanation-text" class="explanation-body"></p>
+        </div>
+
+        <div class="stage-footer">
+          <div class="action-row">
+            <button type="button" id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()">
+              <i data-lucide="chevron-left" aria-hidden="true" width="16" height="16"></i>
+              <span>Sebelumnya</span>
+            </button>
+            <button type="button" id="btn-flag" class="btn btn-accent" onclick="toggleFlagCurrent()">
+              <i data-lucide="flag" aria-hidden="true" width="16" height="16"></i>
+              <span id="btn-flag-text">Tandai Ragu-Ragu</span>
+            </button>
+            <button type="button" id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+              <span>Simpan &amp; Lanjutkan</span>
+              <i data-lucide="chevron-right" aria-hidden="true" width="16" height="16"></i>
+            </button>
+          </div>
+          <button type="button" id="btn-finish" class="btn btn-danger" onclick="handleFinishExam(this)">
+            <i data-lucide="check-circle" aria-hidden="true" width="16" height="16"></i>
+            <span>Selesai &amp; Hitung Skor</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Timer & Peta Nomor -->
+      <aside class="cat-sidebar" aria-label="Navigasi nomor soal dan timer">
+        <div class="timer-card">
+          <span class="figure-label">Sisa Waktu Simulasi</span>
+          <div id="timer-display" class="timer-readout">27:00</div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="stat-mini-row">
+            <div class="stat-mini">
+              <span id="stat-answered" class="stat-mini-val">0</span>
+              <span class="stat-mini-lbl">Dijawab</span>
+            </div>
+            <div class="stat-mini">
+              <span id="stat-flagged" class="stat-mini-val">0</span>
+              <span class="stat-mini-lbl">Ragu-ragu</span>
+            </div>
+            <div class="stat-mini">
+              <span id="stat-remaining" class="stat-mini-val">30</span>
+              <span class="stat-mini-lbl">Kosong</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-map-card">
+          <div>
+            <span class="figure-label">Peta Nomor Soal</span>
+            <div id="q-grid" class="q-grid"></div>
+          </div>
+          <div class="legend-list" id="legend-box">
+            <span class="legend-item"><span class="legend-swatch swatch-empty"></span>Belum</span>
+            <span class="legend-item"><span class="legend-swatch swatch-answered"></span>Terjawab</span>
+            <span class="legend-item"><span class="legend-swatch swatch-flagged"></span>Ragu-ragu</span>
+          </div>
+          <div id="best-score-note" class="inline-notice"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Bagian Referensi Kisi-Kisi & Regulasi Resmi -->
+    <section aria-label="Kisi-kisi resmi dan ambang batas TWK CPNS 2026">
+      <div class="dossier-bar">
+        <span class="dossier-pill">KISI-KISI &amp; REGULASI</span>
+        <span class="dossier-meta">REFERENSI RESMI SKD CPNS 2026 · PERMENPANRB 18/2026 &amp; KEPMENPANRB 674/2026</span>
+      </div>
+
+      <h2 class="section-heading">Ambang Batas Kelulusan SKD Menurut Jenis Kebutuhan Formasi</h2>
+      <p class="section-subhead">
+        Pada formasi kebutuhan umum, peserta wajib memenuhi nilai ambang batas untuk ketiga subtes sekaligus tanpa sistem kompensasi antarbagian.
+      </p>
+
+      <div class="table-wrap" style="margin-top: var(--space-md); margin-bottom: var(--space-xl);">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenis Penetapan Kebutuhan</th>
+              <th class="num-col">Ambang Batas TWK</th>
+              <th class="num-col">Ambang Batas TIU</th>
+              <th class="num-col">Ambang Batas TKP</th>
+              <th class="num-col">Kumulatif Minimal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kebutuhan Umum</strong></td>
+              <td class="num-col">65</td>
+              <td class="num-col">80</td>
+              <td class="num-col">166</td>
+              <td class="num-col">311 (wajib lulus per subtes)</td>
+            </tr>
+            <tr>
+              <td><strong>Lulusan Terbaik (Cum Laude) &amp; Diaspora</strong></td>
+              <td class="num-col">—</td>
+              <td class="num-col">85</td>
+              <td class="num-col">—</td>
+              <td class="num-col">311</td>
+            </tr>
+            <tr>
+              <td><strong>Penyandang Disabilitas &amp; Putra/Putri Papua</strong></td>
+              <td class="num-col">—</td>
+              <td class="num-col">60</td>
+              <td class="num-col">—</td>
+              <td class="num-col">286</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">Peta 5 Kompetensi Inti Materi TWK</h2>
+      <p class="section-subhead">
+        Penilaian TWK 2026 menekankan studi kasus kontekstual yang selaras dengan Asta Cita (RPJMN 2025–2029) dan UU ASN Nomor 20 Tahun 2023.
+      </p>
+
+      <div class="kisi-grid" style="margin-top: var(--space-md);">
+        <article class="kisi-card">
+          <span class="index-num">01</span>
+          <h3 class="kisi-title">Nasionalisme</h3>
+          <p class="kisi-desc">Mewujudkan kepentingan nasional melalui cita-cita dan tujuan yang sama dengan tetap mempertahankan identitas nasional serta menghormati kedaulatan bangsa lain.</p>
+        </article>
+        <article class="kisi-card">
+          <span class="index-num">02</span>
+          <h3 class="kisi-title">Integritas</h3>
+          <p class="kisi-desc">Menjunjung tinggi kejujuran, ketangguhan, komitmen, dan konsistensi sebagai satu kesatuan sikap untuk menjaga wibawa hukum serta pelayanan publik bebas korupsi.</p>
+        </article>
+        <article class="kisi-card">
+          <span class="index-num">03</span>
+          <h3 class="kisi-title">Bela Negara</h3>
+          <p class="kisi-desc">Berperan aktif mempertahankan eksistensi bangsa dan negara, wawasan nusantara, kesatuan pertahanan keamanan, serta kesadaran hak dan kewajiban kewarganegaraan.</p>
+        </article>
+        <article class="kisi-card">
+          <span class="index-num">04</span>
+          <h3 class="kisi-title">Empat Konsensus Kebangsaan</h3>
+          <p class="kisi-desc">Penguasaan implementatif Pancasila sebagai dasar negara, UUD 1945 dan pasalnya, NKRI dalam sistem presidensial dan otonomi daerah, serta Bhinneka Tunggal Ika.</p>
+        </article>
+        <article class="kisi-card">
+          <span class="index-num">05</span>
+          <h3 class="kisi-title">Bahasa Indonesia</h3>
+          <p class="kisi-desc">Kemampuan menggunakan bahasa Indonesia yang baik, benar, dan efektif sebagai bahasa persatuan maupun bahasa resmi tata naskah dinas pemerintahan.</p>
+        </article>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <strong>Sumber Rujukan Materi &amp; Bank Soal:</strong>
+        <span>
+          Disusun dari Pengumuman Pengadaan CASN Kementerian Hukum RI (Nomor SEK.2-KP.02.01-326), PermenPANRB Nomor 18 Tahun 2026, KepmenPANRB Nomor 674 Tahun 2026, kompilasi Bank Soal Latihan TWK-TIU-TKP, Soal Kilas Balik CPNS, Soal TKD-TWK, serta Kisi-Kisi SKD CPNS 2026.
+        </span>
+      </div>
+    </section>
+
+    <!-- Footer Navigasi Antar Modul -->
+    <footer class="footer-nav">
+      <a href="index.html" class="nav-back">
+        <i data-lucide="home" aria-hidden="true" width="16" height="16"></i>
+        <span>Kembali ke Halaman Utama (index.html)</span>
+      </a>
+      <div class="module-nav">
+        <span class="module-nav-label">Lanjut Latihan:</span>
+        <a href="tiu.html" class="mod-link">TIU</a>
+        <a href="tkp.html" class="mod-link">TKP</a>
+        <a href="skb.html" class="mod-link">SKB</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PASSING_GRADE_TWK = 65;
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        pillar: `Pancasila`,
+        source: `SOAL TKD-TWK #2`,
+        question: `Di negara Indonesia yang dimaksud sebagai norma dasar negara (Staatsfundamentalnorm) ialah …`,
+        options: [
+          `Undang-Undang`,
+          `UUD 1945`,
+          `Pancasila`,
+          `Konvensi`,
+          `Konstitusi`
+        ],
+        answer: 2,
+        explanation: `Pancasila berkedudukan sebagai Staatsfundamentalnorm atau norma dasar negara yang menjadi sumber dari segala sumber hukum di Indonesia. Secara hierarkis, Pembukaan UUD 1945 alinea IV memuat rumusan Pancasila sebagai dasar negara, sehingga peraturan perundang-undangan di bawahnya (termasuk pasal-pasal UUD 1945 dan Undang-Undang) harus bersumber dan tidak boleh bertentangan dengan Pancasila.`
+      },
+      {
+        id: 2,
+        pillar: `Pancasila`,
+        source: `Kilas Balik CPNS #71`,
+        question: `Dalam kehidupan bernegara, kedudukan utama Pancasila sesuai Pembukaan UUD 1945 alinea keempat berperan sebagai …`,
+        options: [
+          `Dasar negara`,
+          `Dasar kenegaraan`,
+          `Dasar beragama`,
+          `Dasar ketatanegaraan`,
+          `Dasar perjuangan bangsa`
+        ],
+        answer: 0,
+        explanation: `Sesuai Pembukaan UUD 1945 alinea IV, negara Republik Indonesia yang berkedaulatan rakyat disusun berdasar kepada Pancasila sebagai dasar negara. Sebagai dasar negara, Pancasila menjadi fondasi penyelenggaraan pemerintahan, arah kebijakan publik, dan landasan konstitusional kehidupan berbangsa dan bernegara.`
+      },
+      {
+        id: 3,
+        pillar: `Pancasila`,
+        source: `Bank Soal TWK #3`,
+        question: `Pancasila adalah sikap mental dan tingkah laku bangsa Indonesia yang mempunyai ciri khas yang membedakannya dengan bangsa lain. Hal ini merupakan kedudukan Pancasila sebagai …`,
+        options: [
+          `Dasar Negara`,
+          `Ideologi bangsa`,
+          `Cita-cita dan tujuan bangsa Indonesia`,
+          `Way of life`,
+          `Kepribadian Bangsa Indonesia`
+        ],
+        answer: 4,
+        explanation: `Kedudukan Pancasila sebagai Kepribadian Bangsa Indonesia bermakna Pancasila tercermin dalam sikap mental, tingkah laku, dan perbuatan khas bangsa Indonesia. Opsi "Dasar Negara" merujuk pada landasan yuridis-ketatanegaraan, sedangkan "Way of life" merupakan pandangan hidup yang menjadi pedoman pemecahan persoalan sehari-hari.`
+      },
+      {
+        id: 4,
+        pillar: `Pancasila`,
+        source: `Bank Soal TWK #4`,
+        question: `Lambang diyakini sebagai salah satu pendorong keberhasilan suatu cita-cita bangsa. Gambar padi dan kapas pada perisai burung Garuda melambangkan sila …`,
+        options: [
+          `Ketuhanan Yang Maha Esa`,
+          `Kemanusiaan yang adil dan beradab`,
+          `Persatuan Indonesia`,
+          `Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan`,
+          `Keadilan sosial bagi seluruh rakyat Indonesia`
+        ],
+        answer: 4,
+        explanation: `Padi dan kapas pada perisai Garuda Pancasila melambangkan kebutuhan dasar manusia yaitu pangan (padi) dan sandang (kapas), yang menjadi simbol terwujudnya kemakmuran dan Keadilan Sosial bagi Seluruh Rakyat Indonesia (Sila ke-5). Bintang melambangkan Sila ke-1, rantai Sila ke-2, pohon beringin Sila ke-3, dan kepala banteng Sila ke-4.`
+      },
+      {
+        id: 5,
+        pillar: `Pancasila`,
+        source: `Bank Soal TWK #3 (Bag. 1)`,
+        question: `Sila ketiga Pancasila pada lambang negara Indonesia Garuda Pancasila dilambangkan dengan gambar …`,
+        options: [
+          `Padi dan kapas`,
+          `Rantai`,
+          `Pohon beringin`,
+          `Bintang`,
+          `Kepala banteng`
+        ],
+        answer: 2,
+        explanation: `Sila ke-3 "Persatuan Indonesia" dilambangkan oleh pohon beringin berakar tunggang kuat dan berdaun rimbun, yang melambangkan negara kesatuan Indonesia sebagai tempat berteduh seluruh rakyat dari berbagai suku, budaya, dan golongan dalam naungan Bhinneka Tunggal Ika.`
+      },
+      {
+        id: 6,
+        pillar: `Pancasila`,
+        source: `Bank Soal TWK #5`,
+        question: `Hari Kesaktian Pancasila diperingati oleh bangsa Indonesia setiap tanggal …`,
+        options: [
+          `1 Juni`,
+          `22 Juni`,
+          `30 September`,
+          `1 Oktober`,
+          `10 November`
+        ],
+        answer: 3,
+        explanation: `Hari Kesaktian Pancasila diperingati setiap tanggal 1 Oktober sebagai peneguhan kembali Pancasila sebagai ideologi bangsa pascaperistiwa Gerakan 30 September 1965. Tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila, 22 Juni merupakan hari perumusan Piagam Jakarta, dan 10 November adalah Hari Pahlawan.`
+      },
+      {
+        id: 7,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #6`,
+        question: `UUD 1945 sebelum diamandemen menegaskan dalam Pasal 1 ayat (2) bahwa kedaulatan berada di tangan rakyat dan dilakukan sepenuhnya oleh …`,
+        options: [
+          `MPR`,
+          `DPR`,
+          `Presiden`,
+          `Mahkamah Agung`,
+          `Perdana Menteri`
+        ],
+        answer: 0,
+        explanation: `Sebelum amandemen ketiga UUD 1945 tahun 2001, Pasal 1 ayat (2) berbunyi: "Kedaulatan adalah di tangan rakyat, dan dilakukan sepenuhnya oleh Majelis Permusyawaratan Rakyat." Setelah amandemen, MPR tidak lagi menjadi lembaga tertinggi negara; rumusan berubah menjadi "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar."`
+      },
+      {
+        id: 8,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #7`,
+        question: `UUD 1945 merupakan konstitusi pertama Negara Republik Indonesia yang pada periode awal kemerdekaan berlaku mulai tanggal …`,
+        options: [
+          `17 Agustus 1945 – 17 Agustus 1948`,
+          `17 Agustus 1945 – 17 Agustus 1950`,
+          `18 Agustus 1945 – 27 Desember 1949`,
+          `17 Agustus 1945 – 17 Agustus 1949`,
+          `20 Agustus 1945 – 17 Agustus 1949`
+        ],
+        answer: 2,
+        explanation: `UUD 1945 disahkan oleh Panitia Persiapan Kemerdekaan Indonesia (PPKI) pada 18 Agustus 1945, satu hari setelah Proklamasi. Pemberlakuan periode pertama berlangsung hingga 27 Desember 1949, yakni ketika Republik Indonesia Serikat (RIS) terbentuk dan Konstitusi RIS mulai berlaku.`
+      },
+      {
+        id: 9,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #8 (Bag. 1)`,
+        question: `Kesamaan kedudukan warga negara di dalam hukum dan pemerintahan serta kewajiban menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya merupakan bunyi ketentuan …`,
+        options: [
+          `Pasal 27 ayat (1) UUD 1945`,
+          `Pasal 27 ayat (2) UUD 1945`,
+          `Pasal 27 ayat (3) UUD 1945`,
+          `Pasal 28D ayat (4) UUD 1945`,
+          `Pasal 30 ayat (1) UUD 1945`
+        ],
+        answer: 0,
+        explanation: `Pasal 27 ayat (1) UUD 1945 secara eksplisit menjamin prinsip equality before the law: "Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya." Ayat (2) mengatur hak atas pekerjaan dan penghidupan yang layak, sedangkan ayat (3) mengatur hak dan kewajiban bela negara.`
+      },
+      {
+        id: 10,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #9 (Bag. 1)`,
+        question: `Sesuai dengan Pasal 23E ayat (2) UUD 1945 hasil amandemen, hasil pemeriksaan pengelolaan dan tanggung jawab keuangan negara oleh BPK diserahkan kepada …`,
+        options: [
+          `Menteri Keuangan`,
+          `Presiden`,
+          `DPR, DPD, dan DPRD`,
+          `MPR`,
+          `KPK`
+        ],
+        answer: 2,
+        explanation: `Pasal 23E ayat (2) UUD 1945 menyatakan bahwa hasil pemeriksaan keuangan negara oleh Badan Pemeriksa Keuangan (BPK) diserahkan kepada Dewan Perwakilan Rakyat (DPR), Dewan Perwakilan Daerah (DPD), dan Dewan Perwakilan Rakyat Daerah (DPRD) sesuai dengan kewenangannya untuk ditindaklanjuti dalam fungsi pengawasan anggaran.`
+      },
+      {
+        id: 11,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #11 (Bag. 1)`,
+        question: `Menurut UUD 1945 hasil perubahan, sistem pemerintahan Negara Republik Indonesia berbentuk …`,
+        options: [
+          `Otokratis`,
+          `Presidensial`,
+          `Sentralisasi`,
+          `Parlementer`,
+          `Desentralisasi`
+        ],
+        answer: 1,
+        explanation: `Indonesia menganut sistem pemerintahan presidensial: Presiden dipilih langsung oleh rakyat, memegang kekuasaan sebagai kepala negara sekaligus kepala pemerintahan, memiliki masa jabatan tetap, serta tidak dapat dijatuhkan oleh parlemen kecuali melalui mekanisme pemakzulan atas pelanggaran hukum tertentu sesuai Pasal 7A UUD 1945.`
+      },
+      {
+        id: 12,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #12 (Bag. 1)`,
+        question: `Sesuai amanat Pasal 31 ayat (4) UUD 1945, berapa persentase minimal anggaran pendidikan yang diprioritaskan negara dari APBN dan APBD?`,
+        options: [
+          `Tiga puluh persen`,
+          `Dua puluh persen`,
+          `Enam puluh persen`,
+          `Lima puluh persen`,
+          `Dua puluh lima persen`
+        ],
+        answer: 1,
+        explanation: `Pasal 31 ayat (4) UUD 1945 menegaskan: "Negara memprioritaskan anggaran pendidikan sekurang-kurangnya dua puluh persen dari anggaran pendapatan dan belanja negara serta dari anggaran pendapatan dan belanja daerah untuk memenuhi kebutuhan penyelenggaraan pendidikan nasional."`
+      },
+      {
+        id: 13,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #18`,
+        question: `Apabila Presiden dan Wakil Presiden mangkat, berhenti, diberhentikan, atau tidak dapat melakukan kewajibannya dalam masa jabatannya secara bersamaan, maka pelaksana tugas kepresidenan digantikan oleh …`,
+        options: [
+          `Ketua MPR`,
+          `Menteri Dalam Negeri saja`,
+          `Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama`,
+          `Menteri Luar Negeri saja`,
+          `Ketua Mahkamah Konstitusi`
+        ],
+        answer: 2,
+        explanation: `Pasal 8 ayat (3) UUD 1945 mengatur triumvirat pelaksana tugas kepresidenan, yaitu Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama. Selambat-lambatnya 30 hari setelah itu, MPR menyelenggarakan sidang untuk memilih Presiden dan Wakil Presiden baru dari dua pasangan calon yang diusulkan partai politik pengusul.`
+      },
+      {
+        id: 14,
+        pillar: `UUD 1945`,
+        source: `Bank Soal TWK #22`,
+        question: `Berikut ini lembaga atau pejabat negara yang pengisian anggotanya tidak dipilih secara langsung oleh rakyat melalui pemilihan umum adalah …`,
+        options: [
+          `Anggota DPR`,
+          `Anggota DPD`,
+          `Presiden`,
+          `Wakil Presiden`,
+          `Anggota BPK`
+        ],
+        answer: 4,
+        explanation: `Sesuai Pasal 23F ayat (1) UUD 1945, anggota Badan Pemeriksa Keuangan (BPK) dipilih oleh DPR dengan memperhatikan pertimbangan DPD dan diresmikan oleh Presiden. Sementara anggota DPR, anggota DPD, Presiden, dan Wakil Presiden dipilih secara langsung oleh rakyat dalam Pemilu.`
+      },
+      {
+        id: 15,
+        pillar: `NKRI & Sejarah`,
+        source: `Bank Soal TWK #12`,
+        question: `Tokoh golongan muda yang mengusulkan agar penandatanganan naskah Proklamasi Kemerdekaan cukup dilakukan oleh Soekarno dan Hatta atas nama bangsa Indonesia adalah …`,
+        options: [
+          `B.M. Diah`,
+          `Ahmad Subardjo`,
+          `Chairul Saleh`,
+          `Sukarni`,
+          `Sayuti Melik`
+        ],
+        answer: 3,
+        explanation: `Dalam perumusan teks proklamasi di rumah Laksamana Tadashi Maeda dini hari 17 Agustus 1945, muncul perbedaan pendapat mengenai siapa yang harus menandatangani naskah. Sukarni mengusulkan agar teks ditandatangani oleh Soekarno dan Mohammad Hatta "atas nama bangsa Indonesia" untuk menghindari kesan keterlibatan anggota PPKI bentukan Jepang.`
+      },
+      {
+        id: 16,
+        pillar: `NKRI & Sejarah`,
+        source: `Bank Soal TWK #4 (Bag. 1)`,
+        question: `Ir. Soekarno menyampaikan pidato mengenai gagasan rumusan dasar negara Indonesia merdeka dalam sidang pertama BPUPKI pada tanggal …`,
+        options: [
+          `29 Mei 1945`,
+          `30 Mei 1945`,
+          `31 Mei 1945`,
+          `1 Juni 1945`,
+          `22 Juni 1945`
+        ],
+        answer: 3,
+        explanation: `Dalam sidang pertama BPUPKI (29 Mei–1 Juni 1945), Muhammad Yamin berpidato pada 29 Mei, Prof. Dr. Soepomo pada 31 Mei, dan Ir. Soekarno menyampaikan pidato tanpa teks mengenai lima prinsip dasar negara yang beliau namai Pancasila pada tanggal 1 Juni 1945.`
+      },
+      {
+        id: 17,
+        pillar: `NKRI & Sejarah`,
+        source: `Bank Soal TWK #5 (Bag. 1)`,
+        question: `BPUPKI (Dokuritsu Junbi Cosakai) dibentuk dan diumumkan pendiriannya pada tanggal 1 Maret 1945 oleh pemimpin pemerintahan pendudukan Jepang di Jawa yang bernama …`,
+        options: [
+          `Jenderal Hideki Tojo`,
+          `Jenderal Kuniaki Koiso`,
+          `Jenderal Itagaki`,
+          `Letnan Jenderal Nagano`,
+          `Letnan Jenderal Kumakichi Harada`
+        ],
+        answer: 4,
+        explanation: `Letnan Jenderal Kumakichi Harada selaku panglima tentara ke-16 Jepang di Jawa mengumumkan pembentukan Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (BPUPKI) pada 1 Maret 1945 sebagai tindak lanjut janji kemerdekaan Perdana Menteri Kuniaki Koiso.`
+      },
+      {
+        id: 18,
+        pillar: `NKRI & Sejarah`,
+        source: `Bank Soal TWK #13`,
+        question: `Negara berdaulat yang mengakui kemerdekaan dan kedaulatan Negara Republik Indonesia secara diplomatik untuk pertama kali adalah …`,
+        options: [
+          `Jepang`,
+          `India`,
+          `Thailand`,
+          `Amerika Serikat`,
+          `Mesir`
+        ],
+        answer: 4,
+        explanation: `Mesir menjadi negara pertama yang mengakui kemerdekaan Indonesia secara de facto (22 Maret 1946) dan mengukuhkan pengakuan secara de jure pada 10 Juni 1947 melalui penandatanganan perjanjian persahabatan Indonesia–Mesir oleh H. Agus Salim dan PM Mesir Nokrashy Pasha.`
+      },
+      {
+        id: 19,
+        pillar: `NKRI & Sejarah`,
+        source: `Bank Soal TWK #27`,
+        question: `Salah satu hasil keputusan Sidang II PPKI yang diselenggarakan pada tanggal 19 Agustus 1945 adalah …`,
+        options: [
+          `Pemilihan Presiden dan Wakil Presiden RI`,
+          `Penetapan dan pengesahan UUD 1945`,
+          `Pembentukan Badan Komite Nasional Pusat`,
+          `Penetapan 12 kementerian beserta pembagian wilayah 8 provinsi`,
+          `Pengesahan Pembukaan UUD 1945`
+        ],
+        answer: 3,
+        explanation: `Sidang I PPKI (18 Agustus 1945) mengesahkan UUD 1945, memilih Soekarno–Hatta sebagai Presiden dan Wakil Presiden, serta membentuk Komite Nasional. Sidang II PPKI (19 Agustus 1945) menetapkan susunan 12 kementerian (departemen) dan membagi wilayah NKRI menjadi 8 provinsi.`
+      },
+      {
+        id: 20,
+        pillar: `NKRI & Sejarah`,
+        source: `Pembahasan TWK #13`,
+        question: `Belanda mengingkari hasil Perundingan Linggarjati dengan melancarkan serangan militer terhadap wilayah Republik Indonesia pada tanggal 21 Juli 1947 yang dikenal sebagai …`,
+        options: [
+          `Agresi Militer Belanda I`,
+          `Agresi Militer Belanda II`,
+          `Pertempuran Lima Hari di Semarang`,
+          `Pertempuran Medan Area`,
+          `Peristiwa Bandung Lautan Api`
+        ],
+        answer: 0,
+        explanation: `Pada 21 Juli 1947, Belanda secara sepihak membatalkan Perundingan Linggarjati dan melancarkan Operasi Produk yang dikenal di Indonesia sebagai Agresi Militer Belanda I untuk menguasai wilayah perkebunan dan pertambangan di Jawa dan Sumatra. Agresi Militer Belanda II terjadi pada 19 Desember 1948.`
+      },
+      {
+        id: 21,
+        pillar: `NKRI & Sejarah`,
+        source: `Pembahasan TWK #14`,
+        question: `Berdasarkan isi Persetujuan New York (15 Agustus 1962), Irian Barat berada di bawah pemerintahan sementara PBB (UNTEA) sebelum secara resmi diserahkan kepada Pemerintah Republik Indonesia pada tanggal …`,
+        options: [
+          `1 Oktober 1962`,
+          `31 Desember 1962`,
+          `1 Mei 1963`,
+          `17 Agustus 1963`,
+          `19 November 1969`
+        ],
+        answer: 2,
+        explanation: `Persetujuan New York menetapkan bahwa sejak 1 Oktober 1962 kekuasaan Belanda berakhir dan Irian Barat berada di bawah administrasi PBB (UNTEA). Pada 1 Mei 1963, PBB secara resmi menyerahkan kedaulatan administratif Irian Barat kepada Pemerintah Republik Indonesia, disusul kewajiban menyelenggarakan Pepera paling lambat akhir 1969.`
+      },
+      {
+        id: 22,
+        pillar: `NKRI & Sejarah`,
+        source: `SOAL TKD-TWK #15`,
+        question: `Di bawah ini yang tidak termasuk tokoh pahlawan pada era pergerakan nasional Indonesia (abad ke-20) adalah …`,
+        options: [
+          `Dewi Sartika`,
+          `KH. Hasyim Asy'ari`,
+          `dr. Cipto Mangunkusumo`,
+          `Untung Surapati`,
+          `Danudirja Setiabudi (Douwes Dekker)`
+        ],
+        answer: 3,
+        explanation: `Untung Surapati adalah pahlawan perjuangan bersenjata melawan VOC pada akhir abad ke-17 hingga awal abad ke-18 (era perlawanan kedaerahan sebelum kebangkitan nasional 1908). Sementara Dewi Sartika, KH. Hasyim Asy'ari, Cipto Mangunkusumo, dan Danudirja Setiabudi merupakan tokoh pergerakan nasional modern abad ke-20.`
+      },
+      {
+        id: 23,
+        pillar: `Bhinneka Tunggal Ika`,
+        source: `Bank Soal TWK #15`,
+        question: `Di Indonesia dikenal sistem kekerabatan patrilineal dan matrilineal dalam hukum adat. Suku bangsa di Indonesia yang menganut sistem kekerabatan matrilineal adalah suku …`,
+        options: [
+          `Batak`,
+          `Rejang`,
+          `Gayo`,
+          `Bali`,
+          `Minangkabau`
+        ],
+        answer: 4,
+        explanation: `Suku Minangkabau di Sumatra Barat merupakan masyarakat penganut sistem kekerabatan matrilineal terbesar, yang menarik garis keturunan dan pewarisan suku dari pihak ibu. Sebaliknya, suku Batak, Gayo, Rejang, dan Bali pada umumnya menganut sistem kekerabatan patrilineal (garis ayah).`
+      },
+      {
+        id: 24,
+        pillar: `Bhinneka Tunggal Ika`,
+        source: `Bank Soal TWK #28`,
+        question: `Rumah adat Tongkonan yang memiliki atap melengkung menyerupai perahu dan sarat makna struktur sosial adat berasal dari Provinsi …`,
+        options: [
+          `Sulawesi Selatan`,
+          `Sulawesi Utara`,
+          `Sulawesi Tengah`,
+          `Sulawesi Tenggara`,
+          `Maluku`
+        ],
+        answer: 0,
+        explanation: `Tongkonan adalah rumah adat tradisional masyarakat Toraja yang bermukim di wilayah pegunungan Provinsi Sulawesi Selatan. Kata "tongkon" berarti duduk, yang mencerminkan fungsi Tongkonan sebagai pusat musyawarah keluarga besar dan kehidupan adat masyarakat Toraja.`
+      },
+      {
+        id: 25,
+        pillar: `Bhinneka Tunggal Ika`,
+        source: `Pembahasan TWK #12`,
+        question: `Naskah ikrar Sumpah Pemuda pada Kongres Pemuda II tanggal 28 Oktober 1928 dirumuskan dan ditulis oleh sekretaris kongres yang bernama …`,
+        options: [
+          `Amir Sjarifuddin`,
+          `Moh. Yamin`,
+          `Sugondo Djojopuspito`,
+          `Djoko Marsaid`,
+          `Rochjani Su'ud`
+        ],
+        answer: 1,
+        explanation: `Pada Kongres Pemuda II (27–28 Oktober 1928), Sugondo Djojopuspito bertindak sebagai ketua kongres, Djoko Marsaid sebagai wakil ketua, Amir Sjarifuddin sebagai bendahara, dan Mohammad Yamin sebagai sekretaris yang merumuskan serta menuliskan teks ikrar Sumpah Pemuda untuk meneguhkan satu tanah air, satu bangsa, dan satu bahasa persatuan.`
+      },
+      {
+        id: 26,
+        pillar: `Bhinneka Tunggal Ika`,
+        source: `Kilas Balik CPNS #84`,
+        question: `Bentuk toleransi antarumat beragama yang diperbolehkan menurut nilai Pancasila dan koridor kehidupan bernegara di Indonesia adalah …`,
+        options: [
+          `Mengikuti ritual peribadatan agama lain secara bergantian`,
+          `Menyeragamkan tata cara ibadah seluruh umat beragama`,
+          `Mencampurkan ajaran ritual lintas agama dalam satu peribadatan`,
+          `Mewajibkan pindah agama demi keseragaman wilayah`,
+          `Menghargai aktivitas intern dan antarumat beragama serta menjaga kerukunan bersama pemerintah`
+        ],
+        answer: 4,
+        explanation: `Konsep Tri Kerukunan Umat Beragama di Indonesia mencakup kerukunan intern umat beragama, kerukunan antarumat beragama, dan kerukunan antara umat beragama dengan pemerintah. Toleransi diwujudkan dengan saling menghormati kebebasan beribadah tanpa mencampuri akidah atau tata cara ritual internal agama lain.`
+      },
+      {
+        id: 27,
+        pillar: `Nasionalisme & Integritas`,
+        source: `Kilas Balik CPNS #85`,
+        question: `Sikap cinta kepada tanah air dan bangsa (nasionalisme) dalam perilaku konsumsi masyarakat dapat dibuktikan secara nyata dengan cara …`,
+        options: [
+          `Mengekspor seluruh bahan mentah Indonesia dan memperbesar impor barang jadi`,
+          `Menutup seluruh hubungan diplomatik dan dagang dengan negara lain`,
+          `Membeli produk dalam negeri hanya apabila tidak mampu membeli produk impor`,
+          `Menolak seluruh teknologi dari luar negeri meskipun dibutuhkan untuk pembangunan`,
+          `Mengurangi ketergantungan impor barang dari luar negeri agar devisa tetap stabil dan mengutamakan produk dalam negeri`
+        ],
+        answer: 4,
+        explanation: `Nasionalisme ekonomi selaras dengan kemandirian bangsa tanpa bersikap isolasionis. Mengutamakan produk dalam negeri dan mengurangi ketergantungan impor membantu memperkuat UMKM lokal, menjaga stabilitas devisa, serta mempertahankan kedaulatan ekonomi nasional sambil tetap terbuka pada kerja sama internasional yang setara.`
+      },
+      {
+        id: 28,
+        pillar: `Nasionalisme & Integritas`,
+        source: `Kilas Balik CPNS #89`,
+        question: `Pertimbangan utama pemisahan Kepolisian Negara Republik Indonesia (POLRI) dari institusi ABRI pada masa awal reformasi adalah …`,
+        options: [
+          `Agar POLRI memiliki kekuasaan absolut di atas lembaga peradilan`,
+          `Meningkatkan profesionalisme POLRI dalam menjalankan tugas pemeliharaan keamanan dan penegakan hukum`,
+          `Memperoleh hak suara politik aktif di lembaga legislatif`,
+          `Mendapatkan anggaran pertahanan eksternal yang sama dengan militer`,
+          `Menghapus kewajiban kerja sama antara POLRI dan TNI`
+        ],
+        answer: 1,
+        explanation: `Melalui Tap MPR No. VI/MPR/2000 dan Tap MPR No. VII/MPR/2000 serta UU No. 2 Tahun 2002, POLRI dipisahkan dari TNI (dahulu ABRI) agar masing-masing fokus pada mandat konstitusionalnya: TNI pada pertahanan negara dan POLRI pada keamanan dalam negeri serta penegakan hukum secara profesional dan akuntabel.`
+      },
+      {
+        id: 29,
+        pillar: `Nasionalisme & Integritas`,
+        source: `Pembahasan TWK #20 & #26`,
+        question: `Prinsip pemisahan kekuasaan (Trias Politika) dan jaminan kekuasaan kehakiman yang merdeka dalam negara hukum Indonesia bertujuan agar …`,
+        options: [
+          `Terlepas dari pengaruh kekuasaan pemerintah sehingga tidak terjadi pemusatan kekuasaan dalam satu tangan`,
+          `Pemerintah dapat mengintervensi putusan pengadilan demi kepentingan eksekutif`,
+          `Lembaga legislatif berwenang membatalkan putusan hakim yang telah berkekuatan hukum tetap`,
+          `Presiden merangkap sebagai pemegang kekuasaan eksekutif dan yudikatif`,
+          `Penegakan hukum dilakukan secara tertutup tanpa mekanisme pengawasan`
+        ],
+        answer: 0,
+        explanation: `Pasal 24 ayat (1) UUD 1945 menegaskan bahwa kekuasaan kehakiman merupakan kekuasaan yang merdeka untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan. Kemerdekaan ini mencegah penyalahgunaan wewenang (abuse of power) akibat penumpukan kekuasaan pada satu cabang pemerintahan.`
+      },
+      {
+        id: 30,
+        pillar: `Nasionalisme & Integritas`,
+        source: `SOAL TKD-TWK #3`,
+        question: `Dalam kerangka Bela Negara dan keutuhan NKRI, ketentuan resmi mengenai syarat memperoleh, status, serta tata cara kehilangan status Warga Negara Indonesia (WNI) diatur dalam …`,
+        options: [
+          `UU No. 12 Tahun 2006 tentang Kewarganegaraan RI`,
+          `UU No. 14 Tahun 2006`,
+          `UU No. 12 Tahun 2007`,
+          `UU No. 14 Tahun 2007`,
+          `UU No. 14 Tahun 2005`
+        ],
+        answer: 0,
+        explanation: `Undang-Undang Nomor 12 Tahun 2006 tentang Kewarganegaraan Republik Indonesia mengatur secara komprehensif asas kewarganegaraan (ius sanguinis, ius soli terbatas, kewarganegaraan tunggal, dan kewarganegaraan ganda terbatas bagi anak), cara memperoleh kewarganegaraan melalui pewarganegaraan, serta penyebab kehilangan status WNI.`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`, `E`];
+
+    let appState = {
+      mode: `cat`,
+      topic: `all`,
+      durationSec: 1620,
+      remainingSec: 1620,
+      startedAt: null,
+      finished: false,
+      currentIndex: 0,
+      answers: {},
+      flags: {},
+      reviewFilter: `all`,
+      calc: { twk: 0, tiu: 105, tkp: 185, skb: 350 },
+      history: []
+    };
+
+    let timerInterval = null;
+    let activeQuestions = [];
+
+    function getFilteredQuestions(topic) {
+      if (!topic || topic === `all`) return QUESTIONS.slice();
+      return QUESTIONS.filter(function(q) {
+        return q.pillar === topic;
+      });
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      const mm = m < 10 ? `0` + m : String(m);
+      const ss = r < 10 ? `0` + r : String(r);
+      return mm + `:` + ss;
+    }
+
+    function savePersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState({
+          mode: appState.mode,
+          topic: appState.topic,
+          durationSec: appState.durationSec,
+          remainingSec: appState.remainingSec,
+          finished: appState.finished,
+          currentIndex: appState.currentIndex,
+          answers: appState.answers,
+          flags: appState.flags,
+          reviewFilter: appState.reviewFilter,
+          calc: appState.calc,
+          history: appState.history
+        }).catch(function() {});
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode) appState.mode = saved.mode;
+            if (saved.topic) appState.topic = saved.topic;
+            if (typeof saved.durationSec === `number`) appState.durationSec = saved.durationSec;
+            if (typeof saved.remainingSec === `number`) appState.remainingSec = saved.remainingSec;
+            if (typeof saved.finished === `boolean`) appState.finished = saved.finished;
+            if (typeof saved.currentIndex === `number`) appState.currentIndex = saved.currentIndex;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.flags && typeof saved.flags === `object`) appState.flags = saved.flags;
+            if (saved.reviewFilter) appState.reviewFilter = saved.reviewFilter;
+            if (saved.calc && typeof saved.calc === `object`) appState.calc = saved.calc;
+            if (Array.isArray(saved.history)) appState.history = saved.history;
+          }
+        } catch (err) {
+          // Abaikan bila state belum tersedia
+        }
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimerIfNeeded() {
+      stopTimer();
+      updateTimerDisplay();
+      if (appState.finished || appState.durationSec === 0 || appState.mode === `study`) {
+        return;
+      }
+      timerInterval = setInterval(function() {
+        if (appState.finished) {
+          stopTimer();
+          return;
+        }
+        if (appState.remainingSec > 0) {
+          appState.remainingSec -= 1;
+          updateTimerDisplay();
+          if (appState.remainingSec % 10 === 0) {
+            savePersistedState();
+          }
+        } else {
+          stopTimer();
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById(`timer-display`);
+      if (!el) return;
+      el.classList.remove(`is-warning`, `is-critical`);
+      if (appState.mode === `study` || appState.durationSec === 0) {
+        el.textContent = `Bebas`;
+        return;
+      }
+      el.textContent = formatTime(appState.remainingSec);
+      if (appState.remainingSec <= 60) {
+        el.classList.add(`is-critical`);
+      } else if (appState.remainingSec <= 300) {
+        el.classList.add(`is-warning`);
+      }
+    }
+
+    function renderAll() {
+      activeQuestions = getFilteredQuestions(appState.topic);
+      if (appState.currentIndex >= activeQuestions.length) {
+        appState.currentIndex = 0;
+      }
+
+      const modeSel = document.getElementById(`select-mode`);
+      const topicSel = document.getElementById(`select-topic`);
+      const durSel = document.getElementById(`select-duration`);
+      if (modeSel) modeSel.value = appState.mode;
+      if (topicSel) topicSel.value = appState.topic;
+      if (durSel) durSel.value = String(appState.durationSec);
+
+      renderQuestionStage();
+      renderSidebar();
+      renderResultsIfFinished();
+      updateTimerDisplay();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderQuestionStage() {
+      const q = activeQuestions[appState.currentIndex];
+      if (!q) return;
+
+      const idxLabel = document.getElementById(`q-index-label`);
+      const pillarTag = document.getElementById(`q-pillar-tag`);
+      const sourceTag = document.getElementById(`q-source-tag`);
+      const flagTag = document.getElementById(`q-flag-tag`);
+      const stemEl = document.getElementById(`q-stem`);
+      const optionsEl = document.getElementById(`q-options`);
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+      const btnFlagText = document.getElementById(`btn-flag-text`);
+      const btnFinish = document.getElementById(`btn-finish`);
+
+      const numStr = (appState.currentIndex + 1) < 10 ? `0` + (appState.currentIndex + 1) : String(appState.currentIndex + 1);
+      if (idxLabel) idxLabel.textContent = `SOAL ` + numStr + ` / ` + activeQuestions.length;
+      if (pillarTag) pillarTag.textContent = q.pillar;
+      if (sourceTag) sourceTag.textContent = q.source;
+      if (flagTag) flagTag.hidden = !appState.flags[q.id];
+      if (stemEl) stemEl.textContent = q.question;
+
+      if (btnFlagText) {
+        btnFlagText.textContent = appState.flags[q.id] ? `Hapus Tanda Ragu` : `Tandai Ragu-Ragu`;
+      }
+      if (btnPrev) btnPrev.disabled = appState.currentIndex === 0;
+      if (btnNext) btnNext.disabled = appState.currentIndex >= activeQuestions.length - 1;
+      if (btnFinish) btnFinish.disabled = appState.finished;
+
+      const chosen = appState.answers[q.id];
+      const showFeedback = appState.finished || (appState.mode === `study` && typeof chosen === `number`);
+
+      if (optionsEl) {
+        let html = ``;
+        for (let i = 0; i < q.options.length; i++) {
+          const isSelected = chosen === i;
+          const isCorrect = i === q.answer;
+          let cls = `option-btn`;
+          let statusTxt = ``;
+
+          if (showFeedback) {
+            if (isCorrect) {
+              cls += ` is-correct`;
+              statusTxt = isSelected ? `Benar (+5)` : `Kunci`;
+            } else if (isSelected) {
+              cls += ` is-wrong`;
+              statusTxt = `Salah (0)`;
+            }
+          } else if (isSelected) {
+            cls += ` is-selected`;
+            statusTxt = `Dipilih`;
+          }
+
+          html += `<button type="button" class="` + cls + `" role="radio" aria-checked="` + (isSelected ? `true` : `false`) + `" onclick="selectOption(` + i + `)" ` + (appState.finished ? `disabled` : ``) + `>`;
+          html += `<span class="option-letter">` + LETTERS[i] + `</span>`;
+          html += `<span class="option-text">` + escapeHtml(q.options[i]) + `</span>`;
+          html += `<span class="option-status">` + statusTxt + `</span>`;
+          html += `</button>`;
+        }
+        optionsEl.innerHTML = html;
+      }
+
+      const expBox = document.getElementById(`instant-explanation`);
+      const expVerdict = document.getElementById(`instant-verdict`);
+      const expKey = document.getElementById(`instant-key-badge`);
+      const expBody = document.getElementById(`instant-explanation-text`);
+
+      if (expBox && expVerdict && expKey && expBody) {
+        if (showFeedback) {
+          expBox.hidden = false;
+          const isBenar = chosen === q.answer;
+          expVerdict.className = `verdict-pill ` + (isBenar ? `verdict-pill--pass` : `verdict-pill--fail`);
+          expVerdict.textContent = isBenar ? `Jawaban Benar (+5 Poin)` : (typeof chosen === `number` ? `Kurang Tepat (0 Poin)` : `Tidak Dijawab (0 Poin)`);
+          expKey.textContent = `KUNCI JAWABAN: ` + LETTERS[q.answer];
+          expBody.textContent = q.explanation;
+        } else {
+          expBox.hidden = true;
+        }
+      }
+    }
+
+    function renderSidebar() {
+      let answeredCount = 0;
+      let flaggedCount = 0;
+      for (let i = 0; i < activeQuestions.length; i++) {
+        const qid = activeQuestions[i].id;
+        if (typeof appState.answers[qid] === `number`) answeredCount++;
+        if (appState.flags[qid]) flaggedCount++;
+      }
+      const emptyCount = activeQuestions.length - answeredCount;
+      const pct = activeQuestions.length > 0 ? Math.round((answeredCount / activeQuestions.length) * 100) : 0;
+
+      const ansEl = document.getElementById(`stat-answered`);
+      const flgEl = document.getElementById(`stat-flagged`);
+      const remEl = document.getElementById(`stat-remaining`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (ansEl) ansEl.textContent = String(answeredCount);
+      if (flgEl) flgEl.textContent = String(flaggedCount);
+      if (remEl) remEl.textContent = String(emptyCount);
+      if (fillEl) fillEl.style.width = pct + `%`;
+
+      const gridEl = document.getElementById(`q-grid`);
+      if (gridEl) {
+        let gridHtml = ``;
+        for (let i = 0; i < activeQuestions.length; i++) {
+          const q = activeQuestions[i];
+          const chosen = appState.answers[q.id];
+          let cls = `q-node`;
+          if (appState.finished) {
+            if (chosen === q.answer) {
+              cls += ` is-correct`;
+            } else if (typeof chosen === `number`) {
+              cls += ` is-wrong`;
+            }
+          } else {
+            if (appState.flags[q.id]) {
+              cls += ` is-flagged`;
+            } else if (typeof chosen === `number`) {
+              cls += ` is-answered`;
+            }
+          }
+          if (i === appState.currentIndex) {
+            cls += ` is-current`;
+          }
+          gridHtml += `<button type="button" class="` + cls + `" aria-label="Soal nomor ` + (i + 1) + `" onclick="jumpToQuestion(` + i + `)">` + (i + 1) + `</button>`;
+        }
+        gridEl.innerHTML = gridHtml;
+      }
+
+      const legendBox = document.getElementById(`legend-box`);
+      if (legendBox) {
+        if (appState.finished) {
+          legendBox.innerHTML =
+            `<span class="legend-item"><span class="legend-swatch swatch-correct"></span>Benar (+5)</span>` +
+            `<span class="legend-item"><span class="legend-swatch swatch-wrong"></span>Salah (0)</span>` +
+            `<span class="legend-item"><span class="legend-swatch swatch-empty"></span>Kosong (0)</span>`;
+        } else {
+          legendBox.innerHTML =
+            `<span class="legend-item"><span class="legend-swatch swatch-empty"></span>Belum</span>` +
+            `<span class="legend-item"><span class="legend-swatch swatch-answered"></span>Terjawab</span>` +
+            `<span class="legend-item"><span class="legend-swatch swatch-flagged"></span>Ragu-ragu</span>`;
+        }
+      }
+
+      const bestNote = document.getElementById(`best-score-note`);
+      if (bestNote) {
+        if (appState.history.length > 0) {
+          let best = 0;
+          for (let i = 0; i < appState.history.length; i++) {
+            if (appState.history[i].score > best) best = appState.history[i].score;
+          }
+          bestNote.textContent = `Riwayat latihan: ` + appState.history.length + ` sesi · Skor tertinggi ` + best + ` poin`;
+        } else {
+          bestNote.textContent = `Belum ada sesi selesai. Pilih jawaban untuk mulai mengerjakan.`;
+        }
+      }
+    }
+
+    function selectOption(optionIdx) {
+      if (appState.finished) return;
+      const q = activeQuestions[appState.currentIndex];
+      if (!q) return;
+      appState.answers[q.id] = optionIdx;
+      savePersistedState();
+      renderQuestionStage();
+      renderSidebar();
+    }
+
+    function toggleFlagCurrent() {
+      const q = activeQuestions[appState.currentIndex];
+      if (!q) return;
+      appState.flags[q.id] = !appState.flags[q.id];
+      savePersistedState();
+      renderQuestionStage();
+      renderSidebar();
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex -= 1;
+        savePersistedState();
+        renderQuestionStage();
+        renderSidebar();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentIndex < activeQuestions.length - 1) {
+        appState.currentIndex += 1;
+        savePersistedState();
+        renderQuestionStage();
+        renderSidebar();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < activeQuestions.length) {
+        appState.currentIndex = idx;
+        savePersistedState();
+        renderQuestionStage();
+        renderSidebar();
+      }
+    }
+
+    function applyConfig() {
+      const modeSel = document.getElementById(`select-mode`);
+      const topicSel = document.getElementById(`select-topic`);
+      const durSel = document.getElementById(`select-duration`);
+      const notice = document.getElementById(`config-status`);
+
+      const newMode = modeSel ? modeSel.value : `cat`;
+      const newTopic = topicSel ? topicSel.value : `all`;
+      const newDur = durSel ? parseInt(durSel.value, 10) : 1620;
+
+      const topicChanged = newTopic !== appState.topic;
+      const durChanged = newDur !== appState.durationSec;
+
+      appState.mode = newMode;
+      appState.topic = newTopic;
+      appState.durationSec = isNaN(newDur) ? 1620 : newDur;
+
+      if (topicChanged || durChanged) {
+        appState.remainingSec = appState.durationSec;
+        appState.currentIndex = 0;
+        appState.finished = false;
+      }
+
+      if (notice) {
+        const modeTxt = newMode === `study` ? `Mode Belajar (Pembahasan Langsung)` : `Simulasi CAT`;
+        notice.textContent = `Aktif: ` + modeTxt + ` · Paket ` + getFilteredQuestions(newTopic).length + ` soal.`;
+      }
+
+      savePersistedState();
+      renderAll();
+      startTimerIfNeeded();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Klik lagi untuk konfirmasi`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reset Latihan`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Latihan`;
+      restartSamePacket();
+    }
+
+    function restartSamePacket() {
+      appState.answers = {};
+      appState.flags = {};
+      appState.finished = false;
+      appState.currentIndex = 0;
+      appState.remainingSec = appState.durationSec;
+      const notice = document.getElementById(`config-status`);
+      if (notice) notice.textContent = `Latihan berhasil diulang. Timer kembali siap.`;
+      savePersistedState();
+      renderAll();
+      startTimerIfNeeded();
+    }
+
+    function handleFinishExam(btn) {
+      if (!btn || appState.finished) return;
+      let answeredCount = 0;
+      for (let i = 0; i < activeQuestions.length; i++) {
+        if (typeof appState.answers[activeQuestions[i].id] === `number`) answeredCount++;
+      }
+      if (answeredCount < activeQuestions.length && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        const sisa = activeQuestions.length - answeredCount;
+        if (span) span.textContent = `Masih ` + sisa + ` kosong · Klik lagi`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Selesai & Hitung Skor`;
+          }
+        }, 4500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Selesai & Hitung Skor`;
+      finishExam(false);
+    }
+
+    function finishExam(byTimeout) {
+      stopTimer();
+      appState.finished = true;
+
+      let correct = 0;
+      for (let i = 0; i < activeQuestions.length; i++) {
+        const q = activeQuestions[i];
+        if (appState.answers[q.id] === q.answer) correct++;
+      }
+      const score = correct * 5;
+      const maxScore = activeQuestions.length * 5;
+
+      if (appState.topic === `all`) {
+        appState.calc.twk = score;
+      } else {
+        const scaledTwk = maxScore > 0 ? Math.round((score / maxScore) * 30) * 5 : 0;
+        appState.calc.twk = scaledTwk;
+      }
+
+      appState.history.push({
+        topic: appState.topic,
+        score: score,
+        maxScore: maxScore,
+        timestamp: new Date().toISOString()
+      });
+      if (appState.history.length > 20) {
+        appState.history = appState.history.slice(-20);
+      }
+
+      const notice = document.getElementById(`config-status`);
+      if (notice) {
+        notice.textContent = byTimeout
+          ? `Waktu simulasi habis. Jawaban otomatis dikumpulkan dan dinilai.`
+          : `Simulasi selesai. Lihat hasil evaluasi dan pembahasan lengkap di bawah.`;
+      }
+
+      savePersistedState();
+      renderAll();
+
+      const resEl = document.getElementById(`results-section`);
+      if (resEl) {
+        resEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderResultsIfFinished() {
+      const resSec = document.getElementById(`results-section`);
+      if (!resSec) return;
+      if (!appState.finished) {
+        resSec.hidden = true;
+        return;
+      }
+      resSec.hidden = false;
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+      const pillarStats = {};
+
+      for (let i = 0; i < activeQuestions.length; i++) {
+        const q = activeQuestions[i];
+        if (!pillarStats[q.pillar]) {
+          pillarStats[q.pillar] = { total: 0, correct: 0 };
+        }
+        pillarStats[q.pillar].total += 1;
+
+        const chosen = appState.answers[q.id];
+        if (chosen === q.answer) {
+          correct += 1;
+          pillarStats[q.pillar].correct += 1;
+        } else if (typeof chosen === `number`) {
+          wrong += 1;
+        } else {
+          blank += 1;
+        }
+      }
+
+      const score = correct * 5;
+      const maxScore = activeQuestions.length * 5;
+      const accuracy = activeQuestions.length > 0 ? Math.round((correct / activeQuestions.length) * 100) : 0;
+
+      const scoreEl = document.getElementById(`res-score`);
+      const maxEl = document.getElementById(`res-max-score`);
+      const corEl = document.getElementById(`res-correct`);
+      const wrgEl = document.getElementById(`res-wrong`);
+      const blkEl = document.getElementById(`res-blank`);
+      const verdictBox = document.getElementById(`res-verdict-box`);
+      const metaTime = document.getElementById(`res-meta-time`);
+
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (maxEl) maxEl.textContent = String(maxScore);
+      if (corEl) corEl.textContent = String(correct);
+      if (wrgEl) wrgEl.textContent = String(wrong);
+      if (blkEl) blkEl.textContent = String(blank);
+
+      if (verdictBox) {
+        if (appState.topic === `all`) {
+          const passed = score >= PASSING_GRADE_TWK;
+          verdictBox.innerHTML = passed
+            ? `<span class="verdict-pill verdict-pill--pass">LULUS AMBANG BATAS (≥ 65) · Akurasi ` + accuracy + `%</span>`
+            : `<span class="verdict-pill verdict-pill--fail">BELUM MEMENUHI AMBANG BATAS (&lt; 65) · Akurasi ` + accuracy + `%</span>`;
+        } else {
+          verdictBox.innerHTML = accuracy >= 70
+            ? `<span class="verdict-pill verdict-pill--pass">Penguasaan Kuat · Akurasi ` + accuracy + `%</span>`
+            : `<span class="verdict-pill verdict-pill--fail">Perlu Pendalaman · Akurasi ` + accuracy + `%</span>`;
+        }
+      }
+
+      if (metaTime) {
+        if (appState.mode === `study` || appState.durationSec === 0) {
+          metaTime.textContent = `Diselesaikan pada Mode Belajar / Tanpa Timer.`;
+        } else {
+          const used = Math.max(0, appState.durationSec - appState.remainingSec);
+          metaTime.textContent = `Durasi pengerjaan: ` + formatTime(used) + ` dari alokasi ` + formatTime(appState.durationSec) + `.`;
+        }
+      }
+
+      // Render 5 pillar bars
+      const barsEl = document.getElementById(`pillar-bars`);
+      const adviceEl = document.getElementById(`pillar-advice`);
+      if (barsEl) {
+        let barsHtml = ``;
+        let lowestPillar = ``;
+        let lowestPct = 101;
+        const pillarKeys = Object.keys(pillarStats);
+        for (let i = 0; i < pillarKeys.length; i++) {
+          const pName = pillarKeys[i];
+          const st = pillarStats[pName];
+          const pPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          if (pPct < lowestPct) {
+            lowestPct = pPct;
+            lowestPillar = pName;
+          }
+          const fillCls = pPct >= 70 ? `fill-good` : (pPct >= 50 ? `fill-mid` : `fill-low`);
+          barsHtml += `<div class="pillar-bar-row">`;
+          barsHtml += `<div class="pillar-bar-head"><span>` + escapeHtml(pName) + `</span><span class="pillar-bar-meta">` + st.correct + ` / ` + st.total + ` benar (` + pPct + `%)</span></div>`;
+          barsHtml += `<div class="pillar-track"><div class="pillar-fill ` + fillCls + `" style="width: ` + pPct + `%;"></div></div>`;
+          barsHtml += `</div>`;
+        }
+        barsEl.innerHTML = barsHtml;
+        if (adviceEl) {
+          adviceEl.textContent = lowestPct < 75 && lowestPillar
+            ? `Prioritas pendalaman materi berikutnya: ` + lowestPillar + ` (akurasi ` + lowestPct + `%).`
+            : `Seluruh pilar materi yang diujikan sudah berada pada kategori baik.`;
+        }
+      }
+
+      // Update calculator controls & output
+      initCalcValues();
+      updateFinalScoreCalc();
+
+      // Render full review list
+      renderReviewList();
+    }
+
+    function initCalcValues() {
+      const twkIn = document.getElementById(`input-twk`);
+      const twkSl = document.getElementById(`slider-twk`);
+      const tiuIn = document.getElementById(`input-tiu`);
+      const tiuSl = document.getElementById(`slider-tiu`);
+      const tkpIn = document.getElementById(`input-tkp`);
+      const tkpSl = document.getElementById(`slider-tkp`);
+      const skbIn = document.getElementById(`input-skb`);
+      const skbSl = document.getElementById(`slider-skb`);
+
+      if (twkIn) twkIn.value = String(appState.calc.twk);
+      if (twkSl) twkSl.value = String(appState.calc.twk);
+      if (tiuIn) tiuIn.value = String(appState.calc.tiu);
+      if (tiuSl) tiuSl.value = String(appState.calc.tiu);
+      if (tkpIn) tkpIn.value = String(appState.calc.tkp);
+      if (tkpSl) tkpSl.value = String(appState.calc.tkp);
+      if (skbIn) skbIn.value = String(appState.calc.skb);
+      if (skbSl) skbSl.value = String(appState.calc.skb);
+    }
+
+    function clampNum(val, min, max) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncTwkFromSlider(val) {
+      const v = clampNum(val, 0, 150);
+      appState.calc.twk = v;
+      const el = document.getElementById(`input-twk`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncTwkFromNumber(val) {
+      const v = clampNum(val, 0, 150);
+      appState.calc.twk = v;
+      const el = document.getElementById(`slider-twk`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncTiuFromSlider(val) {
+      const v = clampNum(val, 0, 175);
+      appState.calc.tiu = v;
+      const el = document.getElementById(`input-tiu`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncTiuFromNumber(val) {
+      const v = clampNum(val, 0, 175);
+      appState.calc.tiu = v;
+      const el = document.getElementById(`slider-tiu`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncTkpFromSlider(val) {
+      const v = clampNum(val, 0, 225);
+      appState.calc.tkp = v;
+      const el = document.getElementById(`input-tkp`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncTkpFromNumber(val) {
+      const v = clampNum(val, 0, 225);
+      appState.calc.tkp = v;
+      const el = document.getElementById(`slider-tkp`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncSkbFromSlider(val) {
+      const v = clampNum(val, 0, 500);
+      appState.calc.skb = v;
+      const el = document.getElementById(`input-skb`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+    function syncSkbFromNumber(val) {
+      const v = clampNum(val, 0, 500);
+      appState.calc.skb = v;
+      const el = document.getElementById(`slider-skb`);
+      if (el) el.value = String(v);
+      updateFinalScoreCalc();
+      savePersistedState();
+    }
+
+    function updateFinalScoreCalc() {
+      const twk = appState.calc.twk;
+      const tiu = appState.calc.tiu;
+      const tkp = appState.calc.tkp;
+      const skb = appState.calc.skb;
+
+      const skdTotal = twk + tiu + tkp;
+      const skdWeighted = (skdTotal / 550) * 40;
+      const skbWeighted = (skb / 500) * 60;
+      const finalScore = skdWeighted + skbWeighted;
+
+      const skdEl = document.getElementById(`calc-skd-total`);
+      const pgEl = document.getElementById(`calc-pg-status`);
+      const finalEl = document.getElementById(`calc-final-score`);
+      const breakEl = document.getElementById(`calc-breakdown`);
+
+      if (skdEl) skdEl.textContent = String(skdTotal);
+      if (pgEl) {
+        const fails = [];
+        if (twk < 65) fails.push(`TWK (` + twk + `<65)`);
+        if (tiu < 80) fails.push(`TIU (` + tiu + `<80)`);
+        if (tkp < 166) fails.push(`TKP (` + tkp + `<166)`);
+        if (fails.length === 0) {
+          pgEl.textContent = `Memenuhi seluruh ambang batas formasi umum (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166).`;
+        } else {
+          pgEl.textContent = `Belum memenuhi PG umum pada subtes: ` + fails.join(`, `) + `.`;
+        }
+      }
+      if (finalEl) finalEl.textContent = finalScore.toFixed(2);
+      if (breakEl) {
+        breakEl.textContent = `(` + skdTotal + ` ÷ 550 × 40) + (` + skb + ` ÷ 500 × 60) = ` + skdWeighted.toFixed(2) + ` + ` + skbWeighted.toFixed(2);
+      }
+    }
+
+    function setReviewFilter(filter) {
+      appState.reviewFilter = filter;
+      const btnAll = document.getElementById(`rev-filter-all`);
+      const btnWrong = document.getElementById(`rev-filter-wrong`);
+      const btnCorrect = document.getElementById(`rev-filter-correct`);
+      if (btnAll) btnAll.className = filter === `all` ? `btn btn-primary` : `btn btn-secondary`;
+      if (btnWrong) btnWrong.className = filter === `wrong` ? `btn btn-primary` : `btn btn-secondary`;
+      if (btnCorrect) btnCorrect.className = filter === `correct` ? `btn btn-primary` : `btn btn-secondary`;
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById(`review-list`);
+      if (!listEl) return;
+      let html = ``;
+      let shown = 0;
+
+      for (let i = 0; i < activeQuestions.length; i++) {
+        const q = activeQuestions[i];
+        const chosen = appState.answers[q.id];
+        const isCorrect = chosen === q.answer;
+        const isBlank = typeof chosen !== `number`;
+
+        if (appState.reviewFilter === `wrong` && isCorrect) continue;
+        if (appState.reviewFilter === `correct` && !isCorrect) continue;
+
+        shown++;
+        const cardCls = isCorrect ? `review-item review-item--correct` : (isBlank ? `review-item review-item--blank` : `review-item review-item--wrong`);
+        const userAnsText = isBlank ? `Tidak dijawab (0 poin)` : LETTERS[chosen] + `. ` + q.options[chosen];
+        const keyAnsText = LETTERS[q.answer] + `. ` + q.options[q.answer];
+
+        html += `<article class="` + cardCls + `">`;
+        html += `<div class="question-meta-bar">`;
+        html += `<span class="q-index-badge">SOAL ` + (i + 1) + ` · ` + escapeHtml(q.pillar) + `</span>`;
+        html += `<span class="verdict-pill ` + (isCorrect ? `verdict-pill--pass` : `verdict-pill--fail`) + `">` + (isCorrect ? `Benar (+5)` : (isBlank ? `Kosong (0)` : `Salah (0)`)) + `</span>`;
+        html += `</div>`;
+        html += `<p class="question-stem">` + escapeHtml(q.question) + `</p>`;
+        html += `<div style="font-size: 0.9rem;"><strong>Jawaban Anda:</strong> ` + escapeHtml(userAnsText) + `</div>`;
+        html += `<div style="font-size: 0.9rem; color: var(--positive);"><strong>Kunci Jawaban:</strong> ` + escapeHtml(keyAnsText) + `</div>`;
+        html += `<div class="explanation-box"><strong>Pembahasan Mendalam:</strong><p class="explanation-body">` + escapeHtml(q.explanation) + `</p></div>`;
+        html += `</article>`;
+      }
+
+      if (shown === 0) {
+        html = `<div class="aside-box">Tidak ada butir soal pada kategori filter ini.</div>`;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function exportResultsText() {
+      let correct = 0;
+      const lines = [
+        `RINGKASAN HASIL SIMULASI CAT TWK CPNS 2026`,
+        `Paket Soal: ` + appState.topic + ` (` + activeQuestions.length + ` soal)`,
+        `Tanggal: ` + new Date().toLocaleDateString(`id-ID`),
+        `----------------------------------------`
+      ];
+
+      for (let i = 0; i < activeQuestions.length; i++) {
+        const q = activeQuestions[i];
+        const chosen = appState.answers[q.id];
+        const ok = chosen === q.answer;
+        if (ok) correct++;
+        lines.push(
+          (i + 1) + `. [` + q.pillar + `] ` + (ok ? `BENAR (+5)` : `SALAH/KOSONG (0)`) +
+          ` | Jawaban: ` + (typeof chosen === `number` ? LETTERS[chosen] : `-`) +
+          ` | Kunci: ` + LETTERS[q.answer]
+        );
+      }
+
+      const score = correct * 5;
+      lines.unshift(`Skor TWK: ` + score + ` / ` + (activeQuestions.length * 5) + ` (` + correct + ` benar)`);
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `hasil-simulasi-twk-cpns.txt`
+        });
+      } else {
+        const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `hasil-simulasi-twk-cpns.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      renderAll();
+      startTimerIfNeeded();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

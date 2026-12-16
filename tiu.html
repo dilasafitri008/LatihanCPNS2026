@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Latihan Soal &amp; Simulasi Skor TIU CPNS 2026 — Portal Persiapan SKD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic additions */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --on-positive-container: #004726;
+      --warning: #9a5b00;
+      --warning-container: #fff4d6;
+      --on-warning-container: #5c3600;
+      --error-container: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape (Handbook: square corners everywhere) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 var(--primary);
+      --button-ground-secondary: 0 2px 0 var(--on-surface-variant);
+      --focus-yellow: #ffdd00;
+      --focus: var(--focus-yellow);
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Handbook Treatment 4) */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Top Index Bar & Module Navigation (Handbook Treatment 1) */
+    .site-header {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      border-bottom: 1px solid var(--on-surface);
+      padding-bottom: var(--space-lg);
+    }
+    .index-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .index-brand {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-decoration: none;
+      border-left: var(--inset-rule);
+    }
+    .back-link:hover {
+      background: var(--surface-container);
+      text-decoration: underline;
+    }
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .module-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      color: var(--tertiary);
+    }
+    .module-nav a:hover {
+      background: var(--surface-container-low);
+      border-bottom-color: var(--tertiary);
+    }
+    .module-nav a[aria-current="page"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom-color: var(--primary);
+    }
+    .module-nav a[aria-current="page"]:focus-visible {
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 32ch;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+    }
+    .meta-caption {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Status tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .status-tag--neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Grounded Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font: 600 var(--body-size)/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .button--active-toggle {
+      background: var(--on-surface);
+      color: var(--background);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    /* Key figures KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+    }
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .kpi-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      display: block;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-sub {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Controls strip */
+    .controls-panel {
+      border-top: 1px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .timer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .timer-readout {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+
+    /* Two-column asymmetrical workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Question Cards (plain bordered/ruled Handbook style, no rounded corners, no shadows) */
+    .question-list {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .question-item {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-id-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .question-source {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .question-prompt {
+      margin: 0;
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .question-prompt strong {
+      font-weight: 700;
+    }
+
+    /* Matrix table for KepmenPANRB 674/2026 numerical matrix item */
+    .matrix-table {
+      border-collapse: collapse;
+      width: auto;
+      max-width: 320px;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .matrix-table td {
+      border: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+      text-align: center;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      background: var(--background);
+    }
+    .matrix-table td.matrix-unknown {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Figural SVG containers */
+    .figural-stem {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: var(--inset-rule);
+    }
+    .figural-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-xs);
+    }
+    .figural-box-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .figural-arrow {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      padding: 0 var(--space-xs);
+      color: var(--primary);
+    }
+    .figural-svg {
+      display: block;
+      width: 92px;
+      height: 92px;
+    }
+
+    /* Options list */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .options-list--figural {
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      text-align: left;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn--figural {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .option-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .option-btn.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Explanation block */
+    .explanation-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .explanation-box--correct {
+      border-left: var(--inset-rule-positive);
+    }
+    .explanation-box--wrong {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .explanation-verdict {
+      font-weight: 800;
+      margin: 0;
+    }
+    .explanation-verdict--correct { color: var(--positive); }
+    .explanation-verdict--wrong { color: var(--error); }
+    .explanation-steps {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    .explanation-steps li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Sidebar Panel (Navigator + Breakdown) */
+    .sidebar-col {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .panel-box {
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .nav-cell {
+      min-height: 44px;
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .nav-cell:hover {
+      border-color: var(--on-surface);
+    }
+    .nav-cell.is-answered {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .nav-cell.is-correct {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .nav-cell.is-wrong {
+      background: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .nav-cell.is-flagged::after {
+      content: '!';
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      color: var(--warning);
+    }
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Sub-competency accuracy bars */
+    .stat-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .stat-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      width: 100%;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Simulator Section */
+    .section-divider {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .sim-inputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    select, input[type="number"] {
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--body-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-lg);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables (Handbook: no vertical lines, no zebra stripes, grey hairline) */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      text-align: left;
+      font-weight: 800;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table th.num,
+    .data-table td.num {
+      text-align: right;
+      padding-right: 0;
+      padding-left: var(--space-sm);
+    }
+    .summary-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-row dt { font-weight: 700; }
+    .summary-row dd { margin: 0; text-align: right; }
+
+    .empty-note {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--on-surface);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .workbench,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .dual-input-row {
+        grid-template-columns: 1fr;
+      }
+      .figural-svg {
+        width: 78px;
+        height: 78px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header & Multi-Page GitHub Pages Navigation -->
+    <header class="site-header">
+      <div class="index-header">
+        <span class="index-brand">Portal Latihan SKD &amp; SKB CPNS 2026</span>
+        <span class="status-tag">Modul Aktif: TIU (KepmenPANRB 674/2026)</span>
+      </div>
+
+      <nav class="nav-bar" aria-label="Navigasi modul latihan CPNS">
+        <a class="back-link" href="index.html">&larr; Kembali ke Beranda</a>
+        <ul class="module-nav">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="twk.html">TWK</a></li>
+          <li><a href="tiu.html" aria-current="page">TIU</a></li>
+          <li><a href="tkp.html">TKP</a></li>
+          <li><a href="skb.html">SKB</a></li>
+        </ul>
+      </nav>
+
+      <div style="margin-top: var(--space-lg);">
+        <h1>Latihan Soal &amp; Simulasi Skor Tes Intelegensia Umum (TIU)</h1>
+        <p class="lede">
+          Paket 20 soal terstruktur mencakup Kemampuan Verbal, Penalaran Induktif, Numerik &amp; Deret Matriks, Penalaran Logis–Analitis, serta Kemampuan Figural, dilengkapi pembahasan langkah demi langkah dan kalkulator ambang batas SKD CPNS 2026.
+        </p>
+        <p class="meta-caption">
+          Acuan bobot resmi TIU: +5 per jawaban benar, 0 untuk salah atau tidak dijawab &middot; Ambang batas umum: 80 (dari maksimal 175).
+        </p>
+      </div>
+    </header>
+
+    <!-- Live KPI Summary -->
+    <section aria-label="Ringkasan progres latihan TIU">
+      <div class="kpi-grid">
+        <div class="inset" id="kpi-score-card">
+          <span class="kpi-label">Skor Latihan (20 Soal)</span>
+          <span class="kpi-value" id="kpi-raw-score">0 / 100</span>
+          <p class="kpi-sub" id="kpi-raw-sub">Jawab soal untuk melihat perolehan poin (+5/soal).</p>
+        </div>
+
+        <div class="inset" id="kpi-projected-card">
+          <span class="kpi-label">Proyeksi Skala CAT BKN (35 Soal)</span>
+          <span class="kpi-value" id="kpi-projected-score">0 / 175</span>
+          <p class="kpi-sub" id="kpi-projected-sub">Ambang batas Formasi Umum: &ge; 80 (16 benar).</p>
+        </div>
+
+        <div class="inset">
+          <span class="kpi-label">Progres Pengerjaan</span>
+          <span class="kpi-value" id="kpi-progress">0 / 20</span>
+          <p class="kpi-sub" id="kpi-accuracy">Akurasi terbuka: 0 benar, 0 salah.</p>
+        </div>
+
+        <div class="inset">
+          <span class="kpi-label">Timer Simulasi CAT</span>
+          <span class="kpi-value" id="kpi-timer">28:30</span>
+          <p class="kpi-sub" id="kpi-timer-status">Alokasi proporsional 20 soal (dari 100 menit / 110 soal SKD).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode & Category Filter Controls -->
+    <section class="controls-panel" aria-label="Pengaturan mode latihan dan filter kategori">
+      <div class="control-group">
+        <span class="control-label">1. Pilih Mode Pengerjaan</span>
+        <div class="btn-row">
+          <button type="button" class="button button--active-toggle" id="btn-mode-belajar" onclick="setExamMode('belajar')">
+            Mode Belajar (Pembahasan Langsung)
+          </button>
+          <button type="button" class="button button--secondary" id="btn-mode-ujian" onclick="setExamMode('ujian')">
+            Mode Ujian CAT (Kunci Tersembunyi)
+          </button>
+          <button type="button" class="button" id="btn-submit-exam" onclick="submitExam()">
+            Selesaikan &amp; Nilai Ujian
+          </button>
+          <button type="button" class="button button--secondary" id="btn-reset-exam" onclick="resetExam(this)">
+            Reset Semua Jawaban
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">2. Saring Sub-Kompetensi TIU</span>
+        <div class="btn-row" id="filter-btn-row">
+          <button type="button" class="button button--active-toggle" data-filter="all" onclick="setCategoryFilter('all')">Semua (20)</button>
+          <button type="button" class="button button--secondary" data-filter="verbal" onclick="setCategoryFilter('verbal')">Verbal &amp; Induktif (5)</button>
+          <button type="button" class="button button--secondary" data-filter="numerik" onclick="setCategoryFilter('numerik')">Numerik, Deret &amp; Matriks (6)</button>
+          <button type="button" class="button button--secondary" data-filter="logis" onclick="setCategoryFilter('logis')">Logis &amp; Analitis (4)</button>
+          <button type="button" class="button button--secondary" data-filter="figural" onclick="setCategoryFilter('figural')">Figural &amp; Spasial (5)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">3. Kendali Waktu Simulasi</span>
+        <div class="timer-row">
+          <span class="timer-readout" id="timer-display">28:30</span>
+          <button type="button" class="button button--secondary" id="btn-timer-toggle" onclick="toggleTimer()">Mulai Timer</button>
+          <button type="button" class="button button--secondary" onclick="resetTimer()">Atur Ulang 28:30</button>
+          <button type="button" class="button button--secondary" onclick="exportCsvResults()">Unduh Rekap Hasil (CSV)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Question Workbench + Sidebar Navigator -->
+    <main class="workbench">
+      <section aria-label="Daftar soal latihan TIU">
+        <div id="exam-banner" class="inset" style="margin-bottom: var(--space-lg); display: none;"></div>
+        <div id="question-container" class="question-list"></div>
+      </section>
+
+      <aside class="sidebar-col" aria-label="Peta nomor soal dan analisis sub-kompetensi">
+        <div class="panel-box">
+          <h3>Peta Nomor Soal (1&ndash;20)</h3>
+          <div class="nav-grid" id="nav-grid"></div>
+          <ul class="legend-list">
+            <li><strong>Putih:</strong> Belum dijawab</li>
+            <li><strong>Biru muda:</strong> Terjawab</li>
+            <li><strong>Hijau:</strong> Benar</li>
+            <li><strong>Bingkai merah:</strong> Salah</li>
+            <li><strong>Tanda (!):</strong> Ragu-ragu</li>
+          </ul>
+        </div>
+
+        <div class="panel-box">
+          <h3>Analisis Per Sub-Kompetensi</h3>
+          <p class="field-hint">Menampilkan tingkat ketepatan pada soal yang pembahasannya sudah terbuka.</p>
+          <div id="subtest-breakdown"></div>
+        </div>
+
+        <div class="inset">
+          <h3>Strategi Cepat CAT TIU</h3>
+          <p style="margin: 0; font-size: var(--body-size);">
+            Di ujian CAT 2026 tidak ada pengurangan nilai (salah = 0). Pastikan seluruh 35 soal TIU terisi dan prioritaskan soal analogi, deret dasar, serta figural agar mengamankan minimal <strong>16 jawaban benar (skor 80)</strong> lebih awal.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Simulasi Skor SKD & Kelulusan 2026 -->
+    <section class="section-divider" id="simulasi-skor" aria-labelledby="heading-simulasi">
+      <div>
+        <span class="status-tag">Kalkulator Kelulusan Resmi 2026</span>
+        <h2 id="heading-simulasi" style="margin-top: var(--space-sm);">Simulasi Skor TIU, Ambang Batas SKD, &amp; Integrasi SKB</h2>
+        <p class="lede">
+          Uji apakah proyeksi nilai TIU Anda bersama perkiraan nilai TWK, TKP, dan SKB memenuhi ambang batas KepmenPANRB No. 674/2026 dan Pengumuman Kemenkum SEK.2-KP.02.01-326.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-inputs">
+          <div class="field-group">
+            <label class="field-label" for="sim-formasi">Jalur Penetapan Kebutuhan (Formasi)</label>
+            <select id="sim-formasi" onchange="updateSimulatorFromSelect(this.value)">
+              <option value="umum">Formasi / Kebutuhan Umum (TWK &ge; 65, TIU &ge; 80, TKP &ge; 166)</option>
+              <option value="cumlaude">Khusus Lulusan Terbaik (Cum Laude) &amp; Diaspora (Kumulatif &ge; 311, TIU &ge; 85)</option>
+              <option value="disabilitas">Khusus Penyandang Disabilitas &amp; Putra/Putri Papua (Kumulatif &ge; 286, TIU &ge; 60)</option>
+            </select>
+            <p class="field-hint">Formasi Umum bersifat parsial mutlak: gugur di satu subtes menggugurkan kelulusan meski total di atas 311.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-tiu-num">Nilai TIU (0&ndash;175, kelipatan 5)</label>
+            <div class="dual-input-row">
+              <input type="range" id="sim-tiu-slider" min="0" max="175" step="5" value="95" oninput="syncTiuFromSlider(this.value)">
+              <input type="number" id="sim-tiu-num" min="0" max="175" step="5" value="95" oninput="syncTiuFromNumber(this.value)">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="applyPracticeScoreToSim()">
+                Terapkan Proyeksi Skor Latihan TIU (<span id="btn-sync-proj">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-twk-num">Nilai TWK (0&ndash;150, kelipatan 5)</label>
+            <div class="dual-input-row">
+              <input type="range" id="sim-twk-slider" min="0" max="150" step="5" value="85" oninput="syncTwkFromSlider(this.value)">
+              <input type="number" id="sim-twk-num" min="0" max="150" step="5" value="85" oninput="syncTwkFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-tkp-num">Nilai TKP (0&ndash;225)</label>
+            <div class="dual-input-row">
+              <input type="range" id="sim-tkp-slider" min="0" max="225" step="1" value="180" oninput="syncTkpFromSlider(this.value)">
+              <input type="number" id="sim-tkp-num" min="0" max="225" step="1" value="180" oninput="syncTkpFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sim-skb-num">Estimasi Nilai Akhir SKB (Skala 0&ndash;100)</label>
+            <div class="dual-input-row">
+              <input type="range" id="sim-skb-slider" min="0" max="100" step="1" value="75" oninput="syncSkbFromSlider(this.value)">
+              <input type="number" id="sim-skb-num" min="0" max="100" step="1" value="75" oninput="syncSkbFromNumber(this.value)">
+            </div>
+            <p class="field-hint">Integrasi nilai akhir kelulusan memakai bobot 40% SKD dan 60% SKB.</p>
+          </div>
+        </div>
+
+        <!-- Output Verdict & Workings (Lead with the answer!) -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="inset inset--positive" id="sim-verdict-box">
+            <span class="kpi-label">Status Ambang Batas SKD</span>
+            <span class="kpi-value" id="sim-verdict-title">MEMENUHI AMBANG BATAS</span>
+            <p class="kpi-sub" id="sim-verdict-detail"></p>
+          </div>
+
+          <div class="inset">
+            <span class="kpi-label">Proyeksi Nilai Integrasi Akhir (SKD 40% + SKB 60%)</span>
+            <span class="kpi-value" id="sim-final-score">0.00</span>
+            <dl class="summary-list" id="sim-workings">
+              <div class="summary-row">
+                <dt>Kumulatif SKD (TWK + TIU + TKP)</dt>
+                <dd id="work-skd-total">360 / 550</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Kontribusi SKD (40% &times; SKD/550 &times; 100)</dt>
+                <dd id="work-skd-part">26.18</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Kontribusi SKB (60% &times; Nilai SKB)</dt>
+                <dd id="work-skb-part">45.00</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Status Peringkat SKB (Kuota 3&times; Formasi)</dt>
+                <dd id="work-rank-note">Berhak ikut pemeringkatan SKB</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Reference Tables -->
+    <section class="section-divider" aria-labelledby="heading-referensi">
+      <div>
+        <h2 id="heading-referensi">Referensi Resmi Komposisi, Ambang Batas, &amp; Pembaruan Kisi-Kisi TIU 2026</h2>
+        <p class="lede">
+          Ringkasan aturan CAT BKN berdasarkan KepmenPANRB No. 674/2026, PermenPANRB No. 18/2026, PermenPANRB No. 27/2021 Pasal 37, dan Pengumuman Kemenkum SEK.2-KP.02.01-326.
+        </p>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Subtes SKD</th>
+            <th class="num">Jumlah Soal</th>
+            <th>Aturan Bobot Nilai</th>
+            <th class="num">Skor Maksimal</th>
+            <th class="num">Ambang Batas Umum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TWK</strong> (Tes Wawasan Kebangsaan)</td>
+            <td class="num">30 soal</td>
+            <td>Benar +5, Salah/Kosong 0</td>
+            <td class="num">150</td>
+            <td class="num">65</td>
+          </tr>
+          <tr>
+            <td><strong>TIU</strong> (Tes Intelegensia Umum)</td>
+            <td class="num">35 soal</td>
+            <td>Benar +5, Salah/Kosong 0</td>
+            <td class="num">175</td>
+            <td class="num">80</td>
+          </tr>
+          <tr>
+            <td><strong>TKP</strong> (Tes Karakteristik Pribadi)</td>
+            <td class="num">45 soal</td>
+            <td>Skala 1&ndash;5, Kosong 0</td>
+            <td class="num">225</td>
+            <td class="num">166</td>
+          </tr>
+          <tr>
+            <td><strong>Total SKD CPNS 2026</strong> (Durasi 100 menit*)</td>
+            <td class="num"><strong>110 soal</strong></td>
+            <td>Tanpa pengurangan nilai (minus)</td>
+            <td class="num"><strong>550</strong></td>
+            <td class="num"><strong>311 (wajib per subtes)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="field-hint">*Durasi khusus 130 menit diberikan bagi pelamar penyandang disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas.</p>
+
+      <div class="kpi-grid">
+        <div class="inset">
+          <h3>6 Tipe Pembaruan TIU 2026</h3>
+          <ul style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-lg);">
+            <li><strong>Penalaran Induktif:</strong> Memperkuat atau melemahkan argumen sebab-akibat.</li>
+            <li><strong>Deret &amp; Penalaran Matriks:</strong> Pola angka dalam tabel 3&times;3 atau 3&times;4.</li>
+            <li><strong>Kecukupan Data:</strong> Menguji apakah Pernyataan (1) dan/atau (2) cukup menjawab soal.</li>
+            <li><strong>Analitis Kombinasi &amp; Kehematan:</strong> Memilih kombinasi skenario paling efisien.</li>
+            <li><strong>Kesetaraan Operasi Perkalian:</strong> Membandingkan kesamaan nilai ekspresi multi-opsi A&ndash;E.</li>
+            <li><strong>Figural Spasial:</strong> Analogi, ketidaksamaan, pencerminan, dan rotasi multi-elemen.</li>
+          </ul>
+        </div>
+        <div class="inset">
+          <h3>Prioritas Penentuan Nilai Sama (Tie-Breaker)</h3>
+          <ol style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-lg);">
+            <li>Nilai kumulatif SKD tertinggi.</li>
+            <li>Jika sama, urutkan dari nilai subtes <strong>TKP</strong> &rarr; <strong>TIU</strong> &rarr; <strong>TWK</strong> tertinggi.</li>
+            <li>Jika masih sama, <strong>IPK / nilai rata-rata ijazah</strong> tertinggi.</li>
+            <li>Jika masih sama, <strong>usia pelamar tertinggi</strong> (tanggal lahir lebih awal).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>Catatan Sumber &amp; Metodologi</strong>
+      <span>
+        Disusun dari Pengumuman Sekretariat Jenderal Kementerian Hukum RI Nomor SEK.2-KP.02.01-326 Tahun Anggaran 2026, PermenPANRB No. 18/2026, KepmenPANRB No. 674/2026, PermenPANRB No. 27/2021 Pasal 37, Pengumuman Rekrutmen Kejaksaan RI PENG-1/2026, serta materi bank soal latihan SKD/TIU CPNS.
+      </span>
+      <span>
+        Navigasi Portal: <a href="index.html">Beranda (index.html)</a> &middot; <a href="twk.html">Latihan TWK</a> &middot; <a href="tiu.html">Latihan TIU</a> &middot; <a href="tkp.html">Latihan TKP</a> &middot; <a href="skb.html">Panduan SKB</a>
+      </span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        category: `verbal`,
+        subLabel: `Verbal · Analogi`,
+        source: `Kisi-Kisi TKD CPNS`,
+        prompt: `Sungai : Jembatan = ...`,
+        options: [
+          `Marka : jalan`,
+          `Rintangan : godaan`,
+          `Janji : tepati`,
+          `Kayu : terbakar`,
+          `Masalah : jalan keluar`
+        ],
+        answer: 4,
+        steps: [
+          `Identifikasi hubungan kata pada soal: <strong>Jembatan</strong> adalah sarana untuk mengatasi atau melewati <strong>sungai</strong>.`,
+          `Uji hubungan "kendala : sarana penyelesaian" ke tiap opsi.`,
+          `<strong>Masalah : jalan keluar</strong> memiliki hubungan identik, yakni jalan keluar adalah sarana untuk mengatasi masalah.`
+        ]
+      },
+      {
+        id: 2,
+        category: `verbal`,
+        subLabel: `Verbal · Analogi`,
+        source: `Kisi-Kisi TKD CPNS`,
+        prompt: `Gundul : Rambut = ...`,
+        options: [
+          `Bugil : pakaian`,
+          `Keramik : lantai`,
+          `Kepala : botak`,
+          `Mogok : mobil`,
+          `Rambut : bulu`
+        ],
+        answer: 0,
+        steps: [
+          `Tentukan relasi konsep: <strong>Gundul</strong> menyatakan kondisi ketiadaan <strong>rambut</strong>.`,
+          `Cari urutan sepadan (kondisi ketiadaan : atribut yang tidak ada).`,
+          `<strong>Bugil : pakaian</strong> menunjukkan kondisi ketiadaan pakaian (Opsi C terbalik posisinya karena kepala yang menjadi objek, bukan kondisi sebelum atribut).`
+        ]
+      },
+      {
+        id: 3,
+        category: `verbal`,
+        subLabel: `Verbal · Analogi`,
+        source: `Kisi-Kisi TKD CPNS`,
+        prompt: `Air : Es = Uap : ...`,
+        options: [
+          `Air`,
+          `Udara`,
+          `Basah`,
+          `Mendidih`,
+          `Awan`
+        ],
+        answer: 0,
+        steps: [
+          `<strong>Air</strong> jika didinginkan berubah menjadi <strong>es</strong>.`,
+          `Dengan pola proses pendinginan (kondensasi) yang sama, <strong>uap</strong> jika didinginkan berubah menjadi <strong>air</strong>.`,
+          `Selain itu, es dan uap sama-sama merupakan bentuk perubahan wujud dari air.`
+        ]
+      },
+      {
+        id: 4,
+        category: `verbal`,
+        subLabel: `Verbal · Analisis Wacana`,
+        source: `Latihan TIU Verbal`,
+        prompt: `Peraturan di Kota X menyatakan jika sebuah keluarga memiliki anak lebih dari dua, maka wajib memiliki asuransi pendidikan bagi anaknya. Jika pernyataan di atas benar, manakah pernyataan berikut yang harus benar?`,
+        options: [
+          `Jika anaknya satu, maka anaknya tidak perlu diasuransikan`,
+          `Jika anaknya dua, salah satu anaknya tidak diasuransikan`,
+          `Jika anaknya tiga, anak ketiga tidak diasuransikan`,
+          `Jika anaknya empat, paling tidak salah satu anaknya diasuransikan`,
+          `Semua keluarga di Kota X wajib memiliki asuransi pendidikan`
+        ],
+        answer: 3,
+        steps: [
+          `Ubah aturan menjadi implikasi logis: <em>Jika jumlah anak &gt; 2 (P), maka wajib memiliki asuransi pendidikan bagi anaknya (Q).</em>`,
+          `Jika sebuah keluarga memiliki <strong>empat anak</strong>, syarat P (&gt; 2) terpenuhi, sehingga konsekuensi Q pasti berlaku — artinya paling tidak salah satu anaknya diasuransikan.`,
+          `Opsi A dan B adalah kesesatan logika inversi karena peraturan tidak melarang keluarga beranak &le; 2 untuk ikut asuransi.`
+        ]
+      },
+      {
+        id: 5,
+        category: `verbal`,
+        subLabel: `Verbal · Penalaran Induktif (Update 2026)`,
+        source: `Kisi-Kisi KepmenPANRB 674/2026`,
+        prompt: `Sebuah instansi menerapkan sistem kerja fleksibel (WFA) dua hari seminggu untuk meningkatkan produktivitas ASN. Setelah 6 bulan, tingkat penyelesaian berkas tepat waktu naik 18%, sementara keluhan kelelahan kerja turun 25%. Manakah pernyataan yang PALING MEMPERKUAT argumen bahwa WFA mendorong kenaikan kinerja tersebut?`,
+        options: [
+          `Selama 6 bulan tersebut, jumlah pegawai tidak bertambah dan volume berkas masuk justru meningkat 10%.`,
+          `Pegawai mengaku lebih hemat biaya transportasi harian saat bekerja dari rumah.`,
+          `Instansi lain yang belum menerapkan WFA berencana melakukan evaluasi kinerja akhir tahun.`,
+          `Sebagian pegawai tetap memilih datang ke kantor karena koneksi internet kantor lebih cepat.`,
+          `Aplikasi presensi daring mengalami pembaruan tampilan antarmuka pada bulan ketiga.`
+        ],
+        answer: 0,
+        steps: [
+          `Tujuan soal adalah <strong>memperkuat klaim sebab-akibat</strong> bahwa WFA (sebab) menaikkan ketepatan waktu penyelesaian berkas (akibat).`,
+          `Untuk memperkuat argumen induktif, eliminasi kemungkinan penyebab lain (misal: berkurangnya beban kerja atau penambahan staf).`,
+          `Opsi A menunjukkan bahwa meski jumlah pegawai tetap dan beban berkas justru naik 10%, ketepatan waktu tetap naik 18% — membuktikan peningkatan efisiensi nyata sejak WFA diterapkan.`
+        ]
+      },
+      {
+        id: 6,
+        category: `numerik`,
+        subLabel: `Numerik · Berhitung Cepat`,
+        source: `Materi SKD Cendekia`,
+        prompt: `Hasil dari 0,75 &times; 8.888 adalah ...`,
+        options: [
+          `4.999`,
+          `6.788`,
+          `7.777`,
+          `6.666`,
+          `6.888`
+        ],
+        answer: 3,
+        steps: [
+          `Ubah desimal menjadi pecahan sederhana: 0,75 = <strong>3/4</strong>.`,
+          `Sederhanakan pembagian terlebih dahulu: 8.888 &divide; 4 = <strong>2.222</strong>.`,
+          `Kalikan hasilnya dengan pembilang: 3 &times; 2.222 = <strong>6.666</strong>.`
+        ]
+      },
+      {
+        id: 7,
+        category: `numerik`,
+        subLabel: `Numerik · Soal Cerita`,
+        source: `Soal Latihan TWK-TIU-TKP #53`,
+        prompt: `Di dalam suatu kelas terdapat 30 siswa dan nilai rata-rata tes matematika adalah p. Pak guru matematika mereka menaikkan nilai setiap siswa sebesar 10. Tentukan rata-rata nilai baru siswa tersebut!`,
+        options: [
+          `p + 300`,
+          `10p`,
+          `p + 10`,
+          `p + 30`,
+          `30p`
+        ],
+        answer: 2,
+        steps: [
+          `Total nilai awal dari 30 siswa = 30 &times; p = <strong>30p</strong>.`,
+          `Karena nilai setiap siswa dinaikkan 10, total penambahan = 30 &times; 10 = <strong>300</strong>.`,
+          `Rata-rata baru = (30p + 300) &divide; 30 = <strong>p + 10</strong>.`
+        ]
+      },
+      {
+        id: 8,
+        category: `numerik`,
+        subLabel: `Numerik · Soal Cerita`,
+        source: `Soal Latihan TWK-TIU-TKP #55`,
+        prompt: `Sebuah mobil dapat menempuh 20 mil per galon bensin jika berjalan dengan kecepatan 50 mil/jam. Dengan kecepatan 60 mil/jam, jarak yang dapat ditempuh berkurang 12%. Berapakah jarak yang dapat ditempuh mobil tersebut dengan 11 galon bensin pada kecepatan 60 mil/jam?`,
+        options: [
+          `195,1 mil`,
+          `200 mil`,
+          `204,3 mil`,
+          `193,6 mil`,
+          `196 mil`
+        ],
+        answer: 3,
+        steps: [
+          `Hitung jarak per galon pada kecepatan 60 mil/jam: berkurang 12% dari 20 mil = 20 &minus; (0,12 &times; 20) = 20 &minus; 2,4 = <strong>17,6 mil/galon</strong>.`,
+          `Kalikan efisiensi baru dengan 11 galon bensin: 11 &times; 17,6 = (10 &times; 17,6) + (1 &times; 17,6) = 176 + 17,6.`,
+          `Hasil akhir = <strong>193,6 mil</strong>.`
+        ]
+      },
+      {
+        id: 9,
+        category: `numerik`,
+        subLabel: `Numerik · Deret Angka`,
+        source: `Kisi-Kisi TKD CPNS #15`,
+        prompt: `Tentukan dua angka berikutnya pada deret: 10, 30, 32, 16, 48, 50, ..., ...`,
+        options: [
+          `18, 36`,
+          `98, 60`,
+          `58, 48`,
+          `25, 75`,
+          `32, 64`
+        ],
+        answer: 3,
+        steps: [
+          `Amati lompatan pola berulang setiap 3 operasi: <strong>(&times; 3)</strong>, lalu <strong>(+ 2)</strong>, lalu <strong>(&divide; 2)</strong>.`,
+          `Cek barisan: 10 (&times;3) = 30; 30 (+2) = 32; 32 (&divide;2) = 16; 16 (&times;3) = 48; 48 (+2) = 50.`,
+          `Operasi berikutnya adalah 50 (&divide;2) = <strong>25</strong>, diikuti 25 (&times;3) = <strong>75</strong>.`
+        ]
+      },
+      {
+        id: 10,
+        category: `numerik`,
+        subLabel: `Numerik · Deret Angka & Huruf`,
+        source: `Kisi-Kisi TKD CPNS #37`,
+        prompt: `Tentukan dua angka berikutnya pada deret: 3, 7, 16, 35, 74, ..., ...`,
+        options: [
+          `109, 48`,
+          `148, 310`,
+          `153, 312`,
+          `153, 328`,
+          `158, 328`
+        ],
+        answer: 2,
+        steps: [
+          `Uji pola bertingkat dengan pengali 2 dan penambah berurutan (+1, +2, +3, +4, ...):`,
+          `(3 &times; 2) + 1 = 7; (7 &times; 2) + 2 = 16; (16 &times; 2) + 3 = 35; (35 &times; 2) + 4 = 74.`,
+          `Suku ke-6: (74 &times; 2) + 5 = 148 + 5 = <strong>153</strong>. Suku ke-7: (153 &times; 2) + 6 = 306 + 6 = <strong>312</strong>.`
+        ]
+      },
+      {
+        id: 11,
+        category: `numerik`,
+        subLabel: `Numerik · Tabel Matriks & Kecukupan Data (Update 2026)`,
+        source: `Kisi-Kisi KepmenPANRB 674/2026`,
+        prompt: `Perhatikan pola angka pada matriks 3&times;3 berikut, lalu tentukan nilai yang tepat untuk mengisi kotak bertanda [ ? ]!`,
+        matrix: [
+          [3, 5, 16],
+          [7, 4, 22],
+          [8, 6, `?`]
+        ],
+        options: [
+          `24`,
+          `26`,
+          `28`,
+          `30`,
+          `32`
+        ],
+        answer: 2,
+        steps: [
+          `Cari hubungan antar-kolom pada tiap baris: (Kolom 1 + Kolom 2) &times; 2 = Kolom 3.`,
+          `Verifikasi Baris 1: (3 + 5) &times; 2 = 8 &times; 2 = <strong>16</strong>. Baris 2: (7 + 4) &times; 2 = 11 &times; 2 = <strong>22</strong>.`,
+          `Terapkan ke Baris 3: (8 + 6) &times; 2 = 14 &times; 2 = <strong>28</strong>.`
+        ]
+      },
+      {
+        id: 12,
+        category: `logis`,
+        subLabel: `Logis · Silogisme`,
+        source: `Kisi-Kisi TKD CPNS #54`,
+        prompt: `Beberapa dosen bergabung dalam tim Karawitan. Tim Karawitan tidak ada yang menjadi pemain tenis. Kesimpulan yang paling tepat adalah ...`,
+        options: [
+          `Ada beberapa dosen yang menjadi pemain tenis`,
+          `Beberapa dosen bukan pemain tenis`,
+          `Tidak ada dosen yang menjadi pemain tenis`,
+          `Beberapa pemain tenis bukanlah merupakan tim Karawitan`,
+          `Tim Karawitan hanya cocok menjadi dosen`
+        ],
+        answer: 1,
+        steps: [
+          `Premis 1: Sebagian dosen &isin; Tim Karawitan.`,
+          `Premis 2: Seluruh anggota Tim Karawitan &notin; Pemain tenis.`,
+          `Akibatnya, kelompok dosen yang masuk dalam Tim Karawitan pasti bukan pemain tenis &rarr; <strong>Beberapa dosen bukan pemain tenis</strong>. (Opsi C salah karena dosen di luar Tim Karawitan belum tentu bukan pemain tenis).`
+        ]
+      },
+      {
+        id: 13,
+        category: `logis`,
+        subLabel: `Logis · Silogisme`,
+        source: `Kisi-Kisi TKD CPNS #56`,
+        prompt: `Semua dosen adalah sarjana. Sementara dosen adalah ahli bahasa. Jadi ...`,
+        options: [
+          `Sementara ahli bahasa adalah sarjana`,
+          `Sementara sarjana adalah dosen`,
+          `Sementara ahli bahasa adalah dosen`,
+          `Semua ahli bahasa adalah sarjana`,
+          `Walaupun sarjana, tetapi bukan ahli bahasa`
+        ],
+        answer: 0,
+        steps: [
+          `Kata "sementara" dalam logika silogisme berarti <strong>sebagian</strong> (minimal ada satu irisan).`,
+          `Karena semua dosen berstatus sarjana, maka sebagian dosen yang berprofesi sebagai ahli bahasa otomatis juga berstatus sarjana.`,
+          `Kesimpulan sah: <strong>Sementara ahli bahasa adalah sarjana</strong>.`
+        ]
+      },
+      {
+        id: 14,
+        category: `logis`,
+        subLabel: `Logis · Penarikan Kesimpulan`,
+        source: `Kisi-Kisi TKD CPNS #59`,
+        prompt: `Semua insinyur sipil pandai matematika. Sarwono bukan insinyur sipil. Jadi ...`,
+        options: [
+          `Sarwono tidak pandai dalam matematika`,
+          `Sarwono adalah sarjana sastra`,
+          `Sarwono bukan sarjana`,
+          `Sarwono pandai dalam matematika`,
+          `Tidak ada kesimpulan yang benar`
+        ],
+        answer: 4,
+        steps: [
+          `Premis mayor berbentuk implikasi: Insinyur sipil (P) &rarr; Pandai matematika (Q).`,
+          `Premis minor menyatakan bukan P (&not;P: Sarwono bukan insinyur sipil).`,
+          `Dalam logika deduktif, dari P &rarr; Q dan &not;P tidak dapat ditarik kesimpulan apa pun tentang Q (Sarwono bisa saja pandai matematika dari bidang lain, atau tidak). Jadi <strong>tidak ada kesimpulan yang benar</strong>.`
+        ]
+      },
+      {
+        id: 15,
+        category: `logis`,
+        subLabel: `Analitis · Urutan Perbandingan`,
+        source: `Kisi-Kisi TKD CPNS #49`,
+        prompt: `Tabungan Andrea lebih banyak daripada jumlah tabungan Bertha dan Intan. Tabungan Bertha lebih banyak daripada tabungan Intan. Tabungan Diana lebih banyak daripada jumlah tabungan Andrea, Bertha, dan Intan. Pernyataan yang PASTI BENAR adalah ...`,
+        options: [
+          `Tabungan Andrea lebih banyak daripada tabungan Diana`,
+          `Jumlah tabungan Diana dan Intan sama dengan jumlah tabungan Andrea dan Bertha`,
+          `Tabungan Diana merupakan penjumlahan tabungan Andrea, Bertha, dan Intan`,
+          `Yang mempunyai tabungan paling banyak adalah Andrea`,
+          `Intan mempunyai tabungan paling sedikit`
+        ],
+        answer: 4,
+        steps: [
+          `Susun pertidaksamaan: (1) A &gt; B + I (artinya A &gt; B dan A &gt; I); (2) B &gt; I; (3) D &gt; A + B + I (artinya D &gt; A).`,
+          `Gabungkan seluruh urutan dari terbesar ke terkecil: <strong>D &gt; A &gt; B &gt; I</strong>.`,
+          `Dengan demikian, pernyataan yang pasti benar adalah <strong>Intan mempunyai tabungan paling sedikit</strong>.`
+        ]
+      },
+      {
+        id: 16,
+        category: `figural`,
+        subLabel: `Figural · Pencerminan`,
+        source: `Pola Figural Pencerminan`,
+        prompt: `Tentukan gambar yang merupakan hasil pencerminan yang tepat jika cermin vertikal diletakkan di sebelah kanan bangun soal!`,
+        figuralType: `mirror`,
+        options: [`Opsi A`, `Opsi B`, `Opsi C`, `Opsi D`, `Opsi E`],
+        answer: 1,
+        steps: [
+          `Pada pencerminan vertikal (kiri-kanan), posisi atas dan bawah tetap sama, sedangkan posisi kiri dan kanan bertukar secara simetris.`,
+          `Pada gambar soal, sisi tegak segitiga siku-siku berada di kiri-bawah dan titik hitam berada di kanan-atas.`,
+          `Hasil cerminannya (<strong>Opsi B</strong>) menempatkan sisi tegak segitiga siku-siku di kanan-bawah menghadap ke kiri, dan titik hitam berpindah ke kiri-atas.`
+        ]
+      },
+      {
+        id: 17,
+        category: `figural`,
+        subLabel: `Figural · Serial Pergeseran Elemen`,
+        source: `Simulasi Tes Gambar`,
+        prompt: `Perhatikan perubahan posisi segitiga dan lingkaran pada 3 kotak pertama. Gambar manakah yang tepat untuk mengisi kotak ke-4?`,
+        figuralType: `serial_quadrant`,
+        options: [`Opsi A`, `Opsi B`, `Opsi C`, `Opsi D`, `Opsi E`],
+        answer: 2,
+        steps: [
+          `Lacak <strong>segitiga</strong>: bergerak 1 kuadran searah jarum jam (Kiri-Atas &rarr; Kanan-Atas &rarr; Kanan-Bawah &rarr; <strong>Kiri-Bawah</strong>).`,
+          `Lacak <strong>lingkaran hitam</strong>: bergerak 1 kuadran berlawanan arah jarum jam (Kanan-Atas &rarr; Kiri-Atas &rarr; Kiri-Bawah &rarr; <strong>Kanan-Bawah</strong>).`,
+          `Kombinasi keduanya pada kotak ke-4 ditunjukkan oleh <strong>Opsi C</strong>.`
+        ]
+      },
+      {
+        id: 18,
+        category: `figural`,
+        subLabel: `Figural · Ketidaksamaan Pola`,
+        source: `Simulasi Tes Gambar`,
+        prompt: `Dari lima gambar berikut, tentukan satu gambar yang memiliki pola BERBEDA dari keempat gambar lainnya!`,
+        figuralType: `odd_one`,
+        options: [`Opsi A`, `Opsi B`, `Opsi C`, `Opsi D`, `Opsi E`],
+        answer: 2,
+        steps: [
+          `Hitung kesesuaian antara jumlah sisi poligon dengan jumlah titik hitam di dalamnya.`,
+          `Opsi A (segitiga: 3 sisi, 3 titik), Opsi B (persegi: 4 sisi, 4 titik), Opsi D (segienam: 6 sisi, 6 titik), dan Opsi E (belah ketupat: 4 sisi, 4 titik) mengikuti aturan <strong>jumlah titik = jumlah sisi</strong>.`,
+          `<strong>Opsi C</strong> adalah segilima (5 sisi) tetapi hanya berisi <strong>4 titik</strong>, sehingga memiliki pola berbeda.`
+        ]
+      },
+      {
+        id: 19,
+        category: `figural`,
+        subLabel: `Figural · Analogi Gambar`,
+        source: `PermenPANRB No. 27/2021 Ps. 37`,
+        prompt: `Gunakan hubungan perubahan pada pasangan gambar pertama untuk menentukan hasil transformasi pada pasangan gambar kedua!`,
+        figuralType: `analogy`,
+        options: [`Opsi A`, `Opsi B`, `Opsi C`, `Opsi D`, `Opsi E`],
+        answer: 3,
+        steps: [
+          `Amati dua aturan pada pasangan pertama: (1) <strong>Bentuk luar dan dalam bertukar tempat</strong> (persegi &amp; lingkaran bertukar), dan (2) <strong>Warna isi tertukar</strong> (luar menjadi hitam solid, dalam menjadi putih).`,
+          `Pasangan kedua memiliki Segitiga putih di luar dan Belah Ketupat hitam di dalam.`,
+          `Maka hasilnya (<strong>Opsi D</strong>) adalah <strong>Belah Ketupat besar hitam di luar</strong> dengan <strong>Segitiga kecil putih di dalam</strong>.`
+        ]
+      },
+      {
+        id: 20,
+        category: `figural`,
+        subLabel: `Figural · Serial Rotasi & Penambahan`,
+        source: `PermenPANRB No. 27/2021 Ps. 37`,
+        prompt: `Tentukan gambar ke-4 yang melanjutkan pola rotasi arah panah dan pertambahan garis ekor berikut!`,
+        figuralType: `serial_arrow`,
+        options: [`Opsi A`, `Opsi B`, `Opsi C`, `Opsi D`, `Opsi E`],
+        answer: 4,
+        steps: [
+          `Aturan 1 (Arah panah): Berputar 90&deg; searah jarum jam tiap langkah (Atas &rarr; Kanan &rarr; Bawah &rarr; <strong>Kiri</strong>).`,
+          `Aturan 2 (Garis ekor): Jumlah garis tegak lurus di pangkal bertambah 1 tiap langkah (1 &rarr; 2 &rarr; 3 &rarr; <strong>4 garis</strong>).`,
+          `Gambar dengan panah mengarah ke kiri dan 4 garis ekor adalah <strong>Opsi E</strong>.`
+        ]
+      }
+    ];
+
+    const DEFAULT_TIMER_SECONDS = 28 * 60 + 30;
+
+    let appState = {
+      answers: {},
+      flags: [],
+      mode: `belajar`,
+      filter: `all`,
+      submitted: false,
+      revealedIds: [],
+      timerSeconds: DEFAULT_TIMER_SECONDS,
+      timerRunning: false,
+      sim: {
+        formasi: `umum`,
+        tiu: 95,
+        twk: 85,
+        tkp: 180,
+        skb: 75
+      }
+    };
+
+    let timerInterval = null;
+
+    function renderFiguralStem(type) {
+      if (type === `mirror`) {
+        return `
+          <div class="figural-stem">
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Bangun soal pencerminan">
+                <rect x="4" y="4" width="92" height="92" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2"/>
+                <polygon points="18,22 18,82 68,82" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+                <circle cx="75" cy="26" r="10" fill="var(--on-surface)"/>
+              </svg>
+              <span class="figural-box-label">Bangun Asal</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; padding: 0 var(--space-xs);">
+              <svg width="24" height="92" viewBox="0 0 24 92" aria-label="Garis cermin vertikal">
+                <line x1="12" y1="4" x2="12" y2="88" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4"/>
+              </svg>
+              <span class="figural-box-label">Cermin</span>
+            </div>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Hasil pencerminan yang dicari">
+                <rect x="4" y="4" width="92" height="92" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 4"/>
+                <text x="50" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="var(--primary)">?</text>
+              </svg>
+              <span class="figural-box-label">Hasil</span>
+            </div>
+          </div>`;
+      }
+      if (type === `serial_quadrant`) {
+        const frames = [
+          { tri: 0, circ: 1, label: `1` },
+          { tri: 1, circ: 0, label: `2` },
+          { tri: 2, circ: 3, label: `3` }
+        ];
+        const coords = [
+          { x: 27, y: 27 },
+          { x: 73, y: 27 },
+          { x: 73, y: 73 },
+          { x: 27, y: 73 }
+        ];
+        let html = `<div class="figural-stem">`;
+        frames.forEach(function(f) {
+          const tc = coords[f.tri];
+          const cc = coords[f.circ];
+          html += `
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Kotak seri ${f.label}">
+                <rect x="4" y="4" width="92" height="92" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+                <line x1="50" y1="4" x2="50" y2="96" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <line x1="4" y1="50" x2="96" y2="50" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <polygon points="${tc.x},${tc.y - 11} ${tc.x - 11},${tc.y + 10} ${tc.x + 11},${tc.y + 10}" fill="var(--primary)"/>
+                <circle cx="${cc.x}" cy="${cc.y}" r="10" fill="var(--on-surface)"/>
+              </svg>
+              <span class="figural-box-label">Kotak ${f.label}</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">&rarr;</span>`;
+        });
+        html += `
+          <div class="figural-box">
+            <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Kotak seri ke-4 yang dicari">
+              <rect x="4" y="4" width="92" height="92" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="50" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="var(--primary)">?</text>
+            </svg>
+            <span class="figural-box-label">Kotak 4</span>
+          </div></div>`;
+        return html;
+      }
+      if (type === `odd_one`) {
+        return ``;
+      }
+      if (type === `analogy`) {
+        return `
+          <div class="figural-stem">
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Pasangan 1 awal">
+                <rect x="14" y="14" width="72" height="72" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/>
+                <circle cx="50" cy="50" r="16" fill="var(--on-surface)"/>
+              </svg>
+              <span class="figural-box-label">Awal 1</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">&rarr;</span>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Pasangan 1 hasil">
+                <circle cx="50" cy="50" r="38" fill="var(--on-surface)"/>
+                <rect x="36" y="36" width="28" height="28" fill="var(--background)"/>
+              </svg>
+              <span class="figural-box-label">Hasil 1</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">::</span>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Pasangan 2 awal">
+                <polygon points="50,12 12,86 88,86" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/>
+                <polygon points="50,42 66,58 50,74 34,58" fill="var(--on-surface)"/>
+              </svg>
+              <span class="figural-box-label">Awal 2</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">&rarr;</span>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Pasangan 2 hasil yang dicari">
+                <rect x="4" y="4" width="92" height="92" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 4"/>
+                <text x="50" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="var(--primary)">?</text>
+              </svg>
+              <span class="figural-box-label">Hasil 2</span>
+            </div>
+          </div>`;
+      }
+      if (type === `serial_arrow`) {
+        return `
+          <div class="figural-stem">
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Panah ke atas 1 garis">
+                <line x1="50" y1="80" x2="50" y2="20" stroke="var(--on-surface)" stroke-width="4"/>
+                <polygon points="50,12 38,30 62,30" fill="var(--on-surface)"/>
+                <line x1="36" y1="74" x2="64" y2="74" stroke="var(--primary)" stroke-width="3"/>
+              </svg>
+              <span class="figural-box-label">Pola 1</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">&rarr;</span>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Panah ke kanan 2 garis">
+                <line x1="20" y1="50" x2="80" y2="50" stroke="var(--on-surface)" stroke-width="4"/>
+                <polygon points="88,50 70,38 70,62" fill="var(--on-surface)"/>
+                <line x1="24" y1="36" x2="24" y2="64" stroke="var(--primary)" stroke-width="3"/>
+                <line x1="32" y1="36" x2="32" y2="64" stroke="var(--primary)" stroke-width="3"/>
+              </svg>
+              <span class="figural-box-label">Pola 2</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">&rarr;</span>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Panah ke bawah 3 garis">
+                <line x1="50" y1="20" x2="50" y2="80" stroke="var(--on-surface)" stroke-width="4"/>
+                <polygon points="50,88 38,70 62,70" fill="var(--on-surface)"/>
+                <line x1="36" y1="22" x2="64" y2="22" stroke="var(--primary)" stroke-width="3"/>
+                <line x1="36" y1="29" x2="64" y2="29" stroke="var(--primary)" stroke-width="3"/>
+                <line x1="36" y1="36" x2="64" y2="36" stroke="var(--primary)" stroke-width="3"/>
+              </svg>
+              <span class="figural-box-label">Pola 3</span>
+            </div>
+            <span class="figural-arrow" aria-hidden="true">&rarr;</span>
+            <div class="figural-box">
+              <svg class="figural-svg" viewBox="0 0 100 100" aria-label="Pola 4 yang dicari">
+                <rect x="4" y="4" width="92" height="92" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 4"/>
+                <text x="50" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="var(--primary)">?</text>
+              </svg>
+              <span class="figural-box-label">Pola 4</span>
+            </div>
+          </div>`;
+      }
+      return ``;
+    }
+
+    function renderFiguralOptionSvg(type, idx) {
+      if (type === `mirror`) {
+        const variants = [
+          `<polygon points="18,22 18,82 68,82" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="75" cy="26" r="10" fill="var(--on-surface)"/>`,
+          `<polygon points="82,22 82,82 32,82" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="25" cy="26" r="10" fill="var(--on-surface)"/>`,
+          `<polygon points="82,78 82,18 32,18" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="25" cy="74" r="10" fill="var(--on-surface)"/>`,
+          `<polygon points="82,22 82,82 32,82" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="75" cy="26" r="10" fill="var(--on-surface)"/>`,
+          `<polygon points="18,78 18,18 68,18" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/><circle cx="75" cy="74" r="10" fill="var(--on-surface)"/>`
+        ];
+        return `<svg class="figural-svg" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>${variants[idx]}</svg>`;
+      }
+
+      if (type === `serial_quadrant`) {
+        const coords = [
+          { x: 27, y: 27 },
+          { x: 73, y: 27 },
+          { x: 73, y: 73 },
+          { x: 27, y: 73 }
+        ];
+        const pairs = [
+          { tri: 3, circ: 0 },
+          { tri: 0, circ: 2 },
+          { tri: 3, circ: 2 },
+          { tri: 2, circ: 3 },
+          { tri: 1, circ: 2 }
+        ];
+        const p = pairs[idx];
+        const tc = coords[p.tri];
+        const cc = coords[p.circ];
+        return `
+          <svg class="figural-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="4" y="4" width="92" height="92" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="50" y1="4" x2="50" y2="96" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="4" y1="50" x2="96" y2="50" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <polygon points="${tc.x},${tc.y - 11} ${tc.x - 11},${tc.y + 10} ${tc.x + 11},${tc.y + 10}" fill="var(--primary)"/>
+            <circle cx="${cc.x}" cy="${cc.y}" r="10" fill="var(--on-surface)"/>
+          </svg>`;
+      }
+
+      if (type === `odd_one`) {
+        const shapes = [
+          `<polygon points="50,12 12,84 88,84" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="50" cy="46" r="5" fill="var(--on-surface)"/><circle cx="37" cy="70" r="5" fill="var(--on-surface)"/><circle cx="63" cy="70" r="5" fill="var(--on-surface)"/>`,
+          `<rect x="16" y="16" width="68" height="68" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="36" cy="36" r="5" fill="var(--on-surface)"/><circle cx="64" cy="36" r="5" fill="var(--on-surface)"/><circle cx="36" cy="64" r="5" fill="var(--on-surface)"/><circle cx="64" cy="64" r="5" fill="var(--on-surface)"/>`,
+          `<polygon points="50,12 88,39 73,84 27,84 12,39" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="38" cy="42" r="5" fill="var(--on-surface)"/><circle cx="62" cy="42" r="5" fill="var(--on-surface)"/><circle cx="38" cy="66" r="5" fill="var(--on-surface)"/><circle cx="62" cy="66" r="5" fill="var(--on-surface)"/>`,
+          `<polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="50" cy="30" r="4.5" fill="var(--on-surface)"/><circle cx="34" cy="42" r="4.5" fill="var(--on-surface)"/><circle cx="66" cy="42" r="4.5" fill="var(--on-surface)"/><circle cx="34" cy="58" r="4.5" fill="var(--on-surface)"/><circle cx="66" cy="58" r="4.5" fill="var(--on-surface)"/><circle cx="50" cy="70" r="4.5" fill="var(--on-surface)"/>`,
+          `<polygon points="50,10 90,50 50,90 10,50" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="50" cy="34" r="5" fill="var(--on-surface)"/><circle cx="36" cy="50" r="5" fill="var(--on-surface)"/><circle cx="64" cy="50" r="5" fill="var(--on-surface)"/><circle cx="50" cy="66" r="5" fill="var(--on-surface)"/>`
+        ];
+        return `<svg class="figural-svg" viewBox="0 0 100 100" aria-hidden="true">${shapes[idx]}</svg>`;
+      }
+
+      if (type === `analogy`) {
+        const items = [
+          `<polygon points="50,10 90,50 50,90 10,50" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><polygon points="50,36 35,64 65,64" fill="var(--on-surface)"/>`,
+          `<polygon points="50,12 12,86 88,86" fill="var(--on-surface)"/><polygon points="50,42 66,58 50,74 34,58" fill="var(--background)"/>`,
+          `<polygon points="50,10 90,50 50,90 10,50" fill="var(--on-surface)"/><rect x="37" y="37" width="26" height="26" fill="var(--background)"/>`,
+          `<polygon points="50,10 90,50 50,90 10,50" fill="var(--on-surface)"/><polygon points="50,34 34,63 66,63" fill="var(--background)"/>`,
+          `<polygon points="50,12 12,86 88,86" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/><polygon points="50,42 66,58 50,74 34,58" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>`
+        ];
+        return `<svg class="figural-svg" viewBox="0 0 100 100" aria-hidden="true">${items[idx]}</svg>`;
+      }
+
+      if (type === `serial_arrow`) {
+        const arrows = [
+          `<line x1="80" y1="50" x2="20" y2="50" stroke="var(--on-surface)" stroke-width="4"/><polygon points="12,50 30,38 30,62" fill="var(--on-surface)"/><line x1="76" y1="36" x2="76" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="69" y1="36" x2="69" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="62" y1="36" x2="62" y2="64" stroke="var(--primary)" stroke-width="3"/>`,
+          `<line x1="50" y1="80" x2="50" y2="20" stroke="var(--on-surface)" stroke-width="4"/><polygon points="50,12 38,30 62,30" fill="var(--on-surface)"/><line x1="36" y1="78" x2="64" y2="78" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="71" x2="64" y2="71" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="64" x2="64" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="57" x2="64" y2="57" stroke="var(--primary)" stroke-width="3"/>`,
+          `<line x1="50" y1="20" x2="50" y2="80" stroke="var(--on-surface)" stroke-width="4"/><polygon points="50,88 38,70 62,70" fill="var(--on-surface)"/><line x1="36" y1="22" x2="64" y2="22" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="29" x2="64" y2="29" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="36" x2="64" y2="36" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="43" x2="64" y2="43" stroke="var(--primary)" stroke-width="3"/>`,
+          `<line x1="20" y1="50" x2="80" y2="50" stroke="var(--on-surface)" stroke-width="4"/><polygon points="88,50 70,38 70,62" fill="var(--on-surface)"/><line x1="22" y1="36" x2="22" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="29" y1="36" x2="29" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="36" y1="36" x2="36" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="43" y1="36" x2="43" y2="64" stroke="var(--primary)" stroke-width="3"/>`,
+          `<line x1="80" y1="50" x2="20" y2="50" stroke="var(--on-surface)" stroke-width="4"/><polygon points="12,50 30,38 30,62" fill="var(--on-surface)"/><line x1="78" y1="36" x2="78" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="71" y1="36" x2="71" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="64" y1="36" x2="64" y2="64" stroke="var(--primary)" stroke-width="3"/><line x1="57" y1="36" x2="57" y2="64" stroke="var(--primary)" stroke-width="3"/>`
+        ];
+        return `<svg class="figural-svg" viewBox="0 0 100 100" aria-hidden="true">${arrows[idx]}</svg>`;
+      }
+      return ``;
+    }
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function isExplanationVisible(qId) {
+      if (appState.submitted) return true;
+      if (appState.mode === `belajar` && appState.answers[qId] !== undefined) return true;
+      return appState.revealedIds.indexOf(qId) !== -1;
+    }
+
+    function computeMetrics() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongOpenCount = 0;
+      let openCorrectCount = 0;
+
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (chosen !== undefined) {
+          answeredCount += 1;
+          if (chosen === q.answer) {
+            correctCount += 1;
+          }
+          if (isExplanationVisible(q.id)) {
+            if (chosen === q.answer) {
+              openCorrectCount += 1;
+            } else {
+              wrongOpenCount += 1;
+            }
+          }
+        }
+      });
+
+      const showAllScores = appState.submitted || appState.mode === `belajar`;
+      const visibleCorrect = showAllScores ? correctCount : openCorrectCount;
+      const rawScore = visibleCorrect * 5;
+      const projected35 = Math.round(((visibleCorrect / QUESTIONS.length) * 35)) * 5;
+
+      return {
+        answeredCount: answeredCount,
+        correctCount: correctCount,
+        visibleCorrect: visibleCorrect,
+        wrongOpenCount: wrongOpenCount,
+        rawScore: rawScore,
+        projected35: Math.min(175, projected35)
+      };
+    }
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return (m < 10 ? `0` + m : String(m)) + `:` + (r < 10 ? `0` + r : String(r));
+    }
+
+    function renderKpis() {
+      const m = computeMetrics();
+      const rawEl = document.getElementById(`kpi-raw-score`);
+      const rawSubEl = document.getElementById(`kpi-raw-sub`);
+      const projEl = document.getElementById(`kpi-projected-score`);
+      const projSubEl = document.getElementById(`kpi-projected-sub`);
+      const progEl = document.getElementById(`kpi-progress`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const projCard = document.getElementById(`kpi-projected-card`);
+      const syncBtnSpan = document.getElementById(`btn-sync-proj`);
+
+      if (rawEl) rawEl.textContent = m.rawScore + ` / 100`;
+      if (rawSubEl) {
+        if (appState.mode === `ujian` && !appState.submitted) {
+          rawSubEl.textContent = `Mode Ujian CAT aktif — nilai dihitung saat ujian diselesaikan.`;
+        } else {
+          rawSubEl.textContent = m.visibleCorrect + ` benar dari ` + QUESTIONS.length + ` soal (+5 poin per benar).`;
+        }
+      }
+
+      if (projEl) projEl.textContent = m.projected35 + ` / 175`;
+      if (syncBtnSpan) syncBtnSpan.textContent = String(m.projected35);
+
+      if (projSubEl && projCard) {
+        projCard.className = `inset`;
+        if (m.projected35 >= 80) {
+          projCard.className = `inset inset--positive`;
+          projSubEl.textContent = `Melampaui ambang batas Formasi Umum (80).`;
+        } else if (m.answeredCount > 0 && (appState.mode === `belajar` || appState.submitted)) {
+          projCard.className = `inset inset--warning`;
+          projSubEl.textContent = `Di bawah ambang batas Formasi Umum (butuh minimal 80 / 16 benar).`;
+        } else {
+          projSubEl.textContent = `Ambang batas Formasi Umum: 80 (setara 16 benar dari 35 soal).`;
+        }
+      }
+
+      if (progEl) progEl.textContent = m.answeredCount + ` / ` + QUESTIONS.length;
+      if (accEl) {
+        if (appState.mode === `ujian` && !appState.submitted) {
+          accEl.textContent = `Ragu-ragu ditandai: ` + appState.flags.length + ` soal.`;
+        } else {
+          accEl.textContent = `Terbuka: ` + m.visibleCorrect + ` benar, ` + m.wrongOpenCount + ` salah.`;
+        }
+      }
+    }
+
+    function renderTimerDisplay() {
+      const t = formatTimer(appState.timerSeconds);
+      const kpiTimer = document.getElementById(`kpi-timer`);
+      const disp = document.getElementById(`timer-display`);
+      const toggleBtn = document.getElementById(`btn-timer-toggle`);
+      const statusEl = document.getElementById(`kpi-timer-status`);
+      if (kpiTimer) kpiTimer.textContent = t;
+      if (disp) disp.textContent = t;
+      if (toggleBtn) toggleBtn.textContent = appState.timerRunning ? `Jeda Timer` : `Mulai Timer`;
+      if (statusEl) {
+        if (appState.timerSeconds <= 0) {
+          statusEl.textContent = `Waktu habis — silakan selesaikan dan koreksi ujian.`;
+        } else if (appState.timerRunning) {
+          statusEl.textContent = `Simulasi waktu sedang berjalan.`;
+        } else {
+          statusEl.textContent = `Alokasi proporsional 20 soal (dari 100 menit / 110 soal SKD).`;
+        }
+      }
+    }
+
+    function renderControls() {
+      const btnBelajar = document.getElementById(`btn-mode-belajar`);
+      const btnUjian = document.getElementById(`btn-mode-ujian`);
+      if (btnBelajar && btnUjian) {
+        btnBelajar.className = appState.mode === `belajar` ? `button button--active-toggle` : `button button--secondary`;
+        btnUjian.className = appState.mode === `ujian` ? `button button--active-toggle` : `button button--secondary`;
+      }
+
+      const filterRow = document.getElementById(`filter-btn-row`);
+      if (filterRow) {
+        const btns = filterRow.querySelectorAll(`button`);
+        btns.forEach(function(b) {
+          const f = b.getAttribute(`data-filter`);
+          b.className = f === appState.filter ? `button button--active-toggle` : `button button--secondary`;
+        });
+      }
+
+      const banner = document.getElementById(`exam-banner`);
+      if (banner) {
+        if (appState.submitted) {
+          const m = computeMetrics();
+          banner.style.display = `block`;
+          banner.className = m.projected35 >= 80 ? `inset inset--positive` : `inset inset--warning`;
+          banner.innerHTML = `<strong>Hasil Ujian Selesai:</strong> Anda menjawab benar <strong>` + m.correctCount + ` dari ` + QUESTIONS.length + ` soal</strong> (Skor latihan <strong>` + m.rawScore + `/100</strong>, proyeksi skala BKN <strong>` + m.projected35 + `/175</strong>). Seluruh kunci dan pembahasan telah dibuka di bawah.`;
+        } else {
+          banner.style.display = `none`;
+          banner.innerHTML = ``;
+        }
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`question-container`);
+      if (!container) return;
+
+      const filtered = QUESTIONS.filter(function(q) {
+        return appState.filter === `all` || q.category === appState.filter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-note"><strong>Tidak ada soal pada kategori ini.</strong> Pilih filter "Semua (20)" untuk menampilkan seluruh latihan soal TIU.</div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`, `E`];
+      let html = ``;
+
+      filtered.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        const isFlagged = appState.flags.indexOf(q.id) !== -1;
+        const showExp = isExplanationVisible(q.id);
+        const isFigural = Boolean(q.figuralType);
+        const numBadge = q.id < 10 ? `0` + q.id : String(q.id);
+
+        html += `<article class="question-item" id="soal-${q.id}">`;
+        html += `<div class="question-head">
+          <div class="question-id-wrap">
+            <span class="step-badge">${numBadge}</span>
+            <span class="status-tag">${q.subLabel}</span>
+            <span class="question-source">Acuan: ${q.source}</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="button ${isFlagged ? `button--active-toggle` : `button--secondary`}" onclick="toggleFlag(${q.id})">
+              ${isFlagged ? `Ditandai Ragu` : `Tandai Ragu-ragu`}
+            </button>`;
+
+        if (appState.mode === `belajar` && !showExp) {
+          html += `<button type="button" class="button button--secondary" onclick="revealExplanation(${q.id})">Lihat Pembahasan</button>`;
+        }
+
+        html += `</div></div>`;
+
+        html += `<p class="question-prompt">${q.prompt}</p>`;
+
+        if (q.matrix) {
+          html += `<table class="matrix-table" aria-label="Matriks angka 3 kali 3"><tbody>`;
+          q.matrix.forEach(function(row) {
+            html += `<tr>`;
+            row.forEach(function(cell) {
+              const cls = cell === `?` ? ` class="matrix-unknown"` : ``;
+              html += `<td${cls}>${cell}</td>`;
+            });
+            html += `</tr>`;
+          });
+          html += `</tbody></table>`;
+        }
+
+        if (isFigural) {
+          html += renderFiguralStem(q.figuralType);
+        }
+
+        html += `<div class="options-list ${isFigural ? `options-list--figural` : ``}" role="radiogroup" aria-label="Pilihan jawaban soal ${q.id}">`;
+
+        q.options.forEach(function(optText, idx) {
+          let cls = `option-btn` + (isFigural ? ` option-btn--figural` : ``);
+          if (showExp) {
+            if (idx === q.answer) {
+              cls += ` is-correct`;
+            } else if (chosen === idx) {
+              cls += ` is-wrong`;
+            }
+          } else if (chosen === idx) {
+            cls += ` is-selected`;
+          }
+
+          const content = isFigural
+            ? renderFiguralOptionSvg(q.figuralType, idx) + `<span>${letters[idx]}</span>`
+            : `<span class="option-key">${letters[idx]}</span><span>${optText}</span>`;
+
+          html += `<button type="button" class="${cls}" role="radio" aria-checked="${chosen === idx ? `true` : `false`}" onclick="selectOption(${q.id}, ${idx})">${content}</button>`;
+        });
+
+        html += `</div>`;
+
+        if (showExp) {
+          const isRight = chosen === q.answer;
+          const boxCls = chosen === undefined
+            ? `explanation-box`
+            : (isRight ? `explanation-box explanation-box--correct` : `explanation-box explanation-box--wrong`);
+
+          let verdictHtml = ``;
+          if (chosen === undefined) {
+            verdictHtml = `<p class="explanation-verdict">Belum dijawab &middot; Kunci Jawaban: ${letters[q.answer]}</p>`;
+          } else if (isRight) {
+            verdictHtml = `<p class="explanation-verdict explanation-verdict--correct">Benar (+5 poin) &middot; Kunci Jawaban: ${letters[q.answer]}</p>`;
+          } else {
+            verdictHtml = `<p class="explanation-verdict explanation-verdict--wrong">Kurang Tepat (0 poin) &middot; Jawaban Anda: ${letters[chosen]} &middot; Kunci: ${letters[q.answer]}</p>`;
+          }
+
+          let stepsHtml = `<ol class="explanation-steps">`;
+          q.steps.forEach(function(st) {
+            stepsHtml += `<li>${st}</li>`;
+          });
+          stepsHtml += `</ol>`;
+
+          html += `<div class="${boxCls}">${verdictHtml}${stepsHtml}</div>`;
+        }
+
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById(`nav-grid`);
+      if (!grid) return;
+
+      let html = ``;
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        const showExp = isExplanationVisible(q.id);
+        const flagged = appState.flags.indexOf(q.id) !== -1;
+
+        let cls = `nav-cell`;
+        if (showExp && chosen !== undefined) {
+          cls += chosen === q.answer ? ` is-correct` : ` is-wrong`;
+        } else if (chosen !== undefined) {
+          cls += ` is-answered`;
+        }
+        if (flagged) {
+          cls += ` is-flagged`;
+        }
+
+        html += `<button type="button" class="${cls}" onclick="jumpToQuestion(${q.id})" aria-label="Lompat ke soal nomor ${q.id}">${q.id}</button>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function renderBreakdown() {
+      const el = document.getElementById(`subtest-breakdown`);
+      if (!el) return;
+
+      const cats = [
+        { key: `verbal`, label: `Verbal & Penalaran Induktif` },
+        { key: `numerik`, label: `Numerik, Deret & Matriks` },
+        { key: `logis`, label: `Penalaran Logis & Analitis` },
+        { key: `figural`, label: `Kemampuan Figural` }
+      ];
+
+      let html = ``;
+      cats.forEach(function(c) {
+        const items = QUESTIONS.filter(function(q) { return q.category === c.key; });
+        let right = 0;
+        let graded = 0;
+        items.forEach(function(q) {
+          if (isExplanationVisible(q.id) && appState.answers[q.id] !== undefined) {
+            graded += 1;
+            if (appState.answers[q.id] === q.answer) right += 1;
+          }
+        });
+        const pct = items.length > 0 ? Math.round((right / items.length) * 100) : 0;
+        html += `
+          <div class="stat-row">
+            <div class="stat-row-head">
+              <span>${c.label}</span>
+              <span>${right}/${items.length} (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>`;
+      });
+      el.innerHTML = html;
+    }
+
+    function renderSimulator() {
+      const formasiEl = document.getElementById(`sim-formasi`);
+      const tiuS = document.getElementById(`sim-tiu-slider`);
+      const tiuN = document.getElementById(`sim-tiu-num`);
+      const twkS = document.getElementById(`sim-twk-slider`);
+      const twkN = document.getElementById(`sim-twk-num`);
+      const tkpS = document.getElementById(`sim-tkp-slider`);
+      const tkpN = document.getElementById(`sim-tkp-num`);
+      const skbS = document.getElementById(`sim-skb-slider`);
+      const skbN = document.getElementById(`sim-skb-num`);
+
+      if (formasiEl) formasiEl.value = appState.sim.formasi;
+      if (tiuS) tiuS.value = appState.sim.tiu;
+      if (tiuN) tiuN.value = appState.sim.tiu;
+      if (twkS) twkS.value = appState.sim.twk;
+      if (twkN) twkN.value = appState.sim.twk;
+      if (tkpS) tkpS.value = appState.sim.tkp;
+      if (tkpN) tkpN.value = appState.sim.tkp;
+      if (skbS) skbS.value = appState.sim.skb;
+      if (skbN) skbN.value = appState.sim.skb;
+
+      const twk = Number(appState.sim.twk);
+      const tiu = Number(appState.sim.tiu);
+      const tkp = Number(appState.sim.tkp);
+      const skb = Number(appState.sim.skb);
+      const totalSkd = twk + tiu + tkp;
+
+      let passes = false;
+      let reasons = [];
+
+      if (appState.sim.formasi === `umum`) {
+        if (twk < 65) reasons.push(`TWK (${twk}) di bawah ambang batas 65`);
+        if (tiu < 80) reasons.push(`TIU (${tiu}) di bawah ambang batas 80`);
+        if (tkp < 166) reasons.push(`TKP (${tkp}) di bawah ambang batas 166`);
+        passes = twk >= 65 && tiu >= 80 && tkp >= 166;
+      } else if (appState.sim.formasi === `cumlaude`) {
+        if (totalSkd < 311) reasons.push(`Kumulatif SKD (${totalSkd}) di bawah ambang batas 311`);
+        if (tiu < 85) reasons.push(`TIU (${tiu}) di bawah ambang batas khusus 85`);
+        passes = totalSkd >= 311 && tiu >= 85;
+      } else {
+        if (totalSkd < 286) reasons.push(`Kumulatif SKD (${totalSkd}) di bawah ambang batas 286`);
+        if (tiu < 60) reasons.push(`TIU (${tiu}) di bawah ambang batas khusus 60`);
+        passes = totalSkd >= 286 && tiu >= 60;
+      }
+
+      const skdContribution = (totalSkd / 550) * 100 * 0.4;
+      const skbContribution = skb * 0.6;
+      const finalScore = skdContribution + skbContribution;
+
+      const vBox = document.getElementById(`sim-verdict-box`);
+      const vTitle = document.getElementById(`sim-verdict-title`);
+      const vDetail = document.getElementById(`sim-verdict-detail`);
+      const fScore = document.getElementById(`sim-final-score`);
+      const wTotal = document.getElementById(`work-skd-total`);
+      const wSkdPart = document.getElementById(`work-skd-part`);
+      const wSkbPart = document.getElementById(`work-skb-part`);
+      const wRankNote = document.getElementById(`work-rank-note`);
+
+      if (vBox && vTitle && vDetail) {
+        if (passes) {
+          vBox.className = `inset inset--positive`;
+          vTitle.textContent = `MEMENUHI AMBANG BATAS (LULUS PG)`;
+          vDetail.textContent = `Seluruh syarat nilai minimal jalur formasi terpenuhi dengan total SKD ${totalSkd} dari 550.`;
+        } else {
+          vBox.className = `inset inset--error`;
+          vTitle.textContent = `TIDAK MEMENUHI SYARAT (TMS)`;
+          vDetail.textContent = `Penyebab gugur: ` + reasons.join(`; `) + `.`;
+        }
+      }
+
+      if (fScore) fScore.textContent = finalScore.toFixed(2);
+      if (wTotal) wTotal.textContent = totalSkd + ` / 550`;
+      if (wSkdPart) wSkdPart.textContent = skdContribution.toFixed(2);
+      if (wSkbPart) wSkbPart.textContent = skbContribution.toFixed(2);
+      if (wRankNote) {
+        wRankNote.textContent = passes
+          ? `Masuk seleksi peringkat terbaik 3x formasi menuju SKB`
+          : `Tidak dapat lanjut ke tahap pemeringkatan SKB`;
+      }
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderTimerDisplay();
+      renderControls();
+      renderQuestions();
+      renderNavigator();
+      renderBreakdown();
+      renderSimulator();
+    }
+
+    function selectOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderKpis();
+      renderQuestions();
+      renderNavigator();
+      renderBreakdown();
+      saveState();
+    }
+
+    function toggleFlag(qId) {
+      const pos = appState.flags.indexOf(qId);
+      if (pos === -1) {
+        appState.flags.push(qId);
+      } else {
+        appState.flags.splice(pos, 1);
+      }
+      renderKpis();
+      renderQuestions();
+      renderNavigator();
+      saveState();
+    }
+
+    function revealExplanation(qId) {
+      if (appState.revealedIds.indexOf(qId) === -1) {
+        appState.revealedIds.push(qId);
+      }
+      renderKpis();
+      renderQuestions();
+      renderNavigator();
+      renderBreakdown();
+      saveState();
+    }
+
+    function setExamMode(mode) {
+      appState.mode = mode;
+      renderAll();
+      saveState();
+    }
+
+    function setCategoryFilter(filterKey) {
+      appState.filter = filterKey;
+      renderControls();
+      renderQuestions();
+      saveState();
+    }
+
+    function submitExam() {
+      appState.submitted = true;
+      stopTimerInterval();
+      appState.timerRunning = false;
+      renderAll();
+      saveState();
+      const banner = document.getElementById(`exam-banner`);
+      if (banner) {
+        banner.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function resetExam(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.className = `button button--danger-armed`;
+        btn.textContent = `Klik Lagi untuk Konfirmasi Reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.className = `button button--secondary`;
+            btn.textContent = `Reset Semua Jawaban`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.className = `button button--secondary`;
+        btn.textContent = `Reset Semua Jawaban`;
+      }
+      appState.answers = {};
+      appState.flags = [];
+      appState.revealedIds = [];
+      appState.submitted = false;
+      renderAll();
+      saveState();
+    }
+
+    function jumpToQuestion(qId) {
+      if (appState.filter !== `all`) {
+        const q = QUESTIONS.find(function(item) { return item.id === qId; });
+        if (q && q.category !== appState.filter) {
+          appState.filter = `all`;
+          renderControls();
+          renderQuestions();
+        }
+      }
+      const target = document.getElementById(`soal-` + qId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function stopTimerInterval() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function toggleTimer() {
+      if (appState.timerRunning) {
+        appState.timerRunning = false;
+        stopTimerInterval();
+      } else {
+        if (appState.timerSeconds <= 0) {
+          appState.timerSeconds = DEFAULT_TIMER_SECONDS;
+        }
+        appState.timerRunning = true;
+        stopTimerInterval();
+        timerInterval = setInterval(function() {
+          if (appState.timerSeconds > 0) {
+            appState.timerSeconds -= 1;
+            renderTimerDisplay();
+            if (appState.timerSeconds % 10 === 0) {
+              saveState();
+            }
+          } else {
+            appState.timerRunning = false;
+            stopTimerInterval();
+            renderTimerDisplay();
+            saveState();
+          }
+        }, 1000);
+      }
+      renderTimerDisplay();
+      saveState();
+    }
+
+    function resetTimer() {
+      appState.timerRunning = false;
+      stopTimerInterval();
+      appState.timerSeconds = DEFAULT_TIMER_SECONDS;
+      renderTimerDisplay();
+      saveState();
+    }
+
+    function clampNum(val, min, max, step) {
+      let n = Number(val);
+      if (Number.isNaN(n)) n = min;
+      n = Math.max(min, Math.min(max, n));
+      if (step && step > 1) {
+        n = Math.round(n / step) * step;
+      } else {
+        n = Math.round(n);
+      }
+      return n;
+    }
+
+    function updateSimulatorFromSelect(val) {
+      appState.sim.formasi = val;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncTiuFromSlider(val) {
+      appState.sim.tiu = clampNum(val, 0, 175, 5);
+      const numEl = document.getElementById(`sim-tiu-num`);
+      if (numEl) numEl.value = appState.sim.tiu;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncTiuFromNumber(val) {
+      appState.sim.tiu = clampNum(val, 0, 175, 5);
+      const sliderEl = document.getElementById(`sim-tiu-slider`);
+      if (sliderEl) sliderEl.value = appState.sim.tiu;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncTwkFromSlider(val) {
+      appState.sim.twk = clampNum(val, 0, 150, 5);
+      const numEl = document.getElementById(`sim-twk-num`);
+      if (numEl) numEl.value = appState.sim.twk;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncTwkFromNumber(val) {
+      appState.sim.twk = clampNum(val, 0, 150, 5);
+      const sliderEl = document.getElementById(`sim-twk-slider`);
+      if (sliderEl) sliderEl.value = appState.sim.twk;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncTkpFromSlider(val) {
+      appState.sim.tkp = clampNum(val, 0, 225, 1);
+      const numEl = document.getElementById(`sim-tkp-num`);
+      if (numEl) numEl.value = appState.sim.tkp;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncTkpFromNumber(val) {
+      appState.sim.tkp = clampNum(val, 0, 225, 1);
+      const sliderEl = document.getElementById(`sim-tkp-slider`);
+      if (sliderEl) sliderEl.value = appState.sim.tkp;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncSkbFromSlider(val) {
+      appState.sim.skb = clampNum(val, 0, 100, 1);
+      const numEl = document.getElementById(`sim-skb-num`);
+      if (numEl) numEl.value = appState.sim.skb;
+      renderSimulator();
+      saveState();
+    }
+
+    function syncSkbFromNumber(val) {
+      appState.sim.skb = clampNum(val, 0, 100, 1);
+      const sliderEl = document.getElementById(`sim-skb-slider`);
+      if (sliderEl) sliderEl.value = appState.sim.skb;
+      renderSimulator();
+      saveState();
+    }
+
+    function applyPracticeScoreToSim() {
+      const m = computeMetrics();
+      appState.sim.tiu = clampNum(m.projected35, 0, 175, 5);
+      renderSimulator();
+      saveState();
+    }
+
+    function exportCsvResults() {
+      const letters = [`A`, `B`, `C`, `D`, `E`];
+      let lines = [`Nomor,Subkompetensi,Jawaban_Anda,Kunci,Status,Poin`];
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        const chosenStr = chosen !== undefined ? letters[chosen] : `Kosong`;
+        const keyStr = letters[q.answer];
+        const isRight = chosen === q.answer;
+        const status = chosen === undefined ? `Belum Dijawab` : (isRight ? `Benar` : `Salah`);
+        const pts = isRight ? 5 : 0;
+        lines.push(`${q.id},"${q.subLabel}",${chosenStr},${keyStr},${status},${pts}`);
+      });
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `hasil_latihan_tiu_cpns_2026.csv`
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (Array.isArray(saved.flags)) appState.flags = saved.flags;
+            if (Array.isArray(saved.revealedIds)) appState.revealedIds = saved.revealedIds;
+            if (saved.mode === `belajar` || saved.mode === `ujian`) appState.mode = saved.mode;
+            if (typeof saved.filter === `string`) appState.filter = saved.filter;
+            if (typeof saved.submitted === `boolean`) appState.submitted = saved.submitted;
+            if (typeof saved.timerSeconds === `number`) appState.timerSeconds = saved.timerSeconds;
+            if (saved.sim && typeof saved.sim === `object`) {
+              appState.sim.formasi = saved.sim.formasi || `umum`;
+              appState.sim.tiu = clampNum(saved.sim.tiu !== undefined ? saved.sim.tiu : 95, 0, 175, 5);
+              appState.sim.twk = clampNum(saved.sim.twk !== undefined ? saved.sim.twk : 85, 0, 150, 5);
+              appState.sim.tkp = clampNum(saved.sim.tkp !== undefined ? saved.sim.tkp : 180, 0, 225, 1);
+              appState.sim.skb = clampNum(saved.sim.skb !== undefined ? saved.sim.skb : 75, 0, 100, 1);
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore state restoration errors and fall back to defaults
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

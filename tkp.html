@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Latihan Soal &amp; Kalkulator Skor TKP CPNS — Modul SKD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e2f3ea;
+      --on-positive-container: #004d29;
+      --warning: #b85c00;
+      --warning-container: #fdf1e3;
+      --on-warning-container: #6b3400;
+      --error-container: #fbe8e5;
+      --on-error-container: #8a1f11;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-warning: 5px solid var(--warning);
+      --inset-rule-error: 5px solid var(--error);
+      --ledge-primary: #091526;
+      --ledge-secondary: #858686;
+      --button-ground: 0 2px 0 var(--ledge-primary);
+      --button-ground-secondary: 0 2px 0 var(--ledge-secondary);
+      --focus-yellow: #ffdd00;
+      --focus: var(--focus-yellow);
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    a:visited {
+      color: var(--secondary);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Header & Module Nav */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-header__meta {
+      color: var(--on-surface-variant);
+    }
+
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .module-nav__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--outline);
+      box-shadow: var(--button-ground-secondary);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .module-nav__back:visited {
+      color: var(--on-surface);
+    }
+
+    .module-nav__back:hover {
+      background: var(--surface-container);
+    }
+
+    .module-nav__back:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .module-nav__back:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+      background: var(--surface-container-low);
+    }
+
+    .module-nav__links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .module-nav__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: var(--body-size);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .module-nav__link[aria-current="page"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    .hero-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+
+    .button--danger-armed:hover:not(:disabled) {
+      background: var(--on-error-container);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Status tags & step badges */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Inset Panels & Key Figures */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+    }
+
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+    }
+
+    .inset--error {
+      border-left: var(--inset-rule-error);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .kpi-panel__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-panel__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-panel__desc {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Main Practice Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-divider {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input,
+    .number-input {
+      font-family: inherit;
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .mode-btn:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Question Map (CAT BKN Grid) */
+    .q-map-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .q-map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-map-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .q-num-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .q-num-btn.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .q-num-btn.is-perfect {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    .q-num-btn.is-current {
+      border-color: var(--outline);
+      box-shadow: inset 0 0 0 2px var(--outline);
+    }
+
+    .q-num-btn:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    .q-num-sub {
+      font-size: 0.6875rem;
+      font-weight: 700;
+    }
+
+    /* Question Stage */
+    .question-stage {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+    }
+
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .question-source {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .question-stem {
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-family: inherit;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .option-btn.is-best-revealed {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 5px 0 0 var(--positive);
+    }
+
+    .option-btn:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    .option-main {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      font-weight: 800;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-best-revealed .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+
+    .option-score-badge {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .option-score-badge--5 {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+
+    .option-score-badge--4 {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Rationale Panel */
+    .rationale-panel {
+      display: grid;
+      gap: var(--space-md);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .rationale-panel.is-perfect {
+      border-left: var(--inset-rule-positive);
+    }
+
+    .rationale-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .score-breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background: var(--background);
+    }
+
+    .score-breakdown-table th,
+    .score-breakdown-table td {
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .score-breakdown-table th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .score-breakdown-table td.num,
+    .score-breakdown-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .question-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .nav-btn-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Sidebar Aspect Analytics */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .aspect-list {
+      display: grid;
+      gap: var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .aspect-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .aspect-row__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .aspect-row__name {
+      font-weight: 700;
+    }
+
+    .aspect-row__stat {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    .aspect-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      position: relative;
+    }
+
+    .aspect-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .aspect-bar-fill--high {
+      background: var(--positive);
+    }
+
+    .aspect-bar-fill--mid {
+      background: var(--data-2);
+    }
+
+    /* SKD Calculator & Tie-Breaker */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .calc-inputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .slider-card {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .slider-card__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .calc-output {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .summary-list__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .summary-list__key {
+      font-weight: 700;
+    }
+
+    .summary-list__val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .tiebreak-panel {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+
+    .tiebreak-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Reference Table */
+    .ref-table-wrap {
+      overflow-x: auto;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ref-table th,
+    .ref-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+
+    .ref-table th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .ref-table th.num,
+    .ref-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--inset-rule);
+    }
+
+    .inline-feedback[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Container queries & Responsive */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 480px) {
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid,
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .module-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & MODULE NAVIGATION -->
+    <header>
+      <div class="index-header">
+        <span>MODUL PERSIAPAN SKD CPNS &middot; SUBTES TKP</span>
+        <span class="index-header__meta">SKEMA CAT BKN &middot; 45 SOAL &middot; AMBANG BATAS 166 / 225</span>
+      </div>
+
+      <nav class="module-nav" aria-label="Navigasi Modul CPNS">
+        <a href="index.html" class="module-nav__back">&larr; Kembali ke Beranda</a>
+        <ul class="module-nav__links">
+          <li><a href="index.html" class="module-nav__link">Beranda</a></li>
+          <li><a href="twk.html" class="module-nav__link">TWK</a></li>
+          <li><a href="tiu.html" class="module-nav__link">TIU</a></li>
+          <li><a href="tkp.html" class="module-nav__link" aria-current="page">TKP (Aktif)</a></li>
+          <li><a href="skb.html" class="module-nav__link">SKB</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-block">
+        <h1>Latihan Soal &amp; Analisis Skor TKP CPNS</h1>
+        <p class="hero-lede">
+          Uji kematangan sikap dan kesiapan kerja ASN melalui 15 soal studi kasus situasional lintas 6 aspek resmi TKP. Setiap pilihan jawaban memiliki bobot 1 hingga 5 disertai pembahasan alasan skor tertinggi dan proyeksi pemenuhan Nilai Ambang Batas 166.
+        </p>
+      </div>
+    </header>
+
+    <!-- LIVE TELEMETRY KPI STRIP -->
+    <section aria-label="Ringkasan Skor Latihan TKP">
+      <div class="kpi-grid">
+        <div class="kpi-panel">
+          <span class="kpi-panel__label">Skor Latihan Terkumpul</span>
+          <span class="kpi-panel__value" id="kpi-score">0 / 75</span>
+          <span class="kpi-panel__desc" id="kpi-avg">Rata-rata 0,00 poin per soal terjawab</span>
+        </div>
+        <div class="kpi-panel">
+          <span class="kpi-panel__label">Proyeksi Skor TKP (45 Soal)</span>
+          <span class="kpi-panel__value" id="kpi-projected">0 / 225</span>
+          <span class="kpi-panel__desc" id="kpi-pg-gap">Ambang batas kelulusan umum: 166</span>
+        </div>
+        <div class="kpi-panel" id="kpi-status-panel">
+          <span class="kpi-panel__label">Status Ambang Batas</span>
+          <span class="kpi-panel__value" id="kpi-status-text">Belum Dinilai</span>
+          <span class="kpi-panel__desc" id="kpi-status-desc">Jawab minimal 1 soal untuk melihat proyeksi</span>
+        </div>
+        <div class="kpi-panel">
+          <span class="kpi-panel__label">Progres &amp; Ketepatan Skor 5</span>
+          <span class="kpi-panel__value" id="kpi-progress">0 / 15</span>
+          <span class="kpi-panel__desc" id="kpi-perfect-count">0 soal tepat memilih opsi skor 5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE: QUESTIONS + ASPECT ANALYTICS -->
+    <main class="workspace-grid">
+      <!-- LEFT COLUMN: INTERACTIVE PRACTICE ENGINE -->
+      <section aria-labelledby="heading-latihan">
+        <div class="section-divider">
+          <h2 id="heading-latihan">Ruang Latihan Soal TKP (Pembobotan 1&ndash;5)</h2>
+
+          <div class="controls-bar">
+            <div class="field-group">
+              <span class="field-label">Mode Pengerjaan</span>
+              <div class="mode-switch" role="group" aria-label="Pilih mode pengerjaan">
+                <button type="button" class="mode-btn" id="btn-mode-guided" aria-pressed="true" onclick="setPracticeMode('guided')">Terbimbing (Pembahasan Langsung)</button>
+                <button type="button" class="mode-btn" id="btn-mode-exam" aria-pressed="false" onclick="setPracticeMode('exam')">Simulasi CAT (Evaluasi Akhir)</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="aspect-filter">Filter Aspek TKP</label>
+              <select class="select-input" id="aspect-filter" onchange="setAspectFilter(this.value)">
+                <option value="all">Semua Aspek (15 Soal)</option>
+                <option value="Pelayanan Publik">Pelayanan Publik (3 Soal)</option>
+                <option value="Jejaring Kerja">Jejaring Kerja (2 Soal)</option>
+                <option value="Sosial Budaya">Sosial Budaya (2 Soal)</option>
+                <option value="Teknologi Informasi">TIK &amp; Inovasi (2 Soal)</option>
+                <option value="Profesionalisme">Profesionalisme (4 Soal)</option>
+                <option value="Anti-Radikalisme">Anti-Radikalisme (2 Soal)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Aksi Sesi</span>
+              <div class="nav-btn-pair">
+                <button type="button" class="button" id="btn-evaluate-exam" onclick="evaluateExamMode()" hidden>Evaluasi Simulasi</button>
+                <button type="button" class="button button--secondary" onclick="exportTkpSummary()">Unduh Ringkasan (.txt)</button>
+                <button type="button" class="button button--secondary" id="btn-reset-practice" onclick="handleResetPractice(this)">Reset Jawaban</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inline-feedback" id="practice-banner" hidden></div>
+
+          <!-- CAT BKN Question Map -->
+          <div class="q-map-wrap">
+            <div class="q-map-header">
+              <span class="field-label">Peta Navigasi Soal (Klik nomor untuk melompat)</span>
+              <span class="field-hint" id="filter-count-label">Menampilkan 15 soal</span>
+            </div>
+            <div class="q-map-grid" id="question-map"></div>
+          </div>
+
+          <!-- Active Question Stage -->
+          <div class="question-stage" id="question-stage">
+            <div class="question-meta-row">
+              <span class="step-badge" id="q-badge">1</span>
+              <span class="status-tag" id="q-aspect-tag">Aspek</span>
+              <span class="question-source" id="q-source-label">Sumber</span>
+            </div>
+
+            <p class="question-stem" id="q-stem"></p>
+
+            <ul class="options-list" id="q-options" role="radiogroup" aria-labelledby="q-stem"></ul>
+
+            <!-- Rationale Panel -->
+            <div class="rationale-panel" id="q-rationale" hidden>
+              <div class="rationale-header">
+                <h3 id="rationale-title">Pembahasan &amp; Pemetaan Skor</h3>
+                <span class="status-tag" id="rationale-score-tag">Skor Anda: 0 / 5</span>
+              </div>
+              <p id="rationale-why"></p>
+              <div class="ref-table-wrap">
+                <table class="score-breakdown-table">
+                  <thead>
+                    <tr>
+                      <th>Opsi</th>
+                      <th class="num">Bobot</th>
+                      <th>Alasan Penilaian Pilihan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rationale-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="question-footer-nav">
+              <div class="nav-btn-pair">
+                <button type="button" class="button button--secondary" id="btn-prev-q" onclick="prevQuestion()">&larr; Soal Sebelumnya</button>
+                <button type="button" class="button" id="btn-next-q" onclick="nextQuestion()">Soal Berikutnya &rarr;</button>
+              </div>
+              <span class="field-hint" id="q-position-text">Soal 1 dari 15</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: ASPECT ANALYTICS & SCORING RULES -->
+      <aside class="sidebar-stack" aria-label="Analisis Aspek dan Aturan Penilaian TKP">
+        <div class="section-divider">
+          <h2>Performa per Aspek TKP</h2>
+          <p class="field-hint">
+            Pantau rata-rata bobot di tiap aspek. Target aman untuk melampaui PG 166 adalah rata-rata minimal <strong>3,70 poin/soal</strong> (ideal &ge; 4,20).
+          </p>
+          <ul class="aspect-list" id="aspect-analytics-list"></ul>
+        </div>
+
+        <div class="inset">
+          <h3>Mengapa TKP Tidak Boleh Dikosongkan?</h3>
+          <p style="margin-top: var(--space-sm);">
+            Pada subtes TKP, seluruh pilihan A&ndash;E bernilai <strong>1 sampai 5</strong>. Mengosongkan satu nomor menghasilkan nilai <strong>0</strong>, sehingga pelamar rugi dua kali: kehilangan minimal 1 poin kumulatif sekaligus melemahkan posisi jika terjadi nilai akhir seri.
+          </p>
+        </div>
+
+        <div class="inset inset--warning">
+          <h3>Pola Umum Penentuan Skor 5</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">
+            <li><strong>Proaktif &amp; Solutif:</strong> tidak sekadar pasif, menunda, atau menyalahkan pihak lain.</li>
+            <li><strong>Taat Prosedur &amp; Wewenang:</strong> menjaga integritas dan kerahasiaan jabatan.</li>
+            <li><strong>Berorientasi Pelayanan:</strong> ramah, empatik, dan menuntaskan kebutuhan masyarakat.</li>
+            <li><strong>Kolaboratif &amp; Adaptif:</strong> mau berbagi ilmu dan memanfaatkan TIK secara aman.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- SECTION 2: SKD TOTAL SCORE CALCULATOR & TIE-BREAKER SIMULATOR -->
+    <section class="section-divider" aria-labelledby="heading-kalkulator">
+      <div style="display: grid; gap: var(--space-xs);">
+        <h2 id="heading-kalkulator">Kalkulator Skor Total SKD &amp; Simulasi Nilai Seri</h2>
+        <p class="field-hint">
+          Hitung akumulasi nilai SKD maksimal <strong>550</strong> berdasarkan formula resmi: (TWK &times; 5) + (TIU &times; 5) + TKP, serta uji aturan penentuan peringkat saat nilai seri menurut Pasal 40 PermenPANRB No. 27 Tahun 2021.
+        </p>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Calculator Inputs -->
+        <div class="calc-inputs card-wrapper">
+          <div class="preset-row" aria-label="Skenario contoh skor SKD">
+            <button type="button" class="button button--secondary" onclick="applySkdPreset(13, 16, 166)">Batas Minimal PG (311)</button>
+            <button type="button" class="button button--secondary" onclick="applySkdPreset(23, 27, 190)">Simulasi Lolos Sumber (440)</button>
+            <button type="button" class="button button--secondary" onclick="syncProjectedTkpToCalc()">Gunakan Proyeksi Latihan TKP</button>
+          </div>
+
+          <!-- TWK -->
+          <div class="slider-card">
+            <div class="slider-card__header">
+              <label class="field-label" for="num-twk">TWK &mdash; Tes Wawasan Kebangsaan (30 Soal, PG 65)</label>
+              <span class="status-tag tabular" id="badge-twk-score">Skor: 115 / 150</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="range-twk" min="0" max="30" value="23" oninput="syncTwkFromSlider(this.value)" aria-label="Jumlah jawaban benar TWK">
+              <div class="field-group">
+                <label class="field-hint" for="num-twk">Benar (0&ndash;30)</label>
+                <input type="number" class="number-input tabular" id="num-twk" min="0" max="30" value="23" oninput="syncTwkFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- TIU -->
+          <div class="slider-card">
+            <div class="slider-card__header">
+              <label class="field-label" for="num-tiu">TIU &mdash; Tes Intelegensia Umum (35 Soal, PG 80)</label>
+              <span class="status-tag tabular" id="badge-tiu-score">Skor: 135 / 175</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="range-tiu" min="0" max="35" value="27" oninput="syncTiuFromSlider(this.value)" aria-label="Jumlah jawaban benar TIU">
+              <div class="field-group">
+                <label class="field-hint" for="num-tiu">Benar (0&ndash;35)</label>
+                <input type="number" class="number-input tabular" id="num-tiu" min="0" max="35" value="27" oninput="syncTiuFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- TKP -->
+          <div class="slider-card">
+            <div class="slider-card__header">
+              <label class="field-label" for="num-tkp">TKP &mdash; Tes Karakteristik Pribadi (45 Soal, PG 166)</label>
+              <span class="status-tag tabular" id="badge-tkp-score">Skor: 190 / 225</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="range-tkp" min="0" max="225" value="190" oninput="syncTkpFromSlider(this.value)" aria-label="Total skor TKP">
+              <div class="field-group">
+                <label class="field-hint" for="num-tkp">Skor (0&ndash;225)</label>
+                <input type="number" class="number-input tabular" id="num-tkp" min="0" max="225" value="190" oninput="syncTkpFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator Output & Tie-Breaker -->
+        <div class="calc-output">
+          <div class="inset" id="calc-verdict-box">
+            <span class="kpi-panel__label">Total Skor SKD Anda</span>
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-md); margin-top: var(--space-xs);">
+              <span class="kpi-panel__value" id="calc-total-score">440 / 550</span>
+              <span class="status-tag status-tag--positive" id="calc-overall-badge">MEMENUHI AMBANG BATAS</span>
+            </div>
+            <p class="field-hint" id="calc-formula-text" style="margin-top: var(--space-xs);">
+              (23 &times; 5) + (27 &times; 5) + 190 = 115 + 135 + 190 = 440
+            </p>
+          </div>
+
+          <ul class="summary-list" aria-label="Rincian kelulusan per subtes">
+            <li class="summary-list__row">
+              <span class="summary-list__key">TWK (Ambang Batas 65)</span>
+              <span class="summary-list__val" id="sum-twk">115 &mdash; Lulus PG</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">TIU (Ambang Batas 80)</span>
+              <span class="summary-list__val" id="sum-tiu">135 &mdash; Lulus PG</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">TKP (Ambang Batas 166)</span>
+              <span class="summary-list__val" id="sum-tkp">190 &mdash; Lulus PG</span>
+            </li>
+          </ul>
+
+          <!-- Tie-Breaker Simulator -->
+          <div class="tiebreak-panel">
+            <div>
+              <h3>Simulasi Penentu Nilai Seri (Tie-Breaker SKB)</h3>
+              <p class="field-hint" style="margin-top: var(--space-xs);">
+                Bandingkan posisi Anda melawan Kandidat Pesaing ketika total SKD sama. Urutan prioritas: <strong>1. TKP</strong> &rarr; <strong>2. TIU</strong> &rarr; <strong>3. TWK</strong>.
+              </p>
+            </div>
+            <div class="tiebreak-inputs">
+              <div class="field-group">
+                <label class="field-hint" for="rival-twk">TWK Pesaing</label>
+                <input type="number" class="number-input tabular" id="rival-twk" min="0" max="150" value="125" oninput="updateTieBreaker()">
+              </div>
+              <div class="field-group">
+                <label class="field-hint" for="rival-tiu">TIU Pesaing</label>
+                <input type="number" class="number-input tabular" id="rival-tiu" min="0" max="175" value="140" oninput="updateTieBreaker()">
+              </div>
+              <div class="field-group">
+                <label class="field-hint" for="rival-tkp">TKP Pesaing</label>
+                <input type="number" class="number-input tabular" id="rival-tkp" min="0" max="225" value="175" oninput="updateTieBreaker()">
+              </div>
+            </div>
+            <p id="tiebreak-result" style="font-weight: 700;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REGULATORY REFERENCE & HISTORICAL TABLE -->
+    <section class="section-divider" aria-labelledby="heading-referensi">
+      <h2 id="heading-referensi">Perbandingan Skema Penilaian TKP &amp; Ketentuan Kelulusan</h2>
+      <p>
+        Pemahaman struktur soal membantu mengatur manajemen waktu. Pada sistem CAT terbaru, TKP merupakan subtes dengan porsi jumlah soal terbanyak (45 soal) sekaligus penentu peringkat pertama apabila nilai kumulatif antarpeserta seri.
+      </p>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Periode Regulasi</th>
+              <th class="num">Total Soal SKD</th>
+              <th class="num">Jumlah Soal TKP</th>
+              <th class="num">Ambang Batas TKP</th>
+              <th class="num">Skor Maksimal TKP</th>
+              <th>Keterangan Penilaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Seleksi 2014/2015 (PermenPANRB No. 35/2013)</td>
+              <td class="num">100</td>
+              <td class="num">35</td>
+              <td class="num">105</td>
+              <td class="num">175</td>
+              <td>60% dari nilai maksimal TKP 175; skala 1&ndash;5 tanpa nilai 0.</td>
+            </tr>
+            <tr>
+              <td>SKD/TKD 2020</td>
+              <td class="num">100</td>
+              <td class="num">35</td>
+              <td class="num">126</td>
+              <td class="num">175</td>
+              <td>Durasi 90 menit; skala 1&ndash;5, tidak menjawab bernilai 0.</td>
+            </tr>
+            <tr>
+              <td><strong>Skema Terbaru (PermenPANRB No. 27/2021 &amp; Kisi-Kisi 2026)</strong></td>
+              <td class="num"><strong>110</strong></td>
+              <td class="num"><strong>45</strong></td>
+              <td class="num"><strong>166</strong></td>
+              <td class="num"><strong>225</strong></td>
+              <td>6 aspek utama; Prioritas 1 penentu kelulusan saat nilai total SKD seri.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Navigasi Cepat Antar Modul">
+        <strong>Navigasi Modul:</strong>
+        <a href="index.html">Beranda (index.html)</a>
+        <a href="twk.html">Latihan TWK</a>
+        <a href="tiu.html">Latihan TIU</a>
+        <a href="tkp.html" aria-current="page">Latihan TKP</a>
+        <a href="skb.html">Persiapan SKB</a>
+      </nav>
+      <p>
+        Sumber acuan materi dan ketentuan penilaian: Bank Soal Latihan TWK-TIU-TKP, Soal Kilas Balik CPNS, Kisi-Kisi TKD CPNS, Materi Soal Lengkap SKD, Kisi-Kisi SKD CPNS 2026, serta ketentuan Pasal 40 PermenPANRB Nomor 27 Tahun 2021 dan PermenPANRB Nomor 6 Tahun 2024 tentang Pengadaan Pegawai ASN.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TKP_QUESTIONS = [
+      {
+        id: 1,
+        aspect: `Profesionalisme`,
+        source: `Soal Latihan TWK-TIU-TKP No. 75`,
+        stem: `Saya ditugaskan pimpinan untuk menjadi notulen dalam rapat Badan Pertimbangan Jabatan dan Kepangkatan. Respon saya...`,
+        options: [
+          { letter: `A`, text: `Berusaha menghindari rekan yang membujuk untuk mengetahui hasil keputusan rapat.`, score: 4, reason: `Menjaga kerahasiaan, tetapi sikap menghindar kurang menunjukkan ketegasan profesional secara langsung.` },
+          { letter: `B`, text: `Dengan bangga saya akan menceritakan kepada teman sejawat saya hasil keputusan rapat.`, score: 2, reason: `Melanggar etika kerahasiaan rapat jabatan demi kebanggaan pribadi.` },
+          { letter: `C`, text: `Memberitahu anggota keluarga tentang hasil keputusan rapat.`, score: 1, reason: `Membocorkan informasi rahasia kedinasan kepada pihak di luar instansi.` },
+          { letter: `D`, text: `Tidak akan membocorkan hasil keputusan rapat karena bukan wewenang saya.`, score: 5, reason: `Menunjukkan integritas tinggi, ketegasan sikap, serta kesadaran penuh terhadap batas kewenangan jabatan.` },
+          { letter: `E`, text: `Diam saja.`, score: 3, reason: `Tidak membocorkan rahasia, namun bersikap pasif tanpa penegasan prinsip kewenangan.` }
+        ],
+        explanation: `Opsi D meraih skor tertinggi (5) karena menggabungkan integritas menjaga kerahasiaan data strategis Baperjakat dengan pemahaman jelas atas batas wewenang tugas notulen.`
+      },
+      {
+        id: 2,
+        aspect: `Profesionalisme`,
+        source: `Soal Latihan TWK-TIU-TKP No. 76`,
+        stem: `Setiap hari, saya masuk kantor paling cepat dibandingkan pegawai lainnya. Yang saya lakukan setelah tiba adalah...`,
+        options: [
+          { letter: `A`, text: `Masuk ke ruangan dan membaca koran.`, score: 2, reason: `Menggunakan jam awal di kantor untuk aktivitas non-pekerjaan.` },
+          { letter: `B`, text: `Santai di luar gedung kantor untuk menikmati udara pagi.`, score: 1, reason: `Tidak memanfaatkan kedatangan awal untuk kesiapan kerja maupun produktivitas.` },
+          { letter: `C`, text: `Masuk ke ruangan dan mengobrol dengan rekan sejawat.`, score: 3, reason: `Membangun keakraban, namun belum berorientasi pada target kerja.` },
+          { letter: `D`, text: `Masuk ke ruangan dan membuat rencana kerja.`, score: 5, reason: `Mencerminkan semangat berprestasi dengan jadwal pencapaian yang terencana dan prioritas yang terstruktur.` },
+          { letter: `E`, text: `Masuk ke ruangan dan memulai pekerjaan yang tertunda kemarin.`, score: 4, reason: `Sangat produktif, namun langsung mengeksekusi tanpa menyusun rencana kerja harian berisiko mengacaukan prioritas.` }
+        ],
+        explanation: `Opsi D mendapat skor 5 karena pegawai dengan semangat berprestasi tinggi menyusun visi, prioritas, dan rencana kerja harian sebelum mengeksekusi tugas.`
+      },
+      {
+        id: 3,
+        aspect: `Profesionalisme`,
+        source: `Soal Latihan TWK-TIU-TKP No. 77`,
+        stem: `Saya diminta untuk lembur kerja sedangkan saya sudah berjanji kepada anak saya untuk mengantarkannya ke pesta ulang tahun sahabatnya. Sikap saya...`,
+        options: [
+          { letter: `A`, text: `Pulang dengan diam-diam tanpa sepengetahuan pimpinan.`, score: 1, reason: `Tindakan indisipliner dan meninggalkan tanggung jawab tanpa komunikasi.` },
+          { letter: `B`, text: `Berpura-pura sakit agar dapat diizinkan untuk segera pulang.`, score: 2, reason: `Ketidakjujuran yang merusak integritas pribadi sebagai aparatur.` },
+          { letter: `C`, text: `Menghubungi anak saya menjelaskan agar naik taksi saja.`, score: 3, reason: `Memprioritaskan lembur, tetapi mengabaikan janji keluarga tanpa mencari jalan tengah.` },
+          { letter: `D`, text: `Bekerja lembur karena yakin anak saya memaklumi.`, score: 4, reason: `Menunjukkan dedikasi pada tugas kantor, meski mengorbankan komitmen pribadi yang sudah dijanjikan.` },
+          { letter: `E`, text: `Meminta izin pimpinan mengantar anak saya sebentar kemudian kembali ke kantor untuk bekerja lembur.`, score: 5, reason: `Solusi menang-menang yang komunikatif, jujur kepada pimpinan, menepati janji keluarga, dan tetap menuntaskan lembur.` }
+        ],
+        explanation: `Opsi E memperoleh skor 5 karena menyeimbangkan profesionalisme kerja dan integritas janji melalui komunikasi terbuka kepada pimpinan tanpa mangkir dari tanggung jawab lembur.`
+      },
+      {
+        id: 4,
+        aspect: `Profesionalisme`,
+        source: `Soal Latihan TWK-TIU-TKP No. 78`,
+        stem: `Setelah menyelesaikan pekerjaan tertentu, saya...`,
+        options: [
+          { letter: `A`, text: `Langsung melakukan aktivitas lain.`, score: 3, reason: `Cepat berpindah tugas, namun berisiko melewatkan kesalahan kecil pada hasil kerja.` },
+          { letter: `B`, text: `Istirahat sejenak.`, score: 4, reason: `Wajar dilakukan untuk memulihkan fokus, tetapi belum memastikan kualitas akhir pekerjaan.` },
+          { letter: `C`, text: `Mengakses situs jejaring sosial untuk mengetahui kabar terbaru dari kerabat dan kawan saya.`, score: 1, reason: `Mengalihkan perhatian ke media sosial di jam kerja tanpa memeriksa hasil tugas.` },
+          { letter: `D`, text: `Membaca koran.`, score: 2, reason: `Aktivitas santai pribadi sebelum memastikan ketuntasan dan akurasi pekerjaan.` },
+          { letter: `E`, text: `Meneliti kembali pekerjaan tersebut apakah masih ada kekeliruan, lalu melakukan aktivitas lain.`, score: 5, reason: `Mencerminkan ketelitian, orientasi kualitas, dan tanggung jawab penuh sebelum beralih ke hal lain.` }
+        ],
+        explanation: `Opsi E bernilai 5 karena ASN dituntut memastikan akurasi dokumen/pekerjaan (quality control) terlebih dahulu sebelum menutup atau berpindah ke aktivitas berikutnya.`
+      },
+      {
+        id: 5,
+        aspect: `Jejaring Kerja`,
+        source: `Soal Latihan TWK-TIU-TKP No. 79`,
+        stem: `Hari ini rekan kerja di kantor Anda ayahnya sakit keras dan rekan Anda tidak punya biaya untuk membawanya ke rumah sakit. Sikap saya...`,
+        options: [
+          { letter: `A`, text: `Saya akan menasihatinya untuk lain kali mencari fasilitas jaminan kesehatan masyarakat.`, score: 1, reason: `Bersifat menggurui di tengah situasi darurat dan tidak memberi solusi nyata.` },
+          { letter: `B`, text: `Saya menganjurkannya untuk mengikuti asuransi kesehatan.`, score: 2, reason: `Saran jangka panjang yang kurang empatik untuk kebutuhan mendesak saat ini.` },
+          { letter: `C`, text: `Saya memberinya bantuan semampu saya.`, score: 4, reason: `Menunjukkan empati dan tindakan nyata secara pribadi.` },
+          { letter: `D`, text: `Saya mengoordinasi rekan-rekan lain untuk turut membantu.`, score: 5, reason: `Menggerakkan jejaring kerja dan solidaritas kolektif sehingga dampak bantuan jauh lebih optimal.` },
+          { letter: `E`, text: `Saya melaporkan kepada atasan tentang hal ini.`, score: 3, reason: `Membantu menyalurkan informasi ke pimpinan, namun belum disertai inisiatif aksi solidaritas.` }
+        ],
+        explanation: `Opsi D meraih skor 5 karena pada aspek Jejaring Kerja, kemampuan mengoordinasi dan membangun kerja sama tim menghasilkan solusi kolektif yang jauh lebih kuat daripada bertindak sendiri.`
+      },
+      {
+        id: 6,
+        aspect: `Jejaring Kerja`,
+        source: `Soal Latihan TWK-TIU-TKP No. 80`,
+        stem: `Seorang kawan di kantor sering meminta untuk diajari hal-hal seputar pekerjaan yang belum diketahuinya, maka saya...`,
+        options: [
+          { letter: `A`, text: `Mengajarinya cukup sekali saja.`, score: 3, reason: `Mau membantu, tetapi membatasi dukungan bila rekan masih menemui kendala.` },
+          { letter: `B`, text: `Mengajari dan menyarankannya membaca buku atau panduan yang dapat membantu peningkatan profesionalisme pekerjaan.`, score: 5, reason: `Berbagi informasi secara efektif sekaligus membekali rekan agar tumbuh mandiri secara berkelanjutan.` },
+          { letter: `C`, text: `Mengajari kalau memang saya memiliki waktu yang sangat longgar.`, score: 4, reason: `Bersedia membantu tanpa mengganggu tugas utama, namun belum mendorong kemandirian belajar rekan.` },
+          { letter: `D`, text: `Memintanya agar belajar sendiri.`, score: 2, reason: `Kurang kooperatif dalam membangun kolaborasi antarpegawai.` },
+          { letter: `E`, text: `Memintanya dengan tegas agar belajar sendiri, karena itulah inti tanggung jawab.`, score: 1, reason: `Bersikap kaku dan menutup ruang berbagi pengetahuan di lingkungan kerja.` }
+        ],
+        explanation: `Opsi B bernilai 5 karena memenuhi inti indikator Jejaring Kerja: aktif berbagi informasi secara ramah sekaligus mengarahkan pada sumber belajar agar kinerja tim meningkat.`
+      },
+      {
+        id: 7,
+        aspect: `Sosial Budaya`,
+        source: `Soal Latihan TWK-TIU-TKP No. 81 & 82 (Adaptasi Sikap)`,
+        stem: `Setelah melaksanakan tugas tertentu yang diberikan atasan, ternyata ada instruksi yang salah dari atasan sehingga Anda harus mengulangi tugas tersebut. Bagaimana sikap Anda...`,
+        options: [
+          { letter: `A`, text: `Saya tetap mengulanginya meskipun sambil sedikit melampiaskan kekesalan pada atasan.`, score: 3, reason: `Tugas tetap dikerjakan, tetapi pengendalian emosi belum matang.` },
+          { letter: `B`, text: `Meskipun dia atasan saya, saya menegurnya dengan keras atas kesalahan yang merugikan tersebut.`, score: 2, reason: `Komunikasi konfrontatif yang merusak etika dan hubungan kerja.` },
+          { letter: `C`, text: `Saya mengulanginya meskipun dalam hati terasa sangat marah.`, score: 4, reason: `Mampu menahan emosi agar tidak meledak di luar dan tetap menyelesaikan pekerjaan.` },
+          { letter: `D`, text: `Saya tidak bersedia mengulanginya karena kesalahan bukan dari pihak saya.`, score: 1, reason: `Menolak tugas dan tidak kooperatif terhadap perbaikan hasil kerja.` },
+          { letter: `E`, text: `Saya bersedia mengulanginya dan saya juga memintanya dengan sopan untuk lebih teliti memberikan instruksi di kemudian hari.`, score: 5, reason: `Menunjukkan pengendalian diri matang, kesiapan memperbaiki hasil, serta komunikasi konstruktif yang beretika.` }
+        ],
+        explanation: `Opsi E memperoleh skor 5 karena menunjukkan stabilitas emosi yang baik: menerima pengulangan tugas dengan tenang sekaligus menyampaikan masukan secara santun demi perbaikan sistem kerja.`
+      },
+      {
+        id: 8,
+        aspect: `Sosial Budaya`,
+        source: `Soal Latihan TWK-TIU-TKP No. 83`,
+        stem: `Di lingkungan kerja yang baru dengan latar belakang rekan kerja yang beragam...`,
+        options: [
+          { letter: `A`, text: `Saya perlu waktu yang cukup lama untuk mengenal rekan-rekan kerja.`, score: 3, reason: `Terbuka untuk beradaptasi, tetapi proses penyesuaian berjalan lambat.` },
+          { letter: `B`, text: `Saya menunggu rekan kerja lain yang ingin berkenalan lebih dulu.`, score: 2, reason: `Bersikap pasif sehingga menghambat kelancaran komunikasi awal.` },
+          { letter: `C`, text: `Saya langsung proaktif menyapa dan mampu cepat akrab dengan rekan kerja.`, score: 5, reason: `Menunjukkan kemampuan beradaptasi sosial budaya yang tinggi, hangat, dan mudah bersosialisasi.` },
+          { letter: `D`, text: `Jika saya membutuhkan bantuan baru saya akan berkenalan.`, score: 1, reason: `Membangun hubungan secara transaksional hanya saat butuh pertolongan.` },
+          { letter: `E`, text: `Jika ada yang ingin berkenalan saya merasa senang sekali.`, score: 4, reason: `Sikap ramah dan terbuka, meskipun inisiatifnya belum dimulai dari diri sendiri.` }
+        ],
+        explanation: `Opsi C meraih skor 5 karena aspek Kemampuan Beradaptasi (Sosial Budaya) menilai inisiatif pribadi untuk segera berinteraksi, menghargai keberagaman, dan menyatu dengan lingkungan baru.`
+      },
+      {
+        id: 9,
+        aspect: `Pelayanan Publik`,
+        source: `Kilas Balik CPNS & Simulasi Pelayanan`,
+        stem: `Ketika Anda sedang bertugas di loket pelayanan publik menjelang jam istirahat, antrean masih cukup panjang dan terdapat seorang warga lanjut usia yang kebingungan mengisi formulir permohonan. Sikap Anda...`,
+        options: [
+          { letter: `A`, text: `Meminta warga lanjut usia tersebut membaca papan petunjuk yang sudah ditempel di dinding.`, score: 2, reason: `Mengabaikan keterbatasan fisik/pemahaman pemohon layanan.` },
+          { letter: `B`, text: `Menutup loket tepat waktu karena jam istirahat adalah hak pegawai dan melanjutkan setelah istirahat.`, score: 1, reason: `Terlalu kaku dan mengabaikan kepuasan serta kebutuhan mendesak masyarakat.` },
+          { letter: `C`, text: `Meminta petugas keamanan untuk membantu mengarahkan warga tersebut.`, score: 3, reason: `Berupaya mencarikan bantuan, namun melepas tanggung jawab pelayanan langsung.` },
+          { letter: `D`, text: `Menjelaskan langkah pengisian formulir dengan sabar agar ia dapat mengisinya di kursi tunggu.`, score: 4, reason: `Ramah dan informatif, meski masih berisiko memperlambat antrean jika warga tetap kesulitan.` },
+          { letter: `E`, text: `Menyapa dengan ramah, membantu memandu pengisian formulir dengan jelas hingga tuntas, serta mengatur giliran antrean secara tertib.`, score: 5, reason: `Memenuhi unsur keramahan, empati, efektivitas layanan, dan kepuasan masyarakat secara utuh.` }
+        ],
+        explanation: `Opsi E mendapat skor 5 karena Pelayanan Publik menekankan keramahan aktif dan solusi efektif agar masyarakat rentan/lansia terlayani dengan nyaman tanpa mengacaukan ketertiban antrean.`
+      },
+      {
+        id: 10,
+        aspect: `Pelayanan Publik`,
+        source: `Konteks Administrasi CPNS (Aturan Pembubuhan Meterai)`,
+        stem: `Seorang pemohon layanan datang dengan nada tinggi karena berkas permohonannya ditolak oleh sistem akibat posisi tanda tangan menimpa e-meterai sehingga segel digital rusak. Sebagai petugas layanan, Anda...`,
+        options: [
+          { letter: `A`, text: `Membalas dengan nada tegas bahwa kesalahan ada pada pemohon karena tidak membaca panduan.`, score: 1, reason: `Memperkeruh konflik dan tidak mencerminkan keramahan pelayanan publik.` },
+          { letter: `B`, text: `Diam mendengarkan sampai ia selesai marah lalu memintanya mendaftar ulang besok.`, score: 2, reason: `Menahan emosi, tetapi tidak memberikan edukasi teknis yang memadai.` },
+          { letter: `C`, text: `Memintanya langsung menghubungi bagian pengaduan pusat agar tidak menghambat antrean.`, score: 3, reason: `Mengalihkan keluhan tanpa membantu menjelaskan akar masalah yang sebenarnya sederhana.` },
+          { letter: `D`, text: `Menenangkan pemohon dengan sopan dan menjelaskan bahwa tanda tangan pada e-meterai harus diletakkan di sebelah meterai tanpa menimpa.`, score: 4, reason: `Informatif dan tenang, membantu pemohon memahami aturan teknis.` },
+          { letter: `E`, text: `Menerima keluhan dengan tenang dan ramah, menjelaskan aturan teknis tanda tangan di sebelah e-meterai, serta memandu langkah unggah ulang yang benar.`, score: 5, reason: `Mengendalikan emosi di bawah tekanan sekaligus memberi edukasi prosedural yang tuntas dan solutif.` }
+        ],
+        explanation: `Opsi E memperoleh skor 5 karena menggabungkan pengendalian diri menghadapi komplain keras dengan bimbingan teknis langkah demi langkah agar masalah pemohon benar-benar selesai.`
+      },
+      {
+        id: 11,
+        aspect: `Pelayanan Publik`,
+        source: `Kilas Balik CPNS No. 1 (Kerendahan Hati & Perbaikan)`,
+        stem: `Ketika Anda mengalami kegagalan dalam meminta maaf atas kesalahan pelayanan atau pekerjaan yang Anda lakukan kepada kepala kantor, sikap Anda...`,
+        options: [
+          { letter: `A`, text: `Berusaha meminta maaf lagi secara terus-menerus hingga langsung dimaafkan saat itu juga.`, score: 4, reason: `Menunjukkan kesungguhan mengakui salah, meski berisiko memaksa di saat pimpinan belum siap.` },
+          { letter: `B`, text: `Bimbang apakah meminta maaf lagi masih perlu dilakukan.`, score: 3, reason: `Ragu-ragu mengambil sikap perbaikan.` },
+          { letter: `C`, text: `Tidak berani meminta maaf lagi karena takut ditolak kembali.`, score: 1, reason: `Menghindari tanggung jawab akibat rasa takut.` },
+          { letter: `D`, text: `Meminta rekan kerja lain untuk mewakilkan permintaan maaf saya.`, score: 2, reason: `Tidak berani bertanggung jawab secara langsung atas kesalahan pribadi.` },
+          { letter: `E`, text: `Menerima reaksi pimpinan dengan lapang dada, memperbaiki kesalahan melalui kinerja nyata, lalu meminta maaf kembali di waktu yang tepat.`, score: 5, reason: `Menunjukkan kematangan emosi, tanggung jawab pembuktian melalui perbaikan kerja, dan kepekaan situasi.` }
+        ],
+        explanation: `Opsi E mendapat skor 5 karena kematangan pribadi tidak cukup hanya meminta maaf berulang, melainkan dibuktikan lewat perbaikan nyata sambil menghormati waktu dan ruang pimpinan.`
+      },
+      {
+        id: 12,
+        aspect: `Teknologi Informasi`,
+        source: `Kisi-Kisi TIK & Inovasi SKD CPNS`,
+        stem: `Instansi tempat Anda bekerja mulai beralih ke aplikasi persuratan dan pelaporan digital baru. Beberapa pegawai senior tampak kesulitan mengoperasikan sistem tersebut sehingga pekerjaan unit melambat. Sikap Anda...`,
+        options: [
+          { letter: `A`, text: `Mengusulkan kepada pimpinan untuk kembali memakai sistem manual agar pegawai senior tidak terbebani.`, score: 1, reason: `Menghambat transformasi digital dan efisiensi kerja instansi.` },
+          { letter: `B`, text: `Fokus menyelesaikan tugas digital bagian saya sendiri agar target pribadi tetap aman.`, score: 3, reason: `Adaptif secara individu, namun belum peduli pada kinerja unit secara keseluruhan.` },
+          { letter: `C`, text: `Mengambil alih semua input data milik pegawai senior setiap hari.`, score: 2, reason: `Membuat rekan bergantung terus-menerus dan melampaui pembagian beban tugas.` },
+          { letter: `D`, text: `Membantu menjelaskan langkah dasar aplikasi saat mereka bertanya di sela jam istirahat.`, score: 4, reason: `Kooperatif dan terbuka membantu, meski masih bersifat insidental.` },
+          { letter: `E`, text: `Mempelajari sistem dengan cepat, membuat panduan ringkas bergambar, dan mendampingi rekan senior secara bertahap hingga mandiri.`, score: 5, reason: `Memadukan penguasaan TIK, inovasi penyederhanaan panduan, dan kolaborasi tim yang memberdayakan.` }
+        ],
+        explanation: `Opsi E meraih skor 5 karena menunjukkan kreativitas pemanfaatan TIK sekaligus kemampuan mentransfer keterampilan digital kepada rekan kerja hingga tercipta kemandirian tim.`
+      },
+      {
+        id: 13,
+        aspect: `Teknologi Informasi`,
+        source: `Kisi-Kisi Keamanan Digital & TIK ASN`,
+        stem: `Saat bekerja secara daring, Anda menerima pesan singkat berisi tautan pembaruan data kepegawaian yang mengatasnamakan admin instansi, tetapi alamat domainnya terlihat asing dan meminta kata sandi akun kerja. Tindakan Anda...`,
+        options: [
+          { letter: `A`, text: `Langsung mengisi data melalui tautan tersebut agar tidak terlambat tenggat waktu.`, score: 1, reason: `Berisiko tinggi membocorkan kredensial dan membahayakan keamanan sistem instansi.` },
+          { letter: `B`, text: `Meneruskan tautan tersebut ke grup kantor untuk menanyakan apakah rekan lain sudah mengisi.`, score: 2, reason: `Menyebarkan tautan berpotensi phishing dapat menjebak pegawai lain.` },
+          { letter: `C`, text: `Mengabaikan dan menghapus pesan tersebut tanpa memberi tahu siapa pun.`, score: 3, reason: `Melindungi akun pribadi, namun belum melindungi keamanan rekan kerja dan sistem instansi.` },
+          { letter: `D`, text: `Tidak mengeklik tautan dan mengecek kebenaran pengumuman melalui portal resmi kepegawaian.`, score: 4, reason: `Langkah kehati-hatian digital yang tepat untuk memverifikasi informasi.` },
+          { letter: `E`, text: `Tidak mengeklik tautan, memverifikasi lewat saluran resmi, serta segera melaporkannya kepada tim pengelola TI agar pegawai lain diberi peringatan.`, score: 5, reason: `Literasi keamanan siber paripurna: mencegah kebocoran, memverifikasi sumber resmi, dan memitigasi risiko kolektif.` }
+        ],
+        explanation: `Opsi E memperoleh skor 5 karena dalam aspek TIK ASN, keamanan informasi menuntut kehati-hatian pribadi sekaligus tanggung jawab melaporkan potensi serangan siber kepada unit TI.`
+      },
+      {
+        id: 14,
+        aspect: `Anti-Radikalisme`,
+        source: `Kisi-Kisi Anti-Radikalisme PermenPANRB No. 27/2021`,
+        stem: `Di grup percakapan informal rekan sekantor, seseorang membagikan artikel provokatif yang mengajak menolak aturan dasar negara dan menyudutkan kelompok masyarakat tertentu. Sikap Anda...`,
+        options: [
+          { letter: `A`, text: `Ikut menyebarkan ke grup lain sekadar untuk memancing diskusi ramai.`, score: 1, reason: `Memperluas penyebaran narasi intoleran dan anti-Pancasila.` },
+          { letter: `B`, text: `Keluar dari grup percakapan tanpa berkata apa-apa agar tidak terlibat.`, score: 3, reason: `Menghindari keterlibatan, tetapi tidak mencegah penyebaran paham radikal di lingkungan kerja.` },
+          { letter: `C`, text: `Membalas dengan umpatan keras agar pengirim artikel merasa jera di depan umum.`, score: 2, reason: `Menyulut konflik terbuka tanpa pendekatan edukatif atau prosedural.` },
+          { letter: `D`, text: `Mengingatkan dengan tenang bahwa konten tersebut tidak sesuai fakta serta menjaga etika persatuan di ruang kerja.`, score: 4, reason: `Berani meluruskan informasi secara santun dan meredam polarisasi.` },
+          { letter: `E`, text: `Mengajak klarifikasi berimbang dengan menegaskan komitmen ASN pada Pancasila dan NKRI, serta melaporkan temuan berulang melalui mekanisme pembinaan resmi.`, score: 5, reason: `Menjaga kerukunan, tegas berideologi Pancasila, dan menempuh jalur pembinaan internal yang tepat.` }
+        ],
+        explanation: `Opsi E bernilai 5 karena ASN wajib bersikap moderat sekaligus tegas menjaga keutuhan NKRI: meluruskan hoaks/provokasi tanpa memicu keributan dan menindaklanjuti secara prosedural.`
+      },
+      {
+        id: 15,
+        aspect: `Anti-Radikalisme`,
+        source: `Kisi-Kisi Moderasi & Anti-Radikalisme SKD 2026`,
+        stem: `Seorang rekan kerja baru menunjukkan sikap eksklusif dan menolak bekerja sama dalam satu tim dengan rekan lain yang berbeda keyakinan maupun asal daerah. Sebagai anggota tim, sikap Anda...`,
+        options: [
+          { letter: `A`, text: `Menyetujui permintaannya untuk memisahkan kelompok kerja agar proyek cepat selesai.`, score: 1, reason: `Memfasilitasi sikap diskriminatif dan merusak prinsip inklusivitas ASN.` },
+          { letter: `B`, text: `Mengucilkan rekan kerja baru tersebut dari seluruh kegiatan tim.`, score: 2, reason: `Membalas eksklusivitas dengan pengucilan hanya memperdalam jurang perpecahan.` },
+          { letter: `C`, text: `Membiarkan saja selama target pekerjaan bagian masing-masing tetap terkirim.`, score: 3, reason: `Bersikap permisif terhadap bibit intoleransi di lingkungan pelayanan publik.` },
+          { letter: `D`, text: `Menegurnya secara pribadi dan menjelaskan bahwa tim kantor bekerja berdasarkan profesionalisme, bukan latar belakang.`, score: 4, reason: `Menunjukkan sikap tegas membela nilai kebinekaan secara persuasif.` },
+          { letter: `E`, text: `Mengajak berdialog secara terbuka dan inklusif tentang nilai Bhinneka Tunggal Ika serta mendorong pembagian tugas tim yang setara berbasis kompetensi.`, score: 5, reason: `Membangun budaya kerja toleran, inklusif, adil, dan menanamkan nilai kebangsaan secara nyata.` }
+        ],
+        explanation: `Opsi E memperoleh skor 5 karena merepresentasikan sikap anti-radikalisme dan moderasi ASN: menolak diskriminasi lewat dialog persuasif dan menjaga kolaborasi berbasis kompetensi.`
+      }
+    ];
+
+    const ASPECT_ORDER = [
+      `Pelayanan Publik`,
+      `Jejaring Kerja`,
+      `Sosial Budaya`,
+      `Teknologi Informasi`,
+      `Profesionalisme`,
+      `Anti-Radikalisme`
+    ];
+
+    let appState = {
+      mode: `guided`,
+      aspectFilter: `all`,
+      currentQuestionId: 1,
+      answers: {},
+      examEvaluated: false,
+      calc: {
+        twkCorrect: 23,
+        tiuCorrect: 27,
+        tkpScore: 190
+      },
+      rival: {
+        twk: 125,
+        tiu: 140,
+        tkp: 175
+      }
+    };
+
+    function getFilteredQuestions() {
+      if (appState.aspectFilter === `all`) {
+        return TKP_QUESTIONS;
+      }
+      return TKP_QUESTIONS.filter(function (q) {
+        return q.aspect === appState.aspectFilter;
+      });
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    function setPracticeMode(mode) {
+      appState.mode = mode;
+      if (mode === `guided`) {
+        appState.examEvaluated = false;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function setAspectFilter(aspect) {
+      appState.aspectFilter = aspect;
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0) {
+        const exists = filtered.some(function (q) {
+          return q.id === appState.currentQuestionId;
+        });
+        if (!exists) {
+          appState.currentQuestionId = filtered[0].id;
+        }
+      }
+      persistState();
+      renderAll();
+    }
+
+    function goToQuestion(id) {
+      appState.currentQuestionId = id;
+      persistState();
+      renderQuestionStage();
+      renderQuestionMap();
+    }
+
+    function prevQuestion() {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(function (q) {
+        return q.id === appState.currentQuestionId;
+      });
+      if (idx > 0) {
+        goToQuestion(filtered[idx - 1].id);
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(function (q) {
+        return q.id === appState.currentQuestionId;
+      });
+      if (idx >= 0 && idx < filtered.length - 1) {
+        goToQuestion(filtered[idx + 1].id);
+      }
+    }
+
+    function selectAnswer(questionId, letter) {
+      appState.answers[String(questionId)] = letter;
+      const resetBtn = document.getElementById(`btn-reset-practice`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reset Jawaban`;
+        resetBtn.classList.remove(`button--danger-armed`);
+      }
+      persistState();
+      renderAll();
+    }
+
+    function evaluateExamMode() {
+      const answeredCount = Object.keys(appState.answers).length;
+      const banner = document.getElementById(`practice-banner`);
+      if (answeredCount === 0) {
+        if (banner) {
+          banner.hidden = false;
+          banner.textContent = `Silakan pilih jawaban pada minimal satu soal sebelum mengevaluasi simulasi CAT.`;
+        }
+        return;
+      }
+      appState.examEvaluated = true;
+      if (banner) {
+        banner.hidden = false;
+        banner.textContent = `Simulasi CAT dievaluasi. Anda telah menjawab ${answeredCount} dari ${TKP_QUESTIONS.length} soal; rincian skor 1–5 dan pembahasan kini ditampilkan di setiap soal.`;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function handleResetPractice(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Reset`;
+        btn.classList.add(`button--danger-armed`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Jawaban`;
+      btn.classList.remove(`button--danger-armed`);
+      appState.answers = {};
+      appState.examEvaluated = false;
+      const banner = document.getElementById(`practice-banner`);
+      if (banner) {
+        banner.hidden = false;
+        banner.textContent = `Seluruh jawaban latihan TKP telah direset.`;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function computePracticeStats() {
+      let totalScore = 0;
+      let answeredCount = 0;
+      let perfectCount = 0;
+
+      const aspectStats = {};
+      ASPECT_ORDER.forEach(function (aspect) {
+        aspectStats[aspect] = { totalQuestions: 0, answered: 0, scoreSum: 0 };
+      });
+
+      TKP_QUESTIONS.forEach(function (q) {
+        if (aspectStats[q.aspect]) {
+          aspectStats[q.aspect].totalQuestions += 1;
+        }
+        const chosen = appState.answers[String(q.id)];
+        if (chosen) {
+          const opt = q.options.find(function (o) {
+            return o.letter === chosen;
+          });
+          if (opt) {
+            answeredCount += 1;
+            totalScore += opt.score;
+            if (opt.score === 5) perfectCount += 1;
+            if (aspectStats[q.aspect]) {
+              aspectStats[q.aspect].answered += 1;
+              aspectStats[q.aspect].scoreSum += opt.score;
+            }
+          }
+        }
+      });
+
+      const avg = answeredCount > 0 ? totalScore / answeredCount : 0;
+      const projected = answeredCount > 0 ? Math.round(avg * 45) : 0;
+
+      return {
+        totalScore: totalScore,
+        answeredCount: answeredCount,
+        perfectCount: perfectCount,
+        avg: avg,
+        projected: projected,
+        aspectStats: aspectStats
+      };
+    }
+
+    function isRevealActiveForQuestion(questionId) {
+      const hasAnswer = Boolean(appState.answers[String(questionId)]);
+      if (appState.mode === `guided`) {
+        return hasAnswer;
+      }
+      return appState.examEvaluated;
+    }
+
+    function renderKpis() {
+      const stats = computePracticeStats();
+      const maxPossible = TKP_QUESTIONS.length * 5;
+      const showScores = appState.mode === `guided` || appState.examEvaluated;
+
+      const scoreEl = document.getElementById(`kpi-score`);
+      const avgEl = document.getElementById(`kpi-avg`);
+      const projEl = document.getElementById(`kpi-projected`);
+      const gapEl = document.getElementById(`kpi-pg-gap`);
+      const statusPanel = document.getElementById(`kpi-status-panel`);
+      const statusText = document.getElementById(`kpi-status-text`);
+      const statusDesc = document.getElementById(`kpi-status-desc`);
+      const progEl = document.getElementById(`kpi-progress`);
+      const perfEl = document.getElementById(`kpi-perfect-count`);
+
+      if (progEl) progEl.textContent = `${stats.answeredCount} / ${TKP_QUESTIONS.length}`;
+
+      if (!showScores && stats.answeredCount > 0) {
+        if (scoreEl) scoreEl.textContent = `Tersimpan`;
+        if (avgEl) avgEl.textContent = `Mode Simulasi CAT: klik Evaluasi Simulasi untuk melihat skor`;
+        if (projEl) projEl.textContent = `-- / 225`;
+        if (gapEl) gapEl.textContent = `Ambang batas kelulusan umum: 166`;
+        if (statusText) statusText.textContent = `Menunggu Evaluasi`;
+        if (statusDesc) statusDesc.textContent = `${stats.answeredCount} jawaban tercatat`;
+        if (statusPanel) statusPanel.className = `kpi-panel`;
+        if (perfEl) perfEl.textContent = `Skor dirahasiakan hingga evaluasi akhir`;
+        return;
+      }
+
+      if (scoreEl) scoreEl.textContent = `${stats.totalScore} / ${maxPossible}`;
+      if (avgEl) avgEl.textContent = `Rata-rata ${stats.avg.toFixed(2).replace(`.`, `,`)} poin per soal terjawab`;
+      if (projEl) projEl.textContent = `${stats.projected} / 225`;
+      if (perfEl) perfEl.textContent = `${stats.perfectCount} soal tepat memilih opsi skor 5`;
+
+      if (stats.answeredCount === 0) {
+        if (gapEl) gapEl.textContent = `Ambang batas kelulusan umum: 166`;
+        if (statusText) statusText.textContent = `Belum Dinilai`;
+        if (statusDesc) statusDesc.textContent = `Jawab minimal 1 soal untuk melihat proyeksi`;
+        if (statusPanel) statusPanel.className = `kpi-panel`;
+      } else if (stats.projected >= 166) {
+        const surplus = stats.projected - 166;
+        if (gapEl) gapEl.textContent = `+${surplus} poin di atas ambang batas 166`;
+        if (statusText) statusText.textContent = `Memenuhi PG`;
+        if (statusDesc) statusDesc.textContent = `Ritme jawaban berada di zona aman seleksi SKD`;
+        if (statusPanel) statusPanel.className = `kpi-panel inset--positive`;
+      } else {
+        const deficit = 166 - stats.projected;
+        if (gapEl) gapEl.textContent = `Kurang ${deficit} poin menuju ambang batas 166`;
+        if (statusText) statusText.textContent = `Di Bawah PG`;
+        if (statusDesc) statusDesc.textContent = `Tingkatkan pilihan bernilai 4–5 pada aspek lemah`;
+        if (statusPanel) statusPanel.className = `kpi-panel inset--error`;
+      }
+    }
+
+    function renderControls() {
+      const btnGuided = document.getElementById(`btn-mode-guided`);
+      const btnExam = document.getElementById(`btn-mode-exam`);
+      const btnEval = document.getElementById(`btn-evaluate-exam`);
+      const filterSelect = document.getElementById(`aspect-filter`);
+      const banner = document.getElementById(`practice-banner`);
+
+      if (btnGuided) btnGuided.setAttribute(`aria-pressed`, appState.mode === `guided` ? `true` : `false`);
+      if (btnExam) btnExam.setAttribute(`aria-pressed`, appState.mode === `exam` ? `true` : `false`);
+      if (btnEval) btnEval.hidden = appState.mode !== `exam`;
+      if (filterSelect) filterSelect.value = appState.aspectFilter;
+
+      if (banner && appState.mode === `guided` && !appState.examEvaluated && banner.textContent.includes(`Simulasi CAT`)) {
+        banner.hidden = true;
+      }
+    }
+
+    function renderQuestionMap() {
+      const mapEl = document.getElementById(`question-map`);
+      const countLabel = document.getElementById(`filter-count-label`);
+      if (!mapEl) return;
+
+      const filtered = getFilteredQuestions();
+      if (countLabel) {
+        countLabel.textContent = `Menampilkan ${filtered.length} soal`;
+      }
+
+      mapEl.innerHTML = ``;
+      filtered.forEach(function (q) {
+        const chosen = appState.answers[String(q.id)];
+        const reveal = isRevealActiveForQuestion(q.id);
+        let scoreVal = null;
+        if (chosen) {
+          const found = q.options.find(function (o) {
+            return o.letter === chosen;
+          });
+          if (found) scoreVal = found.score;
+        }
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `q-num-btn`;
+        if (chosen) btn.classList.add(`is-answered`);
+        if (reveal && scoreVal === 5) btn.classList.add(`is-perfect`);
+        if (q.id === appState.currentQuestionId) btn.classList.add(`is-current`);
+
+        btn.setAttribute(`onclick`, `goToQuestion(${q.id})`);
+        btn.setAttribute(`aria-label`, `Soal nomor ${q.id}${chosen ? `, terjawab ${chosen}` : ``}`);
+
+        const numSpan = document.createElement(`span`);
+        numSpan.textContent = String(q.id);
+        btn.appendChild(numSpan);
+
+        if (chosen) {
+          const subSpan = document.createElement(`span`);
+          subSpan.className = `q-num-sub`;
+          subSpan.textContent = reveal && scoreVal !== null ? `${chosen}(${scoreVal})` : chosen;
+          btn.appendChild(subSpan);
+        }
+
+        mapEl.appendChild(btn);
+      });
+    }
+
+    function renderQuestionStage() {
+      const filtered = getFilteredQuestions();
+      const q = filtered.find(function (item) {
+        return item.id === appState.currentQuestionId;
+      }) || filtered[0];
+      if (!q) return;
+
+      const idx = filtered.indexOf(q);
+      const badgeEl = document.getElementById(`q-badge`);
+      const aspectEl = document.getElementById(`q-aspect-tag`);
+      const sourceEl = document.getElementById(`q-source-label`);
+      const stemEl = document.getElementById(`q-stem`);
+      const optionsEl = document.getElementById(`q-options`);
+      const rationaleEl = document.getElementById(`q-rationale`);
+      const rationaleScoreTag = document.getElementById(`rationale-score-tag`);
+      const rationaleWhy = document.getElementById(`rationale-why`);
+      const rationaleTbody = document.getElementById(`rationale-table-body`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const posEl = document.getElementById(`q-position-text`);
+
+      if (badgeEl) badgeEl.textContent = String(q.id);
+      if (aspectEl) aspectEl.textContent = q.aspect;
+      if (sourceEl) sourceEl.textContent = q.source;
+      if (stemEl) stemEl.textContent = q.stem;
+      if (posEl) posEl.textContent = `Soal ${idx + 1} dari ${filtered.length} (Nomor asli #${q.id})`;
+
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= filtered.length - 1;
+
+      const chosenLetter = appState.answers[String(q.id)] || null;
+      const reveal = isRevealActiveForQuestion(q.id);
+
+      if (optionsEl) {
+        optionsEl.innerHTML = ``;
+        q.options.forEach(function (opt) {
+          const li = document.createElement(`li`);
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, chosenLetter === opt.letter ? `true` : `false`);
+          btn.setAttribute(`onclick`, `selectAnswer(${q.id}, '${opt.letter}')`);
+
+          if (chosenLetter === opt.letter) {
+            btn.classList.add(`is-selected`);
+          }
+          if (reveal && opt.score === 5) {
+            btn.classList.add(`is-best-revealed`);
+          }
+
+          const mainDiv = document.createElement(`div`);
+          mainDiv.className = `option-main`;
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `option-letter`;
+          letterSpan.textContent = opt.letter;
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = opt.text;
+
+          mainDiv.appendChild(letterSpan);
+          mainDiv.appendChild(textSpan);
+          btn.appendChild(mainDiv);
+
+          if (reveal) {
+            const scoreBadge = document.createElement(`span`);
+            scoreBadge.className = `option-score-badge`;
+            if (opt.score === 5) scoreBadge.classList.add(`option-score-badge--5`);
+            else if (opt.score === 4) scoreBadge.classList.add(`option-score-badge--4`);
+            scoreBadge.textContent = `Skor ${opt.score}`;
+            btn.appendChild(scoreBadge);
+          }
+
+          li.appendChild(btn);
+          optionsEl.appendChild(li);
+        });
+      }
+
+      if (rationaleEl) {
+        if (!reveal) {
+          rationaleEl.hidden = true;
+        } else {
+          rationaleEl.hidden = false;
+          const chosenOpt = q.options.find(function (o) {
+            return o.letter === chosenLetter;
+          });
+          const userScore = chosenOpt ? chosenOpt.score : 0;
+
+          if (userScore === 5) {
+            rationaleEl.classList.add(`is-perfect`);
+          } else {
+            rationaleEl.classList.remove(`is-perfect`);
+          }
+
+          if (rationaleScoreTag) {
+            rationaleScoreTag.textContent = chosenOpt ? `Pilihan ${chosenOpt.letter} — Skor ${userScore} / 5` : `Tidak Dijawab — Skor 0 / 5`;
+            rationaleScoreTag.className = `status-tag`;
+            if (userScore === 5) rationaleScoreTag.classList.add(`status-tag--positive`);
+            else if (userScore >= 3) rationaleScoreTag.classList.add(`status-tag--warning`);
+            else rationaleScoreTag.classList.add(`status-tag--error`);
+          }
+
+          if (rationaleWhy) {
+            rationaleWhy.textContent = q.explanation;
+          }
+
+          if (rationaleTbody) {
+            rationaleTbody.innerHTML = ``;
+            const sorted = q.options.slice().sort(function (a, b) {
+              return b.score - a.score;
+            });
+            sorted.forEach(function (opt) {
+              const tr = document.createElement(`tr`);
+              const tdLetter = document.createElement(`td`);
+              tdLetter.innerHTML = `<strong>${opt.letter}</strong>${chosenLetter === opt.letter ? ` (Pilihan Anda)` : ``}`;
+
+              const tdScore = document.createElement(`td`);
+              tdScore.className = `num`;
+              tdScore.innerHTML = `<strong>${opt.score}</strong>`;
+
+              const tdReason = document.createElement(`td`);
+              tdReason.textContent = opt.reason;
+
+              tr.appendChild(tdLetter);
+              tr.appendChild(tdScore);
+              tr.appendChild(tdReason);
+              rationaleTbody.appendChild(tr);
+            });
+          }
+        }
+      }
+    }
+
+    function renderAspectAnalytics() {
+      const listEl = document.getElementById(`aspect-analytics-list`);
+      if (!listEl) return;
+
+      const stats = computePracticeStats();
+      const showScores = appState.mode === `guided` || appState.examEvaluated;
+      listEl.innerHTML = ``;
+
+      ASPECT_ORDER.forEach(function (aspect) {
+        const info = stats.aspectStats[aspect];
+        const li = document.createElement(`li`);
+        li.className = `aspect-row`;
+
+        const topDiv = document.createElement(`div`);
+        topDiv.className = `aspect-row__top`;
+
+        const nameSpan = document.createElement(`span`);
+        nameSpan.className = `aspect-row__name`;
+        nameSpan.textContent = aspect;
+
+        const statSpan = document.createElement(`span`);
+        statSpan.className = `aspect-row__stat`;
+
+        let pct = 0;
+        let fillClass = `aspect-bar-fill`;
+
+        if (!showScores && info.answered > 0) {
+          statSpan.textContent = `${info.answered}/${info.totalQuestions} terjawab`;
+        } else if (info.answered === 0) {
+          statSpan.textContent = `0/${info.totalQuestions} terjawab`;
+        } else {
+          const avg = info.scoreSum / info.answered;
+          pct = Math.round((avg / 5) * 100);
+          statSpan.textContent = `Rata-rata ${avg.toFixed(1).replace(`.`, `,`)} / 5 (${info.answered}/${info.totalQuestions})`;
+          if (avg >= 4.2) fillClass += ` aspect-bar-fill--high`;
+          else if (avg < 3.6) fillClass += ` aspect-bar-fill--mid`;
+        }
+
+        topDiv.appendChild(nameSpan);
+        topDiv.appendChild(statSpan);
+
+        const trackDiv = document.createElement(`div`);
+        trackDiv.className = `aspect-bar-track`;
+        const fillDiv = document.createElement(`div`);
+        fillDiv.className = fillClass;
+        fillDiv.style.width = `${pct}%`;
+        trackDiv.appendChild(fillDiv);
+
+        li.appendChild(topDiv);
+        li.appendChild(trackDiv);
+        listEl.appendChild(li);
+      });
+    }
+
+    /* SKD Calculator Handlers (Dedicated directional pairs) */
+    function clampInt(val, min, max) {
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return min;
+      return Math.max(min, Math.min(max, parsed));
+    }
+
+    function syncTwkFromSlider(val) {
+      const v = clampInt(val, 0, 30);
+      appState.calc.twkCorrect = v;
+      const numEl = document.getElementById(`num-twk`);
+      if (numEl) numEl.value = String(v);
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncTwkFromNumber(val) {
+      const v = clampInt(val, 0, 30);
+      appState.calc.twkCorrect = v;
+      const rangeEl = document.getElementById(`range-twk`);
+      if (rangeEl) rangeEl.value = String(v);
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncTiuFromSlider(val) {
+      const v = clampInt(val, 0, 35);
+      appState.calc.tiuCorrect = v;
+      const numEl = document.getElementById(`num-tiu`);
+      if (numEl) numEl.value = String(v);
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncTiuFromNumber(val) {
+      const v = clampInt(val, 0, 35);
+      appState.calc.tiuCorrect = v;
+      const rangeEl = document.getElementById(`range-tiu`);
+      if (rangeEl) rangeEl.value = String(v);
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncTkpFromSlider(val) {
+      const v = clampInt(val, 0, 225);
+      appState.calc.tkpScore = v;
+      const numEl = document.getElementById(`num-tkp`);
+      if (numEl) numEl.value = String(v);
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncTkpFromNumber(val) {
+      const v = clampInt(val, 0, 225);
+      appState.calc.tkpScore = v;
+      const rangeEl = document.getElementById(`range-tkp`);
+      if (rangeEl) rangeEl.value = String(v);
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function applySkdPreset(twkBenar, tiuBenar, tkpSkor) {
+      appState.calc.twkCorrect = twkBenar;
+      appState.calc.tiuCorrect = tiuBenar;
+      appState.calc.tkpScore = tkpSkor;
+      syncInputsFromCalcState();
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncProjectedTkpToCalc() {
+      const stats = computePracticeStats();
+      const targetTkp = stats.answeredCount > 0 ? stats.projected : 190;
+      appState.calc.tkpScore = targetTkp;
+      syncInputsFromCalcState();
+      persistState();
+      renderSkdCalculator();
+    }
+
+    function syncInputsFromCalcState() {
+      const rTwk = document.getElementById(`range-twk`);
+      const nTwk = document.getElementById(`num-twk`);
+      const rTiu = document.getElementById(`range-tiu`);
+      const nTiu = document.getElementById(`num-tiu`);
+      const rTkp = document.getElementById(`range-tkp`);
+      const nTkp = document.getElementById(`num-tkp`);
+      if (rTwk) rTwk.value = String(appState.calc.twkCorrect);
+      if (nTwk) nTwk.value = String(appState.calc.twkCorrect);
+      if (rTiu) rTiu.value = String(appState.calc.tiuCorrect);
+      if (nTiu) nTiu.value = String(appState.calc.tiuCorrect);
+      if (rTkp) rTkp.value = String(appState.calc.tkpScore);
+      if (nTkp) nTkp.value = String(appState.calc.tkpScore);
+    }
+
+    function renderSkdCalculator() {
+      const twkScore = appState.calc.twkCorrect * 5;
+      const tiuScore = appState.calc.tiuCorrect * 5;
+      const tkpScore = appState.calc.tkpScore;
+      const total = twkScore + tiuScore + tkpScore;
+
+      const bTwk = document.getElementById(`badge-twk-score`);
+      const bTiu = document.getElementById(`badge-tiu-score`);
+      const bTkp = document.getElementById(`badge-tkp-score`);
+      if (bTwk) bTwk.textContent = `Skor: ${twkScore} / 150`;
+      if (bTiu) bTiu.textContent = `Skor: ${tiuScore} / 175`;
+      if (bTkp) bTkp.textContent = `Skor: ${tkpScore} / 225`;
+
+      const totalEl = document.getElementById(`calc-total-score`);
+      const formulaEl = document.getElementById(`calc-formula-text`);
+      const badgeEl = document.getElementById(`calc-overall-badge`);
+      const boxEl = document.getElementById(`calc-verdict-box`);
+
+      if (totalEl) totalEl.textContent = `${total} / 550`;
+      if (formulaEl) {
+        formulaEl.textContent = `(${appState.calc.twkCorrect} \u00d7 5) + (${appState.calc.tiuCorrect} \u00d7 5) + ${tkpScore} = ${twkScore} + ${tiuScore} + ${tkpScore} = ${total}`;
+      }
+
+      const passTwk = twkScore >= 65;
+      const passTiu = tiuScore >= 80;
+      const passTkp = tkpScore >= 166;
+      const passAll = passTwk && passTiu && passTkp;
+
+      const sumTwk = document.getElementById(`sum-twk`);
+      const sumTiu = document.getElementById(`sum-tiu`);
+      const sumTkp = document.getElementById(`sum-tkp`);
+      if (sumTwk) sumTwk.textContent = `${twkScore} \u2014 ${passTwk ? `Lulus PG` : `Kurang ${65 - twkScore}`}`;
+      if (sumTiu) sumTiu.textContent = `${tiuScore} \u2014 ${passTiu ? `Lulus PG` : `Kurang ${80 - tiuScore}`}`;
+      if (sumTkp) sumTkp.textContent = `${tkpScore} \u2014 ${passTkp ? `Lulus PG` : `Kurang ${166 - tkpScore}`}`;
+
+      if (badgeEl && boxEl) {
+        if (passAll) {
+          badgeEl.textContent = `MEMENUHI AMBANG BATAS`;
+          badgeEl.className = `status-tag status-tag--positive`;
+          boxEl.className = `inset inset--positive`;
+        } else {
+          badgeEl.textContent = `BELUM MEMENUHI PG`;
+          badgeEl.className = `status-tag status-tag--error`;
+          boxEl.className = `inset inset--error`;
+        }
+      }
+
+      renderTieBreaker();
+    }
+
+    function updateTieBreaker() {
+      const rTwkEl = document.getElementById(`rival-twk`);
+      const rTiuEl = document.getElementById(`rival-tiu`);
+      const rTkpEl = document.getElementById(`rival-tkp`);
+      if (!rTwkEl || !rTiuEl || !rTkpEl) return;
+
+      appState.rival = {
+        twk: clampInt(rTwkEl.value, 0, 150),
+        tiu: clampInt(rTiuEl.value, 0, 175),
+        tkp: clampInt(rTkpEl.value, 0, 225)
+      };
+      persistState();
+      renderTieBreaker();
+    }
+
+    function renderTieBreaker() {
+      const resEl = document.getElementById(`tiebreak-result`);
+      if (!resEl) return;
+
+      const rTwk = appState.rival.twk;
+      const rTiu = appState.rival.tiu;
+      const rTkp = appState.rival.tkp;
+
+      const myTwk = appState.calc.twkCorrect * 5;
+      const myTiu = appState.calc.tiuCorrect * 5;
+      const myTkp = appState.calc.tkpScore;
+      const myTotal = myTwk + myTiu + myTkp;
+      const rTotal = rTwk + rTiu + rTkp;
+
+      if (myTotal > rTotal) {
+        resEl.textContent = `Anda unggul pada skor total SKD (${myTotal} vs ${rTotal}).`;
+      } else if (myTotal < rTotal) {
+        resEl.textContent = `Pesaing unggul pada skor total SKD (${rTotal} vs ${myTotal}).`;
+      } else {
+        if (myTkp > rTkp) {
+          resEl.textContent = `Total seri (${myTotal}), Anda MENANG peringkat lewat Prioritas 1: Nilai TKP lebih tinggi (${myTkp} vs ${rTkp}).`;
+        } else if (myTkp < rTkp) {
+          resEl.textContent = `Total seri (${myTotal}), Pesaing MENANG peringkat lewat Prioritas 1: Nilai TKP lebih tinggi (${rTkp} vs ${myTkp}).`;
+        } else if (myTiu > rTiu) {
+          resEl.textContent = `Total & TKP seri (${myTotal} / TKP ${myTkp}), Anda MENANG lewat Prioritas 2: Nilai TIU lebih tinggi (${myTiu} vs ${rTiu}).`;
+        } else if (myTiu < rTiu) {
+          resEl.textContent = `Total & TKP seri (${myTotal} / TKP ${myTkp}), Pesaing MENANG lewat Prioritas 2: Nilai TIU lebih tinggi (${rTiu} vs ${myTiu}).`;
+        } else if (myTwk > rTwk) {
+          resEl.textContent = `Total, TKP, & TIU seri, Anda MENANG lewat Prioritas 3: Nilai TWK lebih tinggi (${myTwk} vs ${rTwk}).`;
+        } else if (myTwk < rTwk) {
+          resEl.textContent = `Total, TKP, & TIU seri, Pesaing MENANG lewat Prioritas 3: Nilai TWK lebih tinggi (${rTwk} vs ${myTwk}).`;
+        } else {
+          resEl.textContent = `Seluruh komponen sama persis (${myTotal}); berdasarkan Pasal 40 PermenPANRB 27/2021, keduanya berhak diikutkan dalam SKB.`;
+        }
+      }
+    }
+
+    function exportTkpSummary() {
+      const stats = computePracticeStats();
+      const lines = [
+        `RINGKASAN LATIHAN TKP CPNS`,
+        `========================================`,
+        `Soal Terjawab : ${stats.answeredCount} / ${TKP_QUESTIONS.length}`,
+        `Skor Latihan  : ${stats.totalScore} / ${TKP_QUESTIONS.length * 5}`,
+        `Rata-rata     : ${stats.avg.toFixed(2)} / 5,00`,
+        `Proyeksi TKP  : ${stats.projected} / 225 (Ambang Batas: 166)`,
+        ``,
+        `RINCIAN PER JAWABAN:`
+      ];
+
+      TKP_QUESTIONS.forEach(function (q) {
+        const ans = appState.answers[String(q.id)];
+        const opt = q.options.find(function (o) {
+          return o.letter === ans;
+        });
+        const best = q.options.find(function (o) {
+          return o.score === 5;
+        });
+        lines.push(`#${q.id} [${q.aspect}] -> Pilihan: ${ans || `-`} (Skor ${opt ? opt.score : 0}/5) | Terbaik: ${best ? best.letter : `-`}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ringkasan-latihan-tkp-cpns.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `ringkasan-latihan-tkp-cpns.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function renderAll() {
+      renderControls();
+      renderKpis();
+      renderQuestionMap();
+      renderQuestionStage();
+      renderAspectAnalytics();
+      renderSkdCalculator();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode === `guided` || saved.mode === `exam`) appState.mode = saved.mode;
+            if (typeof saved.aspectFilter === `string`) appState.aspectFilter = saved.aspectFilter;
+            if (typeof saved.currentQuestionId === `number`) appState.currentQuestionId = saved.currentQuestionId;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.examEvaluated === `boolean`) appState.examEvaluated = saved.examEvaluated;
+            if (saved.calc && typeof saved.calc === `object`) {
+              appState.calc.twkCorrect = clampInt(saved.calc.twkCorrect, 0, 30);
+              appState.calc.tiuCorrect = clampInt(saved.calc.tiuCorrect, 0, 35);
+              appState.calc.tkpScore = clampInt(saved.calc.tkpScore, 0, 225);
+            }
+            if (saved.rival && typeof saved.rival === `object`) {
+              appState.rival.twk = clampInt(saved.rival.twk, 0, 150);
+              appState.rival.tiu = clampInt(saved.rival.tiu, 0, 175);
+              appState.rival.tkp = clampInt(saved.rival.tkp, 0, 225);
+            }
+          }
+        } catch (err) {
+          // Gunakan state awal bila belum ada data tersimpan
+        }
+      }
+
+      syncInputsFromCalcState();
+      const rTwkEl = document.getElementById(`rival-twk`);
+      const rTiuEl = document.getElementById(`rival-tiu`);
+      const rTkpEl = document.getElementById(`rival-tkp`);
+      if (rTwkEl) rTwkEl.value = String(appState.rival.twk);
+      if (rTiuEl) rTiuEl.value = String(appState.rival.tiu);
+      if (rTkpEl) rTkpEl.value = String(appState.rival.tkp);
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
