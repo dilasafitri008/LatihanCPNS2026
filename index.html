@@ -3,82 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="handbook">
-  <title>Portal Persiapan &amp; Latihan Soal CPNS — Panduan Lengkap CASN 2026</title>
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Portal Latihan &amp; Persiapan SKD CPNS 2026 — TWK, TIU, TKP</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces (Handbook) */
-      --background: #ffffff;
-      --surface-container-low: #f3f2f1;
-      --surface-container: #e8e7e5;
-      --surface-container-high: #dbdad9;
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
 
       /* Ink */
-      --on-surface: #0b0c0c;
-      --on-surface-variant: #505a5f;
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
 
       /* Rules */
-      --outline: #0b0c0c;
-      --outline-variant: #b1b4b6;
+      --outline: #17181a;
+      --outline-variant: #dedad0;
 
       /* Accents */
-      --primary: #162e51;
-      --on-primary: #ffffff;
-      --primary-container: #d2e2f1;
-      --on-primary-container: #0c2d4a;
-      --secondary: #4c2c92;
-      --tertiary: #1a569e;
-      --error: #d4351c;
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
       --on-error: #ffffff;
 
-      /* Semantic */
-      --positive: #006633;
-      --positive-container: #e6f3ec;
-      --on-positive-container: #004d26;
-      --warning: #9a4006;
-      --warning-container: #fdf0e6;
-      --on-warning-container: #6b2b04;
-      --focus: #ffdd00;
-
       /* Data series */
-      --data-1: #1a569e;
-      --data-2: #c75a0a;
-      --data-3: #28a197;
-      --data-4: #4c2c92;
-      --data-context: #b1b4b6;
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
 
       /* Fonts */
-      --font-headline: 'Public Sans', sans-serif;
-      --font-body: 'Public Sans', sans-serif;
-      --font-label: 'Public Sans', sans-serif;
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
 
       /* Shape */
-      --rounded: 0;
-      --rounded-lg: 0;
-      --rounded-full: 0;
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
 
       /* Style effects */
-      --top-index-rule: 6px solid var(--primary);
-      --inset-rule: 5px solid var(--tertiary);
-      --inset-rule-error: 5px solid var(--error);
-      --inset-rule-positive: 5px solid var(--positive);
-      --inset-rule-warning: 5px solid var(--warning);
-      --button-ground: 0 2px 0 #091526;
-      --button-ground-secondary: 0 2px 0 #858686;
-      --focus-yellow: #ffdd00;
-      --focus-ring: 3px solid var(--focus-yellow);
-      --focus-bar: inset 0 0 0 2px var(--on-surface);
-      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
 
-      /* Type scale (Narrative Handbook) */
-      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
-      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
-      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
-      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fdeceb;
+      --focus: #1f4e5f;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.3125rem, 1.12rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
       /* Spacing scale (4pt base) */
@@ -98,731 +95,916 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
       padding: 0;
-      background: var(--background);
+      background-color: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
 
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-xl);
       padding: var(--space-lg);
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
 
-    /* Typography */
-    h1, h2, h3, h4 {
-      font-family: var(--font-headline);
-      color: var(--on-surface);
-      margin: 0;
-      letter-spacing: -0.015em;
-      line-height: 1.12;
-    }
-    h1 {
-      font-size: var(--display-size);
-      font-weight: 800;
-      max-width: 22ch;
-    }
-    h2 {
-      font-size: var(--headline-size);
-      font-weight: 800;
-      margin-bottom: var(--space-sm);
-    }
-    h3 {
-      font-size: var(--subhead-size);
-      font-weight: 700;
-      margin-bottom: var(--space-xs);
-    }
-    p {
-      margin: 0 0 var(--space-md) 0;
-      max-width: 68ch;
-    }
-    p:last-child { margin-bottom: 0; }
-
-    .lede {
-      font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.25rem);
-      color: var(--on-surface);
-      max-width: 64ch;
-      line-height: 1.5;
-    }
-    .muted-note {
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-      max-width: 65ch;
-    }
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Links (Handbook) */
-    a {
-      color: var(--tertiary);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-      font-weight: 600;
-      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
-    }
-    a:hover {
-      text-decoration-thickness: 3px;
-    }
-    a:visited {
-      color: var(--secondary);
-    }
-    a:focus-visible {
-      outline: none;
-      background: var(--focus-yellow);
-      color: var(--on-surface);
-      text-decoration: none;
-      box-shadow: var(--focus-underline);
-    }
-
-    /* Top Index Rule & Header */
-    .site-header {
-      border-top: var(--top-index-rule);
-      padding-top: var(--space-sm);
-    }
-    .index-header {
-      border-bottom: 1px solid var(--on-surface);
-      padding-bottom: var(--space-sm);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      font-family: var(--font-label);
-      font-weight: 700;
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .status-tag {
-      display: inline-block;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-label);
-      font-weight: 700;
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-    }
-    .status-tag--positive {
-      background: var(--positive-container);
-      color: var(--on-positive-container);
-    }
-    .status-tag--warning {
-      background: var(--warning-container);
-      color: var(--on-warning-container);
-    }
-    .status-tag--error {
-      background: var(--background);
-      color: var(--error);
-      border: 2px solid var(--error);
-    }
-
-    /* Navigation Bar */
-    .primary-nav {
+    /* Dossier Header & Navigation */
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
-      padding: var(--space-md) 0;
-      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
     }
-    .nav-group {
+
+    .dossier-bar-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-sm) var(--space-md);
-      list-style: none;
-      margin: 0;
-      padding: 0;
+      gap: var(--space-sm);
     }
-    .nav-group a {
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-anchor {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      padding: var(--space-xs) var(--space-xs);
+      padding: 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-    .nav-modules {
+    .nav-anchor:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+
+    .nav-module-group {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-      align-items: center;
     }
+
     .nav-module-link {
       display: inline-flex;
       align-items: center;
+      gap: 0.35rem;
       min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      background: var(--surface-container-low);
-      border-left: 4px solid var(--primary);
-      color: var(--on-surface);
+      padding: 0 var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9375rem;
-    }
-    .nav-module-link:visited {
-      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
     .nav-module-link:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
+      background-color: var(--secondary);
+      border-color: var(--secondary);
     }
 
-    /* Hero & Key Figures */
+    /* Masthead Hero */
     .hero-block {
-      padding: var(--space-lg) 0 var(--space-md);
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
       gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-md);
     }
-    .key-figures-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .figure-inset {
-      border-left: var(--inset-rule);
-      background: var(--surface-container-low);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .figure-inset__label {
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-      font-weight: 700;
-      margin-bottom: var(--space-xs);
-    }
-    .figure-inset__value {
-      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
-      font-weight: 800;
-      color: var(--on-surface);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: var(--space-xs);
-    }
-    .figure-inset__desc {
-      font-size: 0.875rem;
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
       color: var(--on-surface);
       margin: 0;
     }
 
-    /* Section Structure */
-    .content-section {
-      padding-top: var(--space-lg);
-      border-top: 2px solid var(--on-surface);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-lg);
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      line-height: 1.45;
+      max-width: 65ch;
     }
-    .section-intro {
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .section-kicker {
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+
+    .hero-note {
+      font-size: 0.9375rem;
       color: var(--on-surface-variant);
+      margin: var(--space-md) 0 0 0;
+      max-width: 65ch;
     }
 
-    /* Inset Callouts */
-    .inset {
-      border-left: var(--inset-rule);
-      background: var(--surface-container-low);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .inset--warning {
-      border-left: var(--inset-rule-warning);
-    }
-    .inset--positive {
-      border-left: var(--inset-rule-positive);
-    }
-    .inset--error {
-      border-left: var(--inset-rule-error);
-      background: var(--background);
-    }
-    .inset-title {
-      font-weight: 800;
-      margin-bottom: var(--space-xs);
-      color: var(--on-surface);
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
     }
 
-    /* Buttons (Handbook Treatment #3) */
-    .button {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: var(--space-sm);
       min-height: 44px;
-      font-family: var(--font-label);
-      font-weight: 600;
-      font-size: 1rem;
-      line-height: 1.2;
-      background: var(--primary);
-      color: var(--on-primary);
-      border: 0;
+      padding: 0 var(--space-md);
       border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-      box-shadow: var(--button-ground);
-      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
       text-decoration: none;
-      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .button:hover {
-      background: var(--tertiary);
-    }
-    .button:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-    .button--secondary {
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      box-shadow: var(--button-ground-secondary);
-      border: 1px solid var(--outline-variant);
-    }
-    .button--secondary:hover {
-      background: var(--surface-container);
-    }
-    .button:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
-      outline: var(--focus-ring);
-      outline-offset: 0;
-      box-shadow: var(--focus-bar);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
 
-    /* Practice Modules Grid */
-    .modules-grid {
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-ghost:hover {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-box h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .aside-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .aside-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9rem;
+    }
+    .aside-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .aside-label {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .aside-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section Titles */
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .section-deck {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 70ch;
+    }
+
+    /* Module Navigation Cards (twk.html, tiu.html, tkp.html) */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: var(--space-lg);
     }
-    .module-panel {
-      border-top: 4px solid var(--primary);
-      border-bottom: 1px solid var(--outline-variant);
-      padding: var(--space-md) 0 var(--space-lg);
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .module-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: var(--space-md);
+      height: 100%;
     }
-    .module-meta {
+
+    .module-card.is-tiu {
+      border-top-color: var(--data-2);
+    }
+    .module-card.is-tkp {
+      border-top-color: var(--data-3);
+    }
+
+    .module-header {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
       align-items: center;
-      margin-bottom: var(--space-xs);
+      justify-content: space-between;
+      gap: var(--space-sm);
     }
-    .module-specs {
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background-color: var(--warning-bg);
+      color: var(--tertiary);
+    }
+
+    .tag-chip.is-positive {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: var(--space-sm) 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .module-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-sm);
-      background: var(--surface-container-low);
-      padding: var(--space-sm) var(--space-md);
-      border-left: 3px solid var(--outline-variant);
-    }
-    .spec-item__label {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-      font-weight: 700;
-    }
-    .spec-item__val {
-      font-size: 0.9375rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-    }
-    .topic-list {
-      margin: 0;
-      padding-left: var(--space-lg);
-      font-size: 0.9375rem;
-      color: var(--on-surface);
-    }
-    .topic-list li + li {
-      margin-top: var(--space-xs);
-    }
-    .module-cta {
-      padding-top: var(--space-xs);
-    }
-    .module-cta a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      font-size: 1.0625rem;
-      font-weight: 700;
-    }
-
-    /* Tables (Handbook: ruled, no vertical lines, tabular figures right-aligned) */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9375rem;
-    }
-    th {
-      font-weight: 700;
-      color: var(--on-surface);
-      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
-      border-bottom: 2px solid var(--on-surface);
-      vertical-align: bottom;
-    }
-    td {
-      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
       border-bottom: 1px solid var(--outline-variant);
-      vertical-align: top;
+    }
+
+    .metric-mini-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .metric-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
       color: var(--on-surface);
-    }
-    th.num, td.num {
-      text-align: right;
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    tr.row-total td {
-      font-weight: 800;
-      border-top: 2px solid var(--on-surface);
-      border-bottom: 2px solid var(--on-surface);
-      background: var(--surface-container-low);
     }
 
-    /* Asymmetric Layout for Blueprint + SKB Non-CAT */
-    .two-col-asymmetric {
+    .module-topics {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: var(--space-xl);
+      gap: var(--space-xs);
+    }
+
+    .module-footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+    }
+
+    .file-path-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Passing Grade & Chart Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
       align-items: start;
     }
 
-    /* Calculator / Simulator Layout */
-    .calc-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: var(--space-xl);
-      align-items: start;
-    }
-    .calc-controls {
-      display: grid;
-      gap: var(--space-md);
-    }
-    .preset-row {
+    .tab-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-      align-items: end;
+      margin-bottom: var(--space-md);
     }
-    .field-group {
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+
+    table.briefing-table th.num,
+    table.briefing-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    table.briefing-table tbody td {
+      padding: 0.7rem var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: var(--section-rule);
+    }
+
+    table.briefing-table tbody tr.row-total td {
+      font-weight: 700;
+      background-color: var(--surface-container);
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      margin-top: var(--space-sm);
+    }
+
+    .formasi-callout {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.92rem;
+    }
+
+    /* Changes 2024 vs 2026 */
+    .changes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .change-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
       display: grid;
       gap: var(--space-xs);
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
     }
-    .field-group:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-    .field-label {
-      display: block;
-      font-weight: 700;
-      color: var(--on-surface);
-      font-size: 1rem;
-    }
-    .field-hint {
-      font-size: 0.875rem;
+
+    .change-old {
+      font-size: 0.85rem;
       color: var(--on-surface-variant);
-      margin: 0;
+      text-decoration: line-through;
     }
-    .input-pair {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 110px;
-      gap: var(--space-md);
-      align-items: center;
-      margin-top: var(--space-xs);
-    }
-    select,
-    input[type="number"] {
-      font-family: inherit;
-      font-size: 1rem;
+
+    .change-new {
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Kisi-Kisi Explorer Controls */
+    .explorer-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--on-surface);
-      background: var(--background);
-      border: 2px solid var(--outline);
-      border-radius: var(--rounded);
+    }
+
+    .text-input, .select-input, .number-input {
       min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
+      padding: 0.5rem 0.75rem;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
       width: 100%;
     }
-    select {
-      padding-right: var(--space-xl);
+    .select-input {
+      padding-right: 2rem;
     }
+    .text-input:focus, .select-input:focus, .number-input:focus {
+      border-color: var(--secondary);
+    }
+
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .syllabus-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .syllabus-card.is-updated {
+      border-left: 3px solid var(--primary-container);
+    }
+
+    .syllabus-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .syllabus-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .syllabus-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .syllabus-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      margin-top: auto;
+    }
+    .syllabus-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Simulator / Calculator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sim-inputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
     input[type="range"] {
       width: 100%;
+      accent-color: var(--secondary);
       min-height: 44px;
-      accent-color: var(--primary);
       cursor: pointer;
     }
 
-    .calc-output-panel {
-      border-left: var(--inset-rule);
-      background: var(--surface-container-low);
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-md);
-    }
-    .calc-score-headline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      border-bottom: 1px solid var(--outline-variant);
-      padding-bottom: var(--space-md);
-    }
-    .calc-big-number {
-      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
-      font-weight: 800;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-    }
-    .summary-list {
-      display: grid;
-      gap: 0;
-      margin: 0;
-    }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-md);
-      padding: var(--space-sm) 0;
-      border-bottom: 1px solid var(--outline-variant);
-      font-size: 0.9375rem;
-    }
-    .summary-row dt {
-      font-weight: 700;
-      color: var(--on-surface);
-    }
-    .summary-row dd {
-      margin: 0;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-    .subtest-status-ok {
-      color: var(--positive);
-      font-weight: 800;
-    }
-    .subtest-status-fail {
-      color: var(--error);
-      font-weight: 800;
-    }
-
-    /* SVG Chart Container */
-    .chart-box {
-      background: var(--background);
-      border-top: 2px solid var(--on-surface);
-      padding: var(--space-md);
-      min-height: 220px;
-    }
-    .chart-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: var(--space-xs);
-    }
-
-    /* 12-Step Selection Timeline */
-    .phase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-      gap: var(--space-xl);
-    }
-    .phase-block {
-      display: grid;
-      gap: var(--space-md);
-      align-content: start;
-    }
-    .phase-header {
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: var(--space-xs);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .step-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: var(--space-md);
-    }
-    .step-item {
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      gap: var(--space-md);
-      align-items: start;
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
-    }
-    .step-badge {
+    .status-badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      background: var(--primary);
-      color: var(--on-primary);
-      font-weight: 800;
-      font-size: 0.8125rem;
-      font-variant-numeric: tabular-nums;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
     }
-    .step-title {
-      font-weight: 700;
-      color: var(--on-surface);
-      margin-bottom: var(--space-xs);
+    .status-badge.is-pass {
+      background-color: var(--positive-bg);
+      color: var(--positive);
     }
-    .step-desc {
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-      margin: 0;
+    .status-badge.is-fail {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+    .status-badge.is-warn {
+      background-color: var(--warning-bg);
+      color: var(--warning);
     }
 
-    /* Interactive Checklist */
-    .checklist-panel {
+    .sim-summary-grid {
       display: grid;
-      gap: var(--space-md);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
     }
+
+    .sim-stat {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Guide & Checklist */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .guide-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .guide-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: var(--space-xs) 0;
+    }
+
+    .checklist-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
     .checklist-header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: var(--space-md);
-      background: var(--surface-container-low);
-      border-left: var(--inset-rule);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .checklist-items {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0;
-    }
-    .checklist-row {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-md);
-      padding: var(--space-md) 0;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
       border-bottom: 1px solid var(--outline-variant);
-    }
-    .checklist-row input[type="checkbox"] {
-      width: 24px;
-      height: 24px;
-      min-width: 24px;
-      margin: 2px 0 0 0;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .checklist-row label {
-      cursor: pointer;
-      display: grid;
-      gap: var(--space-xs);
-      flex: 1;
-    }
-    .checklist-row__title {
-      font-weight: 700;
-      color: var(--on-surface);
-    }
-    .checklist-row__detail {
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
     }
 
-    /* Progressive Disclosure Details */
-    details.handbook-details {
-      border-top: 1px solid var(--outline-variant);
-      border-bottom: 1px solid var(--outline-variant);
-      padding: var(--space-sm) 0;
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
     }
-    details.handbook-details summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--tertiary);
-      padding: var(--space-xs) 0;
-      min-height: 44px;
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .checklist-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .check-group-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .check-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .check-item {
       display: flex;
       align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
-    details.handbook-details summary:focus-visible {
-      outline: var(--focus-ring);
-      background: var(--focus-yellow);
-      color: var(--on-surface);
+    .check-item:hover {
+      background-color: var(--surface-container);
     }
-    .details-body {
-      padding: var(--space-sm) 0 var(--space-md) var(--space-md);
-      border-left: 3px solid var(--outline-variant);
-      margin-top: var(--space-xs);
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-done span {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    .empty-state {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      grid-column: 1 / -1;
     }
 
     /* Footer */
     .site-footer {
-      border-top: 4px solid var(--primary);
-      padding: var(--space-lg) 0 var(--space-xl);
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
       display: grid;
-      gap: var(--space-md);
-      font-size: 0.9375rem;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      font-size: 0.875rem;
       color: var(--on-surface-variant);
     }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-md);
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: start;
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 860px) {
-      .two-col-asymmetric,
-      .calc-layout {
-        grid-template-columns: minmax(0, 1fr);
+    @container (max-width: 340px) {
+      .module-metrics {
+        grid-template-columns: 1fr;
       }
     }
+
+    @media (max-width: 860px) {
+      .hero-block,
+      .split-grid,
+      .sim-grid,
+      .explorer-controls,
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+      .footer-links {
+        justify-content: flex-start;
+      }
+    }
+
     @media (max-width: 640px) {
       .page-grid {
         padding: var(--space-md);
         gap: var(--space-lg);
       }
-      .input-pair {
-        grid-template-columns: minmax(0, 1fr) 92px;
-      }
-      .module-specs {
-        grid-template-columns: minmax(0, 1fr);
+      .sim-summary-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -837,1187 +1019,1144 @@
 </head>
 <body>
   <div class="page-grid">
-    <!-- Top Index Header & Direct Module Navigation -->
-    <header class="site-header" id="ringkasan">
-      <div class="index-header">
-        <span>Portal Persiapan &amp; Latihan Soal CPNS</span>
-        <span class="status-tag">Acuan Regulasi TA 2026</span>
-      </div>
 
-      <nav class="primary-nav" aria-label="Navigasi Utama Portal CPNS">
-        <ul class="nav-group">
-          <li><a href="#modul-latihan">Modul Soal</a></li>
-          <li><a href="#kisi-kisi">Kisi-Kisi SKD &amp; SKB</a></li>
-          <li><a href="#ambang-batas">Passing Grade</a></li>
-          <li><a href="#kalkulator">Kalkulator Integrasi</a></li>
-          <li><a href="#tahapan">Alur 12 Tahap</a></li>
-          <li><a href="#administrasi">Administrasi &amp; e-Meterai</a></li>
-        </ul>
+    <!-- Top Navigation & Dossier Masthead -->
+    <header>
+      <nav class="top-nav" aria-label="Navigasi Utama Portal SKD">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SKD CPNS 2026</span>
+          <span class="dossier-meta">KepmenPANRB No. 674/2026 • CAT BKN</span>
+        </div>
 
-        <div class="nav-modules" aria-label="Tautan Langsung Modul Latihan">
+        <div class="nav-links">
+          <a class="nav-anchor" href="#modul-latihan">Modul Soal</a>
+          <a class="nav-anchor" href="#ketentuan">Ambang Batas</a>
+          <a class="nav-anchor" href="#kisi-kisi">Kisi-Kisi 2026</a>
+          <a class="nav-anchor" href="#simulasi">Simulasi Skor</a>
+          <a class="nav-anchor" href="#panduan">Panduan</a>
+        </div>
+
+        <div class="nav-module-group" aria-label="Tautan Langsung Latihan Soal">
           <a class="nav-module-link" href="twk.html">TWK</a>
           <a class="nav-module-link" href="tiu.html">TIU</a>
           <a class="nav-module-link" href="tkp.html">TKP</a>
-          <a class="nav-module-link" href="skb.html">SKB</a>
         </div>
       </nav>
+
+      <div class="hero-block">
+        <div>
+          <h1 class="title">Portal Persiapan &amp; Latihan Soal SKD CPNS 2026</h1>
+          <p class="standfirst">Panduan terpadu Seleksi Kompetensi Dasar (TWK, TIU, TKP) berbasis KepmenPANRB Nomor 674 Tahun 2026 dan bahan ajar Alfaiz SKD.</p>
+          <p class="hero-note">
+            Gunakan portal ini untuk memahami ketentuan ujian CAT BKN, menelusuri 21 materi resmi serta pembaruan kisi-kisi 2026 dibanding 2024, menyusun target skor, dan membuka latihan soal per subtes secara langsung.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="twk.html">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              Latihan TWK (twk.html)
+            </a>
+            <a class="btn btn-secondary" href="tiu.html">
+              <i data-lucide="calculator" aria-hidden="true"></i>
+              Latihan TIU (tiu.html)
+            </a>
+            <a class="btn btn-secondary" href="tkp.html">
+              <i data-lucide="user-check" aria-hidden="true"></i>
+              Latihan TKP (tkp.html)
+            </a>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Ringkasan Format Ujian CAT BKN">
+          <h2>Ringkasan Ketentuan CAT BKN</h2>
+          <ul class="aside-list">
+            <li>
+              <span class="aside-label">Sistem Ujian</span>
+              <span class="aside-val">CAT BKN</span>
+            </li>
+            <li>
+              <span class="aside-label">Total Soal</span>
+              <span class="aside-val">110 Butir</span>
+            </li>
+            <li>
+              <span class="aside-label">Durasi Reguler</span>
+              <span class="aside-val">100 Menit</span>
+            </li>
+            <li>
+              <span class="aside-label">Durasi Disabilitas Netra</span>
+              <span class="aside-val">130 Menit</span>
+            </li>
+            <li>
+              <span class="aside-label">Skor Maksimal</span>
+              <span class="aside-val">550 Poin</span>
+            </li>
+            <li>
+              <span class="aside-label">Skoring TWK &amp; TIU</span>
+              <span class="aside-val">+5 Benar / 0 Salah-Kosong</span>
+            </li>
+            <li>
+              <span class="aside-label">Skoring TKP</span>
+              <span class="aside-val">Opsi 1–5 / 0 Kosong</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- KPI Figures -->
+      <div class="kpi-grid" aria-label="Indikator Utama SKD CPNS 2026">
+        <div class="figure-card">
+          <span class="kicker">Jumlah Soal SKD</span>
+          <div class="value">110 Soal</div>
+          <p class="caption">Terdiri dari 30 TWK, 35 TIU, dan 45 TKP dalam satu sesi CAT BKN.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Durasi Pengerjaan</span>
+          <div class="value">100 Menit</div>
+          <p class="caption">130 menit khusus pelamar disabilitas sensorik netra pada formasi disabilitas.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Skor Maksimal Total</span>
+          <div class="value">550 Poin</div>
+          <p class="caption">TWK maks. 150, TIU maks. 175, dan TKP maks. 225 poin.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Ambang Batas Umum</span>
+          <div class="value">311 Poin</div>
+          <p class="caption">Wajib lolos tiap subtes: TWK 65, TIU 80, dan TKP 166.</p>
+        </div>
+      </div>
     </header>
 
-    <main id="main-content" class="page-grid" style="padding: 0; max-width: none; gap: var(--space-2xl);">
-      <!-- Hero / Title Block -->
-      <section class="hero-block" aria-labelledby="page-title">
-        <div>
-          <h1 id="page-title">Panduan Lengkap &amp; Latihan Soal Seleksi CPNS 2026</h1>
-          <p class="lede" style="margin-top: var(--space-md);">
-            Rujukan terpadu bagi calon pelamar Aparatur Sipil Negara (ASN): mulai dari validasi berkas administrasi, pemetaan kisi-kisi SKD dan SKB berbasis CAT BKN, nilai ambang batas resmi 2026, simulasi integrasi nilai akhir, hingga akses langsung ke bank soal TWK, TIU, TKP, dan SKB.
-          </p>
+    <!-- Section 01: Navigasi Modul Latihan Soal -->
+    <section id="modul-latihan" aria-labelledby="heading-modul">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 • Modul Latihan</span>
+          <span class="dossier-meta">Navigasi Langsung Ke Halaman Soal</span>
         </div>
+        <span class="dossier-meta">Fokus Penuh SKD: TWK • TIU • TKP</span>
+      </div>
+      <h2 class="section-heading" id="heading-modul">Pilih Subtes Latihan Soal SKD</h2>
+      <p class="section-deck">
+        Setiap halaman latihan disusun terpisah sesuai karakteristik subtes pada SKD CPNS 2026. Klik tautan di bawah untuk langsung masuk ke bank latihan dan pembahasan.
+      </p>
 
-        <div class="key-figures-grid" aria-label="Ringkasan Angka Kunci Seleksi CPNS">
-          <div class="figure-inset">
-            <div class="figure-inset__label">SKD (CAT BKN)</div>
-            <div class="figure-inset__value">110 Soal · 100 Menit</div>
-            <p class="figure-inset__desc">Skor maksimal 550 dengan bobot 40% terhadap nilai akhir.</p>
-          </div>
-          <div class="figure-inset">
-            <div class="figure-inset__label">SKB (CAT BKN)</div>
-            <div class="figure-inset__value">100 Soal · 90 Menit</div>
-            <p class="figure-inset__desc">Skor maksimal 500 dengan bobot 60% terhadap nilai akhir.</p>
-          </div>
-          <div class="figure-inset">
-            <div class="figure-inset__label">Ambang Batas Umum</div>
-            <div class="figure-inset__value">TWK 65 · TIU 80 · TKP 166</div>
-            <p class="figure-inset__desc">Ketiganya wajib terpenuhi sekaligus tanpa kompensasi nilai.</p>
-          </div>
-          <div class="figure-inset">
-            <div class="figure-inset__label">Alur Pengadaan</div>
-            <div class="figure-inset__value">12 Tahapan Berurutan</div>
-            <p class="figure-inset__desc">Dari pendaftaran SSCASN hingga masa percobaan Latsar 1 tahun.</p>
-          </div>
-        </div>
-
-        <div class="inset">
-          <div class="inset-title">Pembaruan Regulasi &amp; Linimasa Seleksi TA 2026</div>
-          <p>
-            Berdasarkan PermenPANRB Nomor 18 Tahun 2026 dan KepmenPANRB Nomor 674 Tahun 2026 (ditetapkan 20 November 2026), komposisi SKD tetap mencakup 30 soal TWK, 35 soal TIU, dan 45 soal TKP. Pelaksanaan SKD berbasis CAT BKN pada linimasa BKN dijadwalkan berlangsung pada 2–21 Februari 2027. Pastikan seluruh informasi formasi dan jadwal resmi instansi dipantau melalui kanal <strong>sscasn.bkn.go.id</strong>, <strong>bkn.go.id</strong>, dan <strong>menpan.go.id</strong>.
-          </p>
-        </div>
-      </section>
-
-      <!-- Section 1: Modul Latihan Soal Langsung -->
-      <section class="content-section" id="modul-latihan" aria-labelledby="heading-modul">
-        <div class="section-intro">
-          <span class="section-kicker">Bagian 01 · Pusat Latihan CAT BKN</span>
-          <h2 id="heading-modul">Pilih Modul Latihan Soal Berdasarkan Subtes</h2>
-          <p class="muted-note">
-            Tiga kunci kelulusan SKD berbasis CAT adalah pengayaan referensi soal, pembiasaan antarmuka waktu terbatas, dan strategi urutan pengerjaan. Akses langsung masing-masing modul latihan di bawah ini.
-          </p>
-        </div>
-
-        <div class="modules-grid">
-          <!-- TWK -->
-          <article class="module-panel">
+      <div class="module-grid">
+        <div class="card-wrapper">
+          <article class="module-card">
             <div>
-              <div class="module-meta">
-                <span class="status-tag">SKD · Subtes 1</span>
-                <span class="muted-note">File: twk.html</span>
+              <div class="module-header">
+                <span class="index-num">MODUL 01 • TWK</span>
+                <span class="tag-chip">Pembaruan 2026</span>
               </div>
-              <h3>Tes Wawasan Kebangsaan (TWK)</h3>
-              <p>
-                Mengukur penguasaan pengetahuan dan kemampuan mengimplementasikan nilai kebangsaan, konstitusi, sejarah perjuangan, serta Bahasa Indonesia baku.
-              </p>
-              <div class="module-specs">
-                <div>
-                  <div class="spec-item__label">Jumlah Soal</div>
-                  <div class="spec-item__val">30 Butir</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">Skor Maks</div>
-                  <div class="spec-item__val">150 Poin</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">PG Umum</div>
-                  <div class="spec-item__val">Min. 65</div>
-                </div>
-              </div>
-              <ul class="topic-list" style="margin-top: var(--space-md);">
-                <li>Nasionalisme, integritas, dan bela negara</li>
-                <li>Empat konsensus: Pancasila, UUD 1945 (beserta 4 kali amendemen), NKRI, dan Bhinneka Tunggal Ika</li>
-                <li>Sejarah pergerakan nasional, sidang PPKI, dan tata negara (Trias Politika, kewenangan MA/MK/DPR/BPK)</li>
-                <li>Bahasa Indonesia: kata baku, kata serapan, polisemi, dan penulisan gelar</li>
-              </ul>
+              <h3 class="module-title">Tes Wawasan Kebangsaan</h3>
+              <p class="syllabus-desc">Menguji penguasaan pengetahuan dan kemampuan mengimplementasikan nilai kebangsaan serta bahasa Indonesia.</p>
             </div>
-            <div class="module-cta">
-              <a href="twk.html">Buka Latihan Soal TWK (twk.html) →</a>
-            </div>
-          </article>
 
-          <!-- TIU -->
-          <article class="module-panel">
-            <div>
-              <div class="module-meta">
-                <span class="status-tag">SKD · Subtes 2</span>
-                <span class="muted-note">File: tiu.html</span>
+            <div class="module-metrics">
+              <div>
+                <span class="metric-mini-label">Soal</span>
+                <span class="metric-mini-val">30</span>
               </div>
-              <h3>Tes Intelegensia Umum (TIU)</h3>
-              <p>
-                Mengukur kemampuan berpikir logis, pengolahan data numerik, dan pengenalan pola ruang untuk memastikan kecakapan analisis dasar ASN.
-              </p>
-              <div class="module-specs">
-                <div>
-                  <div class="spec-item__label">Jumlah Soal</div>
-                  <div class="spec-item__val">35 Butir</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">Skor Maks</div>
-                  <div class="spec-item__val">175 Poin</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">PG Umum</div>
-                  <div class="spec-item__val">Min. 80</div>
-                </div>
+              <div>
+                <span class="metric-mini-label">Maksimal</span>
+                <span class="metric-mini-val">150</span>
               </div>
-              <ul class="topic-list" style="margin-top: var(--space-md);">
-                <li>Kemampuan verbal: analogi hubungan kata, silogisme, dan penalaran analitis urutan</li>
-                <li>Kemampuan numerik: deret angka berpola, aritmetika pecahan/desimal, rata-rata kelas, kecepatan &amp; efisiensi kerja, dan himpunan</li>
-                <li>Kemampuan figural: pencerminan gambar, pergeseran/rotasi simbol, dan identifikasi pola berbeda</li>
-              </ul>
+              <div>
+                <span class="metric-mini-label">Ambang</span>
+                <span class="metric-mini-val">65</span>
+              </div>
             </div>
-            <div class="module-cta">
-              <a href="tiu.html">Buka Latihan Soal TIU (tiu.html) →</a>
-            </div>
-          </article>
 
-          <!-- TKP -->
-          <article class="module-panel">
-            <div>
-              <div class="module-meta">
-                <span class="status-tag">SKD · Subtes 3</span>
-                <span class="muted-note">File: tkp.html</span>
-              </div>
-              <h3>Tes Karakteristik Pribadi (TKP)</h3>
-              <p>
-                Menilai kematangan sikap, perilaku kerja, integritas dalam menghadapi dilema pelayanan, serta ketahanan terhadap radikalisme. Setiap pilihan jawaban bernilai 1 hingga 5.
-              </p>
-              <div class="module-specs">
-                <div>
-                  <div class="spec-item__label">Jumlah Soal</div>
-                  <div class="spec-item__val">45 Butir</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">Skor Maks</div>
-                  <div class="spec-item__val">225 Poin</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">PG Umum</div>
-                  <div class="spec-item__val">Min. 166</div>
-                </div>
-              </div>
-              <ul class="topic-list" style="margin-top: var(--space-md);">
-                <li>Pelayanan publik dan orientasi pada masyarakat</li>
-                <li>Jejaring kerja, koordinasi tim, dan empati sosial di lingkungan kerja</li>
-                <li>Sosial budaya dan teknologi informasi serta komunikasi (TIK)</li>
-                <li>Profesionalisme, kepatuhan kerahasiaan jabatan, keterbukaan terhadap kritik, serta anti radikalisme</li>
-              </ul>
-            </div>
-            <div class="module-cta">
-              <a href="tkp.html">Buka Latihan Soal TKP (tkp.html) →</a>
-            </div>
-          </article>
+            <ul class="module-topics">
+              <li>Nasionalisme &amp; Sejarah Pergerakan</li>
+              <li>Integritas &amp; Etika ASN</li>
+              <li>Bela Negara &amp; Kedaulatan NKRI</li>
+              <li>Empat Konsensus Kebangsaan</li>
+              <li>Bahasa Indonesia (Kalimat Efektif &amp; Paragraf)</li>
+            </ul>
 
-          <!-- SKB -->
-          <article class="module-panel">
-            <div>
-              <div class="module-meta">
-                <span class="status-tag status-tag--positive">Tahap Lanjutan · Bobot 60%</span>
-                <span class="muted-note">File: skb.html</span>
-              </div>
-              <h3>Seleksi Kompetensi Bidang (SKB)</h3>
-              <p>
-                Mengukur pengetahuan, keterampilan, dan perilaku spesifik jabatan yang dilamar. SKB CAT BKN wajib diselenggarakan di instansi pusat maupun daerah dan dapat ditambah tes khusus instansi.
-              </p>
-              <div class="module-specs">
-                <div>
-                  <div class="spec-item__label">Jumlah Soal</div>
-                  <div class="spec-item__val">100 Butir</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">Skor Maks</div>
-                  <div class="spec-item__val">500 Poin</div>
-                </div>
-                <div>
-                  <div class="spec-item__label">Durasi CAT</div>
-                  <div class="spec-item__val">90 Menit</div>
-                </div>
-              </div>
-              <ul class="topic-list" style="margin-top: var(--space-md);">
-                <li>Materi pokok sesuai rumpun jabatan fungsional atau pelaksana teknis (mengacu acuan resmi BKN)</li>
-                <li>Bentuk tambahan non-CAT instansi: psikotes, TPA, bahasa asing, kesamaptaan, praktik kerja, hingga wawancara</li>
-                <li>Berperan dominan sebesar 60% dalam penghitungan nilai akhir kelulusan</li>
-              </ul>
-            </div>
-            <div class="module-cta">
-              <a href="skb.html">Buka Latihan &amp; Persiapan SKB (skb.html) →</a>
+            <div class="module-footer">
+              <a class="btn btn-primary" href="twk.html">
+                Buka Latihan TWK
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+              <span class="file-path-hint">Navigasi langsung: twk.html • Minimal 13 benar (umum)</span>
             </div>
           </article>
         </div>
-      </section>
 
-      <!-- Section 2: Ringkasan Kisi-Kisi SKD dan SKB -->
-      <section class="content-section" id="kisi-kisi" aria-labelledby="heading-kisi">
-        <div class="section-intro">
-          <span class="section-kicker">Bagian 02 · Struktur Ujian &amp; Pembobotan</span>
-          <h2 id="heading-kisi">Ringkasan Kisi-Kisi SKD dan SKB CAT BKN</h2>
-          <p class="muted-note">
-            Perbandingan jumlah butir soal, aturan skoring tiap opsi, durasi pengerjaan, serta porsi bobot penilaian akhir berdasarkan PermenPANRB 18/2026, KepmenPANRB 674/2026, dan dokumen pengadaan instansi.
-          </p>
+        <div class="card-wrapper">
+          <article class="module-card is-tiu">
+            <div>
+              <div class="module-header">
+                <span class="index-num">MODUL 02 • TIU</span>
+                <span class="tag-chip">2 Materi Baru 2026</span>
+              </div>
+              <h3 class="module-title">Tes Intelegensia Umum</h3>
+              <p class="syllabus-desc">Mengukur kemampuan penalaran verbal, kuantitatif numerik, serta pengolahan pola figural.</p>
+            </div>
+
+            <div class="module-metrics">
+              <div>
+                <span class="metric-mini-label">Soal</span>
+                <span class="metric-mini-val">35</span>
+              </div>
+              <div>
+                <span class="metric-mini-label">Maksimal</span>
+                <span class="metric-mini-val">175</span>
+              </div>
+              <div>
+                <span class="metric-mini-label">Ambang</span>
+                <span class="metric-mini-val">80</span>
+              </div>
+            </div>
+
+            <ul class="module-topics">
+              <li>Verbal: Silogisme, Penalaran Induktif (Baru), Analitis</li>
+              <li>Numerik: Berhitung, Deret Angka, Perbandingan Kuantitatif, Soal Cerita</li>
+              <li>Figural: Serial, Analogi, Penalaran Matriks (Baru)</li>
+            </ul>
+
+            <div class="module-footer">
+              <a class="btn btn-primary" href="tiu.html">
+                Buka Latihan TIU
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+              <span class="file-path-hint">Navigasi langsung: tiu.html • Minimal 16 benar (umum)</span>
+            </div>
+          </article>
         </div>
 
-        <div class="two-col-asymmetric">
-          <div class="table-wrap">
-            <table>
+        <div class="card-wrapper">
+          <article class="module-card is-tkp">
+            <div>
+              <div class="module-header">
+                <span class="index-num">MODUL 03 • TKP</span>
+                <span class="tag-chip is-positive">Skor Opsi 1–5</span>
+              </div>
+              <h3 class="module-title">Tes Karakteristik Pribadi</h3>
+              <p class="syllabus-desc">Menilai orientasi pelayanan, kolaborasi, etika digital, profesionalisme kerja, dan sikap antiradikalisme.</p>
+            </div>
+
+            <div class="module-metrics">
+              <div>
+                <span class="metric-mini-label">Soal</span>
+                <span class="metric-mini-val">45</span>
+              </div>
+              <div>
+                <span class="metric-mini-label">Maksimal</span>
+                <span class="metric-mini-val">225</span>
+              </div>
+              <div>
+                <span class="metric-mini-label">Ambang</span>
+                <span class="metric-mini-val">166</span>
+              </div>
+            </div>
+
+            <ul class="module-topics">
+              <li>Pelayanan Publik &amp; Jejaring Kerja</li>
+              <li>Sosial Budaya &amp; Keberagaman</li>
+              <li>Adaptasi Perkembangan TIK &amp; Etika (Diperbarui)</li>
+              <li>Profesionalisme &amp; Antiradikalisme</li>
+            </ul>
+
+            <div class="module-footer">
+              <a class="btn btn-primary" href="tkp.html">
+                Buka Latihan TKP
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+              <span class="file-path-hint">Navigasi langsung: tkp.html • Rata-rata min. 3,69/soal</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Ketentuan Umum, Ambang Batas & Perubahan 2024 vs 2026 -->
+    <section id="ketentuan" aria-labelledby="heading-ketentuan">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 • Ambang Batas &amp; Regulasi</span>
+          <span class="dossier-meta">KepmenPANRB No. 674 Tahun 2026 vs No. 321 Tahun 2024</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-ketentuan">Nilai Ambang Batas (Passing Grade) &amp; Aturan Penilaian</h2>
+      <p class="section-deck">
+        Pilih kategori formasi untuk melihat rincian nilai ambang batas yang wajib dipenuhi. Kelulusan SKD ditentukan berdasarkan pemenuhan nilai ambang batas dan peringkat terbaik sesuai ketentuan formasi jabatan.
+      </p>
+
+      <div class="tab-row" role="group" aria-label="Pilih Kategori Formasi Ambang Batas">
+        <button type="button" class="filter-btn is-active" data-formasi="umum" onclick="selectFormasi('umum')">Formasi Umum</button>
+        <button type="button" class="filter-btn" data-formasi="cumlaude" onclick="selectFormasi('cumlaude')">Cum Laude &amp; Diaspora</button>
+        <button type="button" class="filter-btn" data-formasi="disabilitas" onclick="selectFormasi('disabilitas')">Disabilitas &amp; Putra/Putri Papua</button>
+        <button type="button" class="filter-btn" data-formasi="olahragawan" onclick="selectFormasi('olahragawan')">Olahragawan Berprestasi</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="data-table-wrap">
+            <table class="briefing-table">
               <thead>
                 <tr>
-                  <th>Tahap &amp; Subtes</th>
-                  <th class="num">Soal</th>
-                  <th>Skoring Benar / Salah</th>
-                  <th class="num">Skor Maks</th>
-                  <th class="num">Durasi</th>
-                  <th class="num">Bobot Akhir</th>
+                  <th>Subtes</th>
+                  <th class="num">Jumlah Soal</th>
+                  <th class="num">Skor Maks.</th>
+                  <th class="num">Ambang Batas</th>
+                  <th>Sistem Penilaian</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>SKD — TWK</strong><br><span class="muted-note">Wawasan Kebangsaan</span></td>
-                  <td class="num">30</td>
-                  <td>Benar +5 · Salah/Kosong 0</td>
-                  <td class="num">150</td>
-                  <td class="num" rowspan="3" style="vertical-align: middle;">100 menit<br><span class="muted-note">(130 mnt netra)</span></td>
-                  <td class="num" rowspan="3" style="vertical-align: middle;"><strong>40%</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>SKD — TIU</strong><br><span class="muted-note">Intelegensia Umum</span></td>
-                  <td class="num">35</td>
-                  <td>Benar +5 · Salah/Kosong 0</td>
-                  <td class="num">175</td>
-                </tr>
-                <tr>
-                  <td><strong>SKD — TKP</strong><br><span class="muted-note">Karakteristik Pribadi</span></td>
-                  <td class="num">45</td>
-                  <td>Skala 1 s.d. 5 · Kosong 0</td>
-                  <td class="num">225</td>
-                </tr>
-                <tr class="row-total">
-                  <td>Total SKD (CAT BKN)</td>
-                  <td class="num">110</td>
-                  <td>Kombinasi CAT BKN</td>
-                  <td class="num">550</td>
-                  <td class="num">100 menit</td>
-                  <td class="num">40%</td>
-                </tr>
-                <tr>
-                  <td><strong>SKB — CAT BKN</strong><br><span class="muted-note">Kompetensi Jabatan</span></td>
-                  <td class="num">100</td>
-                  <td>Benar +5 · Salah/Kosong 0</td>
-                  <td class="num">500</td>
-                  <td class="num">90 menit</td>
-                  <td class="num"><strong>60%</strong></td>
-                </tr>
+              <tbody id="pg-table-body">
+                <!-- Populated by JS -->
               </tbody>
             </table>
           </div>
-
-          <aside class="inset" aria-label="Variasi SKB Selain CAT BKN">
-            <div class="inset-title">Ragam Tes SKB Tambahan (Non-CAT)</div>
-            <p>
-              Selain SKB berbasis CAT BKN yang bersifat wajib, instansi dapat menyelenggarakan tes tambahan sesuai karakteristik jabatan (mengacu PermenPANRB 27/2021 dan penyesuaian instansi):
-            </p>
-            <ul class="topic-list">
-              <li>Psikotes &amp; tes potensi akademik</li>
-              <li>Tes kemampuan bahasa asing</li>
-              <li>Tes kesehatan jiwa &amp; kesegaran jasmani/kesamaptaan</li>
-              <li>Tes praktik kerja &amp; wawancara</li>
-              <li>Penambahan nilai dari sertifikat kompetensi</li>
-            </ul>
-            <p class="muted-note" style="margin-top: var(--space-sm);">
-              Periksa bobot masing-masing tes tambahan dan sifatnya (menggugurkan atau tidak) pada pengumuman resmi instansi tujuan.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <!-- Section 3: Nilai Ambang Batas (Passing Grade) -->
-      <section class="content-section" id="ambang-batas" aria-labelledby="heading-pg">
-        <div class="section-intro">
-          <span class="section-kicker">Bagian 03 · KepmenPANRB Nomor 674 Tahun 2026</span>
-          <h2 id="heading-pg">Nilai Ambang Batas (Passing Grade) SKD Tahun Anggaran 2026</h2>
-          <p class="muted-note">
-            Berdasarkan Lampiran II KepmenPANRB Nomor 674 Tahun 2026, ambang batas kelulusan SKD dibedakan menjadi kebutuhan umum dan jalur kebutuhan khusus.
-          </p>
+          <div class="formasi-callout" id="formasi-callout-text">
+            <!-- Populated by JS -->
+          </div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Jalur Kebutuhan Formasi</th>
-                <th class="num">TWK Min.</th>
-                <th class="num">TIU Min.</th>
-                <th class="num">TKP Min.</th>
-                <th class="num">Kumulatif Min.</th>
-                <th>Ketentuan Khusus &amp; Catatan</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Kebutuhan Umum</strong></td>
-                <td class="num">65</td>
-                <td class="num">80</td>
-                <td class="num">166</td>
-                <td class="num">311</td>
-                <td>Seluruh nilai ambang batas subtes (TWK, TIU, TKP) wajib dipenuhi sekaligus tanpa kompensasi antarbagian.</td>
-              </tr>
-              <tr>
-                <td><strong>Kebutuhan Khusus Cum Laude &amp; Diaspora</strong></td>
-                <td class="num">—</td>
-                <td class="num">85</td>
-                <td class="num">—</td>
-                <td class="num">311</td>
-                <td>TIU minimal 85 (setara 17 soal benar). Syarat cum laude: lulusan S1/D4 predikat "dengan pujian" dari PT &amp; prodi terakreditasi A/Unggul saat lulus.</td>
-              </tr>
-              <tr>
-                <td><strong>Kebutuhan Khusus Disabilitas &amp; Putra/Putri Papua</strong></td>
-                <td class="num">—</td>
-                <td class="num">60</td>
-                <td class="num">—</td>
-                <td class="num">286</td>
-                <td>Bagi pelamar disabilitas sensorik netra pada formasi khusus disabilitas, durasi pengerjaan SKD diperpanjang menjadi 130 menit.</td>
-              </tr>
-              <tr>
-                <td><strong>Kebutuhan Khusus Olahragawan Berprestasi</strong></td>
-                <td class="num">—</td>
-                <td class="num">—</td>
-                <td class="num">—</td>
-                <td class="num">Dinamis</td>
-                <td>Hanya tersedia di Kementerian Pemuda dan Olahraga; ambang batas didasarkan pada nilai terendah pelamar pada jalur kebutuhan khusus tersebut.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="figure-card">
+          <span class="kicker">Visualisasi Perbandingan Skor</span>
+          <h3 class="module-title" id="chart-title">Ambang Batas vs Skor Maksimal (Formasi Umum)</h3>
+          <div class="chart-box">
+            <canvas id="passing-grade-chart" aria-label="Grafik Perbandingan Ambang Batas dan Skor Maksimal SKD 2026"></canvas>
+          </div>
         </div>
+      </div>
 
-        <div class="inset inset--warning">
-          <div class="inset-title">Mengapa Lolos Passing Grade Tetap Bisa Gugur di Tahap SKD?</div>
-          <p>
-            Memenuhi ambang batas hanyalah syarat pertama. Peserta yang berhak melaju ke tahap SKB ditentukan oleh <strong>peringkat nilai kumulatif SKD terbaik</strong> sesuai batas kuota formasi (umumnya hingga tiga kali jumlah formasi yang dibutuhkan). Karena itu, target latihan tidak cukup hanya menyentuh angka 311, melainkan mengamankan peringkat atas pada formasi yang dipilih.
-          </p>
+      <!-- Perubahan Kisi-Kisi 2024 vs 2026 -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="section-heading" style="font-size: var(--subhead-size);">Perubahan Kisi-Kisi SKD 2026 Dibandingkan Tahun 2024</h3>
+        <p class="section-deck" style="margin-bottom: var(--space-sm);">
+          Empat penyesuaian utama antara KepmenPANRB Nomor 321 Tahun 2024 dan KepmenPANRB Nomor 674 Tahun 2026 yang wajib menjadi prioritas latihan.
+        </p>
+        <div class="changes-grid">
+          <div class="change-item">
+            <span class="index-num">TWK • CAKUPAN</span>
+            <span class="change-old">2024: Pilar negara; bahasa negara</span>
+            <span class="change-new">2026: Empat konsensus kebangsaan; Bahasa Indonesia</span>
+          </div>
+          <div class="change-item">
+            <span class="index-num">TIU • VERBAL</span>
+            <span class="change-old">2024: Analogi kata</span>
+            <span class="change-new">2026: Penalaran induktif</span>
+          </div>
+          <div class="change-item">
+            <span class="index-num">TIU • FIGURAL</span>
+            <span class="change-old">2024: Ketidaksamaan gambar</span>
+            <span class="change-new">2026: Penalaran matriks</span>
+          </div>
+          <div class="change-item">
+            <span class="index-num">TKP • TEKNOLOGI</span>
+            <span class="change-old">2024: Pemanfaatan TIK</span>
+            <span class="change-new">2026: Adaptasi perkembangan TIK dan etika</span>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 4: Kalkulator & Simulasi Integrasi Nilai SKD dan SKB -->
-      <section class="content-section" id="kalkulator" aria-labelledby="heading-kalkulator">
-        <div class="section-intro">
-          <span class="section-kicker">Bagian 04 · Simulasi Interaktif Nilai Akhir</span>
-          <h2 id="heading-kalkulator">Kalkulator Integrasi Nilai SKD (40%) dan SKB (60%)</h2>
-          <p class="muted-note">
-            Sesuai Pasal 45 ayat (3) PermenPANRB Nomor 6 Tahun 2024 dan mekanisme seleksi 2026, nilai akhir dihitung dari penggabungan capaian SKD berbobot 40% dan SKB berbobot 60% menggunakan rumus: <strong>Nilai Akhir = (SKD ÷ 550 × 40) + (SKB ÷ Skor Maks SKB × 60)</strong>.
-          </p>
+    <!-- Section 03: Eksplorator Kisi-Kisi Resmi 2026 -->
+    <section id="kisi-kisi" aria-labelledby="heading-kisi">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 • Kisi-Kisi Lengkap</span>
+          <span class="dossier-meta">21 Materi Resmi &amp; Cakupan Latihan</span>
         </div>
+        <span class="dossier-meta" id="kisi-count-label">Menampilkan 21 dari 21 materi</span>
+      </div>
+      <h2 class="section-heading" id="heading-kisi">Eksplorator Kisi-Kisi SKD CPNS 2026</h2>
+      <p class="section-deck">
+        Telusuri seluruh submateri resmi TWK, TIU, dan TKP. Cakupan materi untuk latihan merupakan pengembangan dari kategori resmi, bukan daftar soal resmi atau penetapan jumlah soal tiap submateri.
+      </p>
 
-        <div class="calc-layout">
-          <!-- Controls -->
-          <div class="calc-controls">
-            <div class="field-group">
-              <span class="field-label">Skenario Cepat (Preset Simulasi)</span>
-              <p class="field-hint">Muat profil nilai acuan atau atur masing-masing komponen secara manual di bawah.</p>
-              <div class="preset-row" style="margin-top: var(--space-xs);">
-                <button type="button" class="button button--secondary" onclick="applyPreset('batas_umum')">Batas Min. Umum (311)</button>
-                <button type="button" class="button button--secondary" onclick="applyPreset('kompetitif')">Kompetitif (405 / 375)</button>
-                <button type="button" class="button button--secondary" onclick="applyPreset('puncak')">Peringkat Atas (465 / 430)</button>
-                <button type="button" class="button button--secondary" onclick="applyPreset('cumlaude')">Cum Laude (345 / 380)</button>
-              </div>
-            </div>
+      <div class="explorer-controls">
+        <div class="control-group">
+          <span class="control-label">Filter Subtes &amp; Pembaruan</span>
+          <div class="tab-row" style="margin-bottom: 0;">
+            <button type="button" class="filter-btn is-active" data-kisi-filter="ALL" onclick="setKisiFilter('ALL')">Semua (21)</button>
+            <button type="button" class="filter-btn" data-kisi-filter="TWK" onclick="setKisiFilter('TWK')">TWK (5)</button>
+            <button type="button" class="filter-btn" data-kisi-filter="TIU" onclick="setKisiFilter('TIU')">TIU (10)</button>
+            <button type="button" class="filter-btn" data-kisi-filter="TKP" onclick="setKisiFilter('TKP')">TKP (6)</button>
+            <button type="button" class="filter-btn" data-kisi-filter="UPDATED" onclick="setKisiFilter('UPDATED')">Baru/Diperbarui 2026</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="kisi-search">Cari Topik atau Submateri</label>
+          <input id="kisi-search" class="text-input" type="search" placeholder="Misal: matriks, induktif, silogisme, etika, Pancasila…" oninput="setKisiSearch(this.value)">
+        </div>
+      </div>
 
-            <div class="field-group">
-              <label class="field-label" for="select-jalur">Jalur Kebutuhan Formasi (Acuan Passing Grade)</label>
-              <p class="field-hint">Menentukan syarat ambang batas TWK, TIU, TKP, dan skor kumulatif menurut KepmenPANRB 674/2026.</p>
-              <select id="select-jalur" onchange="onJalurChange(this.value)">
-                <option value="umum">Kebutuhan Umum (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166)</option>
-                <option value="cumlaude">Cum Laude &amp; Diaspora (Kumulatif ≥ 311, TIU ≥ 85)</option>
-                <option value="disabilitas">Penyandang Disabilitas &amp; Putra/Putri Papua (Kumulatif ≥ 286, TIU ≥ 60)</option>
+      <div class="syllabus-grid" id="syllabus-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 04: Simulasi Target Skor & Alokasi Waktu -->
+    <section id="simulasi" aria-labelledby="heading-simulasi">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 • Kalkulator Strategi</span>
+          <span class="dossier-meta">Simulasi Skor &amp; Pacing Waktu CAT BKN</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-simulasi">Simulasi Target Skor &amp; Alokasi Waktu Pengerjaan</h2>
+      <p class="section-deck">
+        Uji skenario jumlah jawaban benar TWK/TIU dan rata-rata skor TKP terhadap ambang batas formasi pilihan Anda, serta lihat anggaran waktu per soal agar seluruh 110 soal selesai tepat waktu.
+      </p>
+
+      <div class="sim-grid">
+        <div class="figure-card sim-inputs">
+          <div class="split-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="sim-formasi">Kategori Formasi</label>
+              <select id="sim-formasi" class="select-input" onchange="updateSimulator()">
+                <option value="umum">Formasi Umum (TWK 65, TIU 80, TKP 166)</option>
+                <option value="cumlaude">Cum Laude / Diaspora (Total 311, TIU 85)</option>
+                <option value="disabilitas">Disabilitas / Putra-Putri Papua (Total 286, TIU 60)</option>
               </select>
             </div>
-
-            <div class="field-group">
-              <label class="field-label" for="input-twk">Nilai TWK — Tes Wawasan Kebangsaan (0–150)</label>
-              <p class="field-hint">30 soal · bobot benar +5 · ambang batas jalur umum 65.</p>
-              <div class="input-pair">
-                <input type="range" id="slider-twk" min="0" max="150" step="5" value="95" aria-label="Penggeser nilai TWK" oninput="syncFromSlider('twk', this.value)">
-                <input type="number" id="input-twk" min="0" max="150" step="5" value="95" oninput="syncFromNumber('twk', this.value)">
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="input-tiu">Nilai TIU — Tes Intelegensia Umum (0–175)</label>
-              <p class="field-hint">35 soal · bobot benar +5 · ambang batas umum 80 / cum laude 85 / disabilitas 60.</p>
-              <div class="input-pair">
-                <input type="range" id="slider-tiu" min="0" max="175" step="5" value="125" aria-label="Penggeser nilai TIU" oninput="syncFromSlider('tiu', this.value)">
-                <input type="number" id="input-tiu" min="0" max="175" step="5" value="125" oninput="syncFromNumber('tiu', this.value)">
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="input-tkp">Nilai TKP — Tes Karakteristik Pribadi (0–225)</label>
-              <p class="field-hint">45 soal · skala jawaban 1–5 · ambang batas jalur umum 166.</p>
-              <div class="input-pair">
-                <input type="range" id="slider-tkp" min="0" max="225" step="1" value="185" aria-label="Penggeser nilai TKP" oninput="syncFromSlider('tkp', this.value)">
-                <input type="number" id="input-tkp" min="0" max="225" step="1" value="185" oninput="syncFromNumber('tkp', this.value)">
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="select-skb-scale">Skala Nilai Maksimal SKB Instansi</label>
-              <p class="field-hint">Gunakan skala 500 untuk SKB CAT BKN murni (100 soal × 5), atau skala 100 jika menginput nilai gabungan CAT + Non-CAT dalam persen.</p>
-              <select id="select-skb-scale" onchange="onSkbScaleChange(this.value)">
-                <option value="500">500 (Standar SKB CAT BKN — 100 Soal)</option>
-                <option value="100">100 (Skor Gabungan SKB dalam Skala 0–100)</option>
+            <div class="control-group">
+              <label class="control-label" for="sim-durasi">Durasi Ujian</label>
+              <select id="sim-durasi" class="select-input" onchange="updateSimulator()">
+                <option value="100">100 Menit (Standar CAT BKN)</option>
+                <option value="130">130 Menit (Disabilitas Sensorik Netra)</option>
               </select>
             </div>
+          </div>
 
-            <div class="field-group">
-              <label class="field-label" for="input-skb">Nilai SKB — Seleksi Kompetensi Bidang (<span id="skb-range-label">0–500</span>)</label>
-              <p class="field-hint">Menyumbang 60% nilai akhir kelulusan pada formasi yang dilamar.</p>
-              <div class="input-pair">
-                <input type="range" id="slider-skb" min="0" max="500" step="5" value="375" aria-label="Penggeser nilai SKB" oninput="syncFromSlider('skb', this.value)">
-                <input type="number" id="input-skb" min="0" max="500" step="1" value="375" oninput="syncFromNumber('skb', this.value)">
-              </div>
+          <div class="control-group">
+            <label class="control-label" for="num-twk">Target Jawaban Benar TWK (0–30 soal, bobot +5)</label>
+            <div class="slider-pair">
+              <input id="slider-twk" type="range" min="0" max="30" step="1" value="20" oninput="syncTwkFromSlider(this.value)">
+              <input id="num-twk" class="number-input" type="number" min="0" max="30" step="1" value="20" oninput="syncTwkFromNumber(this.value)">
             </div>
           </div>
 
-          <!-- Output Panel -->
-          <div class="calc-output-panel" aria-live="polite">
-            <div class="calc-score-headline">
-              <div>
-                <div class="section-kicker">Nilai Akhir Integrasi (Skala 100)</div>
-                <div class="calc-big-number" id="out-final-score">74,45</div>
-              </div>
-              <span class="status-tag status-tag--positive" id="out-pg-badge">Memenuhi Passing Grade</span>
+          <div class="control-group">
+            <label class="control-label" for="num-tiu">Target Jawaban Benar TIU (0–35 soal, bobot +5)</label>
+            <div class="slider-pair">
+              <input id="slider-tiu" type="range" min="0" max="35" step="1" value="24" oninput="syncTiuFromSlider(this.value)">
+              <input id="num-tiu" class="number-input" type="number" min="0" max="35" step="1" value="24" oninput="syncTiuFromNumber(this.value)">
             </div>
+          </div>
 
-            <p id="out-pg-summary" class="muted-note" style="margin: 0;">
-              Seluruh komponen TWK, TIU, dan TKP memenuhi ambang batas Kebutuhan Umum.
+          <div class="control-group">
+            <label class="control-label" for="num-tkp">Target Total Skor TKP (45–225 poin, skala 1–5/soal)</label>
+            <div class="slider-pair">
+              <input id="slider-tkp" type="range" min="45" max="225" step="1" value="185" oninput="syncTkpFromSlider(this.value)">
+              <input id="num-tkp" class="number-input" type="number" min="45" max="225" step="1" value="185" oninput="syncTkpFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="tab-row" style="margin-bottom: 0;" aria-label="Preset Target Skor">
+            <button type="button" class="filter-btn" onclick="applySimPreset(13, 16, 166)">Batas Aman Minimal (311)</button>
+            <button type="button" class="filter-btn" onclick="applySimPreset(20, 24, 185)">Target Kompetitif (405)</button>
+            <button type="button" class="filter-btn" onclick="applySimPreset(24, 29, 195)">Target Unggul (460)</button>
+          </div>
+        </div>
+
+        <div class="figure-card" aria-live="polite">
+          <div class="syllabus-meta-row">
+            <span class="kicker">Hasil Simulasi SKD</span>
+            <span class="status-badge is-pass" id="sim-overall-badge">Memenuhi Ambang Batas</span>
+          </div>
+          <div class="value" id="sim-total-score" style="font-size: 2.5rem; margin-top: var(--space-xs);">405 / 550</div>
+          <p class="caption" id="sim-overall-desc">Seluruh ambang batas terpenuhi dengan margin +94 poin di atas total minimal umum.</p>
+
+          <div class="sim-summary-grid">
+            <div class="sim-stat">
+              <span class="metric-mini-label">Skor TWK</span>
+              <div class="metric-mini-val" id="sim-twk-out">100 / 150</div>
+              <span class="caption" id="sim-twk-status">Lolos (Ambang 65)</span>
+            </div>
+            <div class="sim-stat">
+              <span class="metric-mini-label">Skor TIU</span>
+              <div class="metric-mini-val" id="sim-tiu-out">120 / 175</div>
+              <span class="caption" id="sim-tiu-status">Lolos (Ambang 80)</span>
+            </div>
+            <div class="sim-stat">
+              <span class="metric-mini-label">Skor TKP</span>
+              <div class="metric-mini-val" id="sim-tkp-out">185 / 225</div>
+              <span class="caption" id="sim-tkp-status">Lolos (Ambang 166)</span>
+            </div>
+            <div class="sim-stat">
+              <span class="metric-mini-label">Pacing Waktu Rata-Rata</span>
+              <div class="metric-mini-val" id="sim-pace-out">54,5 dtk/soal</div>
+              <span class="caption" id="sim-pace-detail">27 mnt TWK • 32 mnt TIU • 41 mnt TKP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Panduan Persiapan & Checklist Kesiapan Materi -->
+    <section id="panduan" aria-labelledby="heading-panduan">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 • Panduan Persiapan</span>
+          <span class="dossier-meta">Strategi Belajar &amp; Pelacak Kesiapan 21 Topik</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-panduan">Panduan Persiapan SKD CPNS 2026</h2>
+      <p class="section-deck">
+        Langkah taktis menghadapi CAT BKN berdasarkan ketentuan penilaian resmi dan perubahan materi pada KepmenPANRB Nomor 674 Tahun 2026.
+      </p>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="index-num">LANGKAH 01</span>
+          <h3>Maksimalkan Aturan Tanpa Nilai Minus</h3>
+          <p class="syllabus-desc">
+            Pada TWK dan TIU, jawaban salah dan kosong sama-sama bernilai 0. Pada TKP, setiap opsi memberi poin 1–5 dan kosong bernilai 0. Pastikan seluruh 110 soal terisi sebelum waktu berakhir, terutama 45 soal TKP.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <span class="index-num">LANGKAH 02</span>
+          <h3>Kuasai Pembaruan Kisi-Kisi 2026</h3>
+          <p class="syllabus-desc">
+            Berikan porsi latihan ekstra pada topik baru 2026: Penalaran Induktif (TIU Verbal), Penalaran Matriks (TIU Figural), Bahasa Indonesia &amp; Empat Konsensus Kebangsaan (TWK), serta Adaptasi TIK dan Etika Digital (TKP).
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <span class="index-num">LANGKAH 03</span>
+          <h3>Disiplin Pacing 100 Menit</h3>
+          <p class="syllabus-desc">
+            Dengan 110 soal dalam 100 menit, waktu rata-rata adalah ~54,5 detik per soal. Alokasi proporsional yang aman: sekitar 25–27 menit untuk 30 soal TWK, 32–35 menit untuk 35 soal TIU, dan 38–41 menit untuk 45 soal TKP.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <span class="index-num">LANGKAH 04</span>
+          <h3>Latihan Terarah per Modul</h3>
+          <p class="syllabus-desc">
+            Mulai dari penguatan konsep lalu lanjutkan latihan soal berwaktu di <a href="twk.html" style="color: var(--secondary); font-weight: 600;">twk.html</a>, <a href="tiu.html" style="color: var(--secondary); font-weight: 600;">tiu.html</a>, dan <a href="tkp.html" style="color: var(--secondary); font-weight: 600;">tkp.html</a>. Tandai progres belajar Anda pada daftar periksa di bawah.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Study Readiness Checklist -->
+      <div class="checklist-panel">
+        <div class="checklist-header">
+          <div>
+            <span class="kicker">Pelacak Kesiapan Belajar</span>
+            <h3 class="module-title" style="margin: 0.2rem 0 0 0;">Checklist Penguasaan 21 Materi Resmi SKD 2026</h3>
+            <p class="caption" id="checklist-status-text" style="margin: 0.25rem 0 0 0; color: var(--on-surface-variant);">
+              Belum ada materi yang ditandai. Centang materi yang sudah Anda kuasai di bawah ini.
             </p>
-
-            <dl class="summary-list">
-              <div class="summary-row">
-                <dt>Total Nilai SKD (TWK + TIU + TKP)</dt>
-                <dd id="out-skd-total">405 / 550</dd>
-              </div>
-              <div class="summary-row">
-                <dt>Status TWK</dt>
-                <dd id="out-status-twk" class="subtest-status-ok">95 (Lulus ≥ 65)</dd>
-              </div>
-              <div class="summary-row">
-                <dt>Status TIU</dt>
-                <dd id="out-status-tiu" class="subtest-status-ok">125 (Lulus ≥ 80)</dd>
-              </div>
-              <div class="summary-row">
-                <dt>Status TKP</dt>
-                <dd id="out-status-tkp" class="subtest-status-ok">185 (Lulus ≥ 166)</dd>
-              </div>
-              <div class="summary-row">
-                <dt>Kontribusi SKD (Bobot 40%)</dt>
-                <dd id="out-skd-weighted">29,45 poin</dd>
-              </div>
-              <div class="summary-row" style="border-bottom: 0;">
-                <dt>Kontribusi SKB (Bobot 60%)</dt>
-                <dd id="out-skb-weighted">45,00 poin</dd>
-              </div>
-            </dl>
-
-            <!-- Dynamic Flat-Fill SVG Chart (Handbook style) -->
-            <div class="chart-box">
-              <div class="chart-title">Komposisi Nilai Akhir &amp; Capaian Subtes SKD</div>
-              <div id="calc-svg-wrap" style="min-height: 175px;"></div>
-            </div>
-
-            <details class="handbook-details">
-              <summary>Bagaimana jika dua pelamar memiliki Nilai Akhir sama persis?</summary>
-              <div class="details-body">
-                <p style="font-size: 0.9375rem;">
-                  Berdasarkan aturan pengolahan hasil akhir integrasi (PermenPANRB 6/2024 dan ketentuan tie-breaker PANRB), kelulusan ditentukan berurutan berdasarkan:
-                </p>
-                <ol class="topic-list">
-                  <li><strong>Nilai kumulatif SKD tertinggi</strong>;</li>
-                  <li>Jika masih sama: nilai tertinggi secara berurutan dari <strong>TKP</strong>, lalu <strong>TIU</strong>, lalu <strong>TWK</strong>;</li>
-                  <li>Jika masih sama: nilai <strong>IPK tertinggi</strong> (Diploma/Sarjana/Magister) atau rata-rata ijazah tertinggi (SLTA/sederajat);</li>
-                  <li>Jika masih sama: <strong>usia pelamar yang tertinggi</strong>.</li>
-                </ol>
-              </div>
-            </details>
-
-            <div>
-              <button type="button" class="button" id="btn-reset-calc" onclick="resetCalculator(this)">Atur Ulang Simulasi</button>
-            </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Section 5: Alur 12 Tahapan Seleksi CPNS -->
-      <section class="content-section" id="tahapan" aria-labelledby="heading-tahapan">
-        <div class="section-intro">
-          <span class="section-kicker">Bagian 05 · Peta Perjalanan dari Daftar Hingga PNS</span>
-          <h2 id="heading-tahapan">Alur Lengkap 12 Tahapan Seleksi CPNS</h2>
-          <p class="muted-note">
-            Seleksi CPNS berjalan berurutan dalam tiga rangkaian utama dan tidak dapat dilompati. Kegagalan pada satu tahap yang bersifat menggugurkan langsung menghentikan proses.
-          </p>
-        </div>
-
-        <div class="phase-grid">
-          <!-- Fase 1 -->
-          <div class="phase-block">
-            <div class="phase-header">
-              <h3>I. Rangkaian Administratif</h3>
-              <span class="status-tag">Tahap 1–4</span>
-            </div>
-            <ol class="step-list">
-              <li class="step-item">
-                <span class="step-badge">01</span>
-                <div>
-                  <div class="step-title">Pendaftaran di Portal SSCASN</div>
-                  <p class="step-desc">Membuat akun, memilih formasi sesuai kualifikasi pendidikan, dan mengunggah dokumen di <strong>sscasn.bkn.go.id</strong>.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">02</span>
-                <div>
-                  <div class="step-title">Seleksi Administrasi (Menggugurkan)</div>
-                  <p class="step-desc">Panitia instansi memverifikasi kesesuaian ijazah, transkrip IPK, akreditasi, serta pembubuhan meterai terhadap syarat jabatan.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">03</span>
-                <div>
-                  <div class="step-title">Masa Sanggah (Hak Keberatan)</div>
-                  <p class="step-desc">Pelamar yang dinyatakan Tidak Memenuhi Syarat (TMS) dapat mengajukan sanggahan apabila kekeliruan berasal dari verifikator, bukan kesalahan unggah pelamar.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">04</span>
-                <div>
-                  <div class="step-title">Pengumuman Pasca-Sanggah</div>
-                  <p class="step-desc">Penetapan daftar akhir pelamar berstatus Memenuhi Syarat (MS) yang berhak mencetak kartu ujian SKD.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Fase 2 -->
-          <div class="phase-block">
-            <div class="phase-header">
-              <h3>II. Rangkaian Ujian &amp; Integrasi</h3>
-              <span class="status-tag">Tahap 5–9</span>
-            </div>
-            <ol class="step-list">
-              <li class="step-item">
-                <span class="step-badge">05</span>
-                <div>
-                  <div class="step-title">SKD dengan CAT BKN (Menggugurkan)</div>
-                  <p class="step-desc">Ujian serentak 110 soal (TWK, TIU, TKP) dalam 100 menit. Pelamar harus melampaui passing grade dan masuk kuota peringkat formasi.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">06</span>
-                <div>
-                  <div class="step-title">Pengumuman Hasil SKD</div>
-                  <p class="step-desc">Instansi mengumumkan peserta peringkat terbaik per formasi yang lolos ke tahap SKB.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">07</span>
-                <div>
-                  <div class="step-title">Seleksi Kompetensi Bidang (Menggugurkan)</div>
-                  <p class="step-desc">Pelaksanaan SKB CAT BKN (100 soal, 90 menit) serta tes tambahan non-CAT bila dipersyaratkan instansi.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">08</span>
-                <div>
-                  <div class="step-title">Integrasi Nilai SKD &amp; SKB</div>
-                  <p class="step-desc">Ketua Panselnas mengolah penggabungan bobot SKD 40% dan SKB 60% menjadi peringkat nilai akhir per formasi.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">09</span>
-                <div>
-                  <div class="step-title">Pengumuman Kelulusan Akhir</div>
-                  <p class="step-desc">Pejabat Pembina Kepegawaian (PPK) instansi mengumumkan pelamar yang dinyatakan lulus seleksi akhir.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Fase 3 -->
-          <div class="phase-block">
-            <div class="phase-header">
-              <h3>III. Pengangkatan &amp; Penetapan NIP</h3>
-              <span class="status-tag status-tag--positive">Tahap 10–12</span>
-            </div>
-            <ol class="step-list">
-              <li class="step-item">
-                <span class="step-badge">10</span>
-                <div>
-                  <div class="step-title">Pemberkasan DRH &amp; Usul Penetapan NIP</div>
-                  <p class="step-desc">Peserta mengisi Daftar Riwayat Hidup (DRH) di SSCASN; instansi memverifikasi lalu mengusulkan NIP ke BKN hingga terbit status MS dan Pertimbangan Teknis (Pertek).</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">11</span>
-                <div>
-                  <div class="step-title">Penerbitan SK Pengangkatan CPNS</div>
-                  <p class="step-desc">Setelah Pertek dan NIP diterbitkan BKN, PPK instansi menerbitkan Surat Keputusan (SK) pengangkatan resmi sebagai CPNS.</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-badge">12</span>
-                <div>
-                  <div class="step-title">Masa Percobaan &amp; Latsar (1 Tahun)</div>
-                  <p class="step-desc">CPNS menjalani masa percobaan selama 1 tahun termasuk Pelatihan Dasar (Latsar) sebelum diangkat penuh menjadi PNS.</p>
-                </div>
-              </li>
-            </ol>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="index-num" id="checklist-counter" style="font-size: 0.9rem; padding: 0.35rem 0.65rem;">0 / 21 (0%)</span>
+            <button type="button" class="btn btn-secondary" id="reset-checklist-btn" onclick="handleResetChecklist(this)">Reset Checklist</button>
           </div>
         </div>
 
-        <div class="inset inset--error">
-          <div class="inset-title">Peringatan Sanksi Pengunduran Diri dan Kecurangan</div>
-          <p>
-            Merujuk ketentuan pengadaan CPNS instansi tahun 2026: pelamar yang sudah dinyatakan lulus tahap akhir dan/atau memperoleh NIP lalu mengundurkan diri dikenai sanksi larangan melamar ASN selama <strong>2 (dua) tahun</strong> anggaran berikutnya. Pelamar yang terbukti membantu atau melakukan kecurangan dinyatakan gugur dan dilarang melamar ASN selama <strong>3 (tiga) tahun</strong>. Seluruh proses seleksi tidak dipungut biaya; kelulusan mutlak ditentukan oleh capaian peserta sendiri.
-          </p>
-        </div>
-      </section>
-
-      <!-- Section 6: Aturan Administrasi & Daftar Periksa Mandiri -->
-      <section class="content-section" id="administrasi" aria-labelledby="heading-admin">
-        <div class="section-intro">
-          <span class="section-kicker">Bagian 06 · Pencegahan TMS (Tidak Memenuhi Syarat)</span>
-          <h2 id="heading-admin">Aturan Administrasi: e-Meterai, Meterai Tempel, IPK &amp; Akreditasi</h2>
-          <p class="muted-note">
-            Banyak pelamar gagal sebelum menyentuh ruang ujian CAT hanya karena kekeliruan teknis pembubuhan meterai atau ketidaktepatan bukti akreditasi dan IPK.
-          </p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-progress-fill"></div>
         </div>
 
-        <div>
-          <h3>Perbandingan Teknis: Meterai Tempel (Fisik) vs e-Meterai (Elektronik)</h3>
-          <p class="muted-note" style="margin-bottom: var(--space-md);">
-            Berdasarkan Surat Edaran Plt. Kepala BKN Nomor 9 Tahun 2021 dan penyesuaian regulasi BKN, pelamar dapat menggunakan meterai elektronik maupun meterai tempel Rp10.000, namun tata cara tanda tangan keduanya berbeda total.
-          </p>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Aspek Penilaian</th>
-                  <th>Meterai Tempel (Fisik)</th>
-                  <th>e-Meterai (Elektronik)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Posisi Tanda Tangan</strong></td>
-                  <td>Sebagian mengenai meterai dan sebagian mengenai kertas dokumen.</td>
-                  <td>Di sebelah e-Meterai; <strong>tidak boleh menimpa</strong> gambar e-Meterai.</td>
-                </tr>
-                <tr>
-                  <td><strong>Urutan Proses Dokumen</strong></td>
-                  <td>Tempel fisik terlebih dahulu, tanda tangani, lalu pindai (<em>scan</em>) berwarna.</td>
-                  <td>Tanda tangani dokumen terlebih dahulu, simpan sebagai PDF, lalu bubuhkan e-Meterai.</td>
-                </tr>
-                <tr>
-                  <td><strong>Kualitas &amp; Keutuhan File</strong></td>
-                  <td>Hasil pindaian harus jelas terbaca, utuh, dan tidak terpotong pada bagian mana pun.</td>
-                  <td>File PDF <strong>tidak boleh dikompres atau diedit ulang</strong> setelah dibubuhi e-Meterai.</td>
-                </tr>
-                <tr>
-                  <td><strong>Risiko Umum TMS</strong></td>
-                  <td>Nomor seri meterai yang sama dipakai berulang pada dua dokumen berbeda (misal lamaran &amp; pernyataan).</td>
-                  <td>Segel digital rusak atau tidak terbaca verifikator akibat file PDF dikompres/disimpan ulang.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="checklist-columns" id="checklist-columns">
+          <!-- Populated by JS -->
         </div>
+      </div>
+    </section>
 
-        <div class="two-col-asymmetric">
-          <div class="checklist-panel">
-            <h3>Daftar Periksa Kesiapan Berkas Pelamar</h3>
-            <div class="checklist-header">
-              <div>
-                <div class="section-kicker">Progres Persiapan Berkas</div>
-                <strong id="checklist-progress-text" style="font-size: 1.125rem;">0 dari 8 persyaratan siap</strong>
-              </div>
-              <button type="button" class="button button--secondary" id="btn-reset-checklist" onclick="resetChecklist(this)">Reset Daftar</button>
-            </div>
-
-            <ul class="checklist-items" id="checklist-items">
-              <!-- Populated and persisted by JS -->
-            </ul>
-          </div>
-
-          <aside class="inset" aria-label="Aturan Ketat IPK dan Akreditasi">
-            <div class="inset-title">Empat Jebakan IPK, Akreditasi &amp; Bahasa</div>
-            <ul class="topic-list">
-              <li>
-                <strong>Jangan membulatkan IPK:</strong> IPK 2,74 tetap dinyatakan tidak memenuhi syarat apabila batas minimal formasi adalah 2,75 (umumnya instansi mensyaratkan 2,75 atau 3,00 skala 4,00).
-              </li>
-              <li>
-                <strong>Patokan tahun kelulusan:</strong> Akreditasi perguruan tinggi dan/atau prodi dilihat <em>pada saat tanggal kelulusan</em> di ijazah, bukan status terbaru kampus.
-              </li>
-              <li>
-                <strong>Ijazah asli vs SKL:</strong> Sejumlah instansi (seperti BPK pada pengadaan sebelumnya) menolak Surat Keterangan Lulus (SKL) dan ijazah sementara.
-              </li>
-              <li>
-                <strong>Sertifikat TOEFL:</strong> Hanya beberapa formasi mensyaratkan skor bahasa Inggris, umumnya dari 2 tahun terakhir dan bukan TOEFL Prediction.
-              </li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-    </main>
-
+    <!-- Footer -->
     <footer class="site-footer">
       <div>
-        <strong>Portal Persiapan &amp; Latihan Soal CPNS (index.html)</strong> — Disusun sebagai panduan belajar mandiri dan simulasi perhitungan nilai seleksi CASN berbasis aturan yang bersumber dari KepmenPANRB Nomor 674 Tahun 2026, PermenPANRB Nomor 18 Tahun 2026, PermenPANRB Nomor 6 Tahun 2024, PermenPANRB Nomor 27 Tahun 2021, SE Plt. Kepala BKN Nomor 9 Tahun 2021, Pengumuman Pengadaan CASN Sekretariat Jenderal Kemenkum RI (Nomor SEK.2-KP.02.01-326), Pengumuman Rekrutmen Kejaksaan RI Tahun 2026 (PENG-1/2026), serta panduan alur penetapan NIP BKN.
+        <strong style="color: var(--on-surface);">Sumber Referensi &amp; Catatan Penyusunan</strong>
+        <p style="margin: var(--space-xs) 0 0 0;">
+          Disusun berdasarkan dokumen <em>Kisi-Kisi Seleksi Kompetensi Dasar (SKD) CPNS Tahun Anggaran 2026</em> (Keputusan Menteri PANRB Nomor 674 Tahun 2026, Lampiran I bagian F dan Lampiran II; dengan pembanding KepmenPANRB Nomor 321 Tahun 2024) serta bahan latihan <em>Alfaiz SKD</em>. Portal ini berfokus secara khusus pada persiapan SKD (TWK, TIU, dan TKP).
+        </p>
       </div>
-      <div class="footer-links" aria-label="Navigasi Cepat Modul">
-        <span>Akses Modul:</span>
-        <a href="twk.html">Latihan TWK (twk.html)</a>
-        <a href="tiu.html">Latihan TIU (tiu.html)</a>
-        <a href="tkp.html">Latihan TKP (tkp.html)</a>
-        <a href="skb.html">Latihan SKB (skb.html)</a>
-      </div>
-      <div class="muted-note">
-        Catatan: Portal ini merupakan alat bantu belajar independen untuk diunggah ke GitHub Pages. Seluruh persyaratan jabatan, jadwal final, serta bobot SKB tambahan wajib diverifikasi kembali pada pengumuman resmi instansi di sscasn.bkn.go.id.
+      <div class="footer-links" aria-label="Navigasi Halaman Latihan">
+        <a class="btn btn-secondary" href="twk.html">twk.html</a>
+        <a class="btn btn-secondary" href="tiu.html">tiu.html</a>
+        <a class="btn btn-secondary" href="tkp.html">tkp.html</a>
       </div>
     </footer>
+
   </div>
 
   <api-shim></api-shim>
   <script>
-    const PASSING_GRADES = {
-      umum: { label: `Kebutuhan Umum`, twk: 65, tiu: 80, tkp: 166, total: 311, perSubtest: true },
-      cumlaude: { label: `Cum Laude & Diaspora`, twk: 0, tiu: 85, tkp: 0, total: 311, perSubtest: false },
-      disabilitas: { label: `Disabilitas & Putra/Putri Papua`, twk: 0, tiu: 60, tkp: 0, total: 286, perSubtest: false }
-    };
-
-    const PRESETS = {
-      batas_umum: { jalur: `umum`, twk: 65, tiu: 80, tkp: 166, skbScale: 500, skb: 320 },
-      kompetitif: { jalur: `umum`, twk: 95, tiu: 125, tkp: 185, skbScale: 500, skb: 375 },
-      puncak: { jalur: `umum`, twk: 120, tiu: 150, tkp: 195, skbScale: 500, skb: 430 },
-      cumlaude: { jalur: `cumlaude`, twk: 85, tiu: 125, tkp: 175, skbScale: 500, skb: 380 }
-    };
-
-    const CHECKLIST_DATA = [
-      {
-        id: `chk_ijazah`,
-        title: `Kesesuaian Kualifikasi Pendidikan & Ijazah Asli`,
-        detail: `Pastikan jurusan di ijazah asli cocok persis dengan syarat jabatan; periksa apakah instansi menolak SKL sementara.`
+    const FORMASI_DATA = {
+      umum: {
+        title: `Ambang Batas vs Skor Maksimal (Formasi Umum)`,
+        note: `Pelamar <strong>Formasi Umum</strong> wajib memenuhi nilai ambang batas pada <strong>setiap subtes</strong> (TWK min. 65, TIU min. 80, TKP min. 166), dengan total minimal kumulatif 311.`,
+        rows: [
+          { subtes: `TWK`, soal: 30, maks: 150, ambang: `65`, ambangNum: 65, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TIU`, soal: 35, maks: 175, ambang: `80`, ambangNum: 80, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TKP`, soal: 45, maks: 225, ambang: `166`, ambangNum: 166, skoring: `Opsi 1–5, Kosong 0` },
+          { subtes: `Total`, soal: 110, maks: 550, ambang: `311`, ambangNum: 311, skoring: `Wajib lolos tiap subtes`, isTotal: true }
+        ]
       },
-      {
-        id: `chk_ipk`,
-        title: `IPK Memenuhi Syarat Tanpa Pembulatan`,
-        detail: `Cek transkrip nilai asli terhadap syarat minimal instansi (misal 2,75 atau 3,00). Lulusan luar negeri wajib punya SK Penyetaraan & konversi IPK.`
+      cumlaude: {
+        title: `Ambang Batas Khusus (Cum Laude & Diaspora)`,
+        note: `Pelamar formasi <strong>Cum Laude / Diaspora</strong> wajib memenuhi nilai total SKD minimal <strong>311</strong> dan nilai <strong>TIU minimal 85</strong>.`,
+        rows: [
+          { subtes: `TWK`, soal: 30, maks: 150, ambang: `Akumulatif`, ambangNum: 0, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TIU`, soal: 35, maks: 175, ambang: `85`, ambangNum: 85, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TKP`, soal: 45, maks: 225, ambang: `Akumulatif`, ambangNum: 0, skoring: `Opsi 1–5, Kosong 0` },
+          { subtes: `Total`, soal: 110, maks: 550, ambang: `311`, ambangNum: 311, skoring: `Total ≥ 311 dan TIU ≥ 85`, isTotal: true }
+        ]
       },
-      {
-        id: `chk_akreditasi`,
-        title: `Bukti Akreditasi PT & Prodi Saat Tanggal Kelulusan`,
-        detail: `Siapkan sertifikat atau tangkapan layar direktori akreditasi sesuai tahun/tanggal lulus di ijazah (wajib PT & Prodi A/Unggul khusus jalur cum laude).`
+      disabilitas: {
+        title: `Ambang Batas Khusus (Disabilitas & Putra/Putri Papua)`,
+        note: `Pelamar formasi <strong>Disabilitas dan Putra/Putri Papua</strong> wajib memenuhi nilai total SKD minimal <strong>286</strong> dan nilai <strong>TIU minimal 60</strong>. Durasi ujian khusus disabilitas sensorik netra adalah 130 menit.`,
+        rows: [
+          { subtes: `TWK`, soal: 30, maks: 150, ambang: `Akumulatif`, ambangNum: 0, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TIU`, soal: 35, maks: 175, ambang: `60`, ambangNum: 60, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TKP`, soal: 45, maks: 225, ambang: `Akumulatif`, ambangNum: 0, skoring: `Opsi 1–5, Kosong 0` },
+          { subtes: `Total`, soal: 110, maks: 550, ambang: `286`, ambangNum: 286, skoring: `Total ≥ 286 dan TIU ≥ 60`, isTotal: true }
+        ]
       },
-      {
-        id: `chk_meterai`,
-        title: `Pembubuhan Meterai Tempel atau e-Meterai Sesuai Aturan`,
-        detail: `Meterai tempel: tanda tangan mengenai sebagian meterai lalu scan berwarna. e-Meterai: tanda tangan dulu, simpan PDF, baru bubuhkan e-Meterai di sebelahnya.`
-      },
-      {
-        id: `chk_pdf_utuh`,
-        title: `Tidak Mengompres Ulang PDF Setelah e-Meterai`,
-        detail: `Pastikan file PDF bermeterai elektronik tidak diedit atau dikompres ulang agar segel digital tidak rusak, dan tidak memakai nomor seri meterai fisik ganda.`
-      },
-      {
-        id: `chk_toefl`,
-        title: `Cek Syarat Tambahan Bahasa Asing / Tinggi Badan / Sertifikat`,
-        detail: `Jika instansi mensyaratkan TOEFL atau sejenisnya, pastikan masa berlaku masih dalam 2 tahun terakhir dan jenis tes diakui instansi.`
-      },
-      {
-        id: `chk_sscasn`,
-        title: `Verifikasi Ulang Data Identitas di Akun SSCASN`,
-        detail: `Periksa NIK, nama sesuai ijazah, tanggal lahir, dan swafoto sebelum mengakhiri pendaftaran karena data tidak dapat diubah setelah resume.`
-      },
-      {
-        id: `chk_latihan`,
-        title: `Target Latihan TWK, TIU, TKP & SKB Terjadwal`,
-        detail: `Biasakan mengerjakan 110 soal SKD dalam 100 menit agar tidak kehabisan waktu saat hari pelaksanaan CAT BKN.`
+      olahragawan: {
+        title: `Ketentuan Khusus (Olahragawan Berprestasi)`,
+        note: `Pada formasi kebutuhan khusus <strong>Olahragawan Berprestasi</strong>, nilai ambang batas ditetapkan berdasarkan <strong>nilai terendah pada kebutuhan khusus tersebut</strong> sesuai KepmenPANRB Nomor 674 Tahun 2026.`,
+        rows: [
+          { subtes: `TWK`, soal: 30, maks: 150, ambang: `Nilai terendah*`, ambangNum: 0, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TIU`, soal: 35, maks: 175, ambang: `Nilai terendah*`, ambangNum: 0, skoring: `Benar +5, Salah/Kosong 0` },
+          { subtes: `TKP`, soal: 45, maks: 225, ambang: `Nilai terendah*`, ambangNum: 0, skoring: `Opsi 1–5, Kosong 0` },
+          { subtes: `Total`, soal: 110, maks: 550, ambang: `Nilai terendah*`, ambangNum: 0, skoring: `*Pada kebutuhan khusus tsb.`, isTotal: true }
+        ]
       }
+    };
+
+    const KISI_DATA = [
+      { id: `twk-1`, test: `TWK`, group: `TWK`, num: `TWK 01`, title: `Nasionalisme`, updated: false, badge: ``, desc: `Persatuan dan kesatuan; identitas nasional; cinta tanah air; sejarah pergerakan nasional, Sumpah Pemuda, proklamasi; kepentingan bangsa.`, link: `twk.html` },
+      { id: `twk-2`, test: `TWK`, group: `TWK`, num: `TWK 02`, title: `Integritas`, updated: false, badge: ``, desc: `Kejujuran, tanggung jawab, konsistensi, etika ASN, antikorupsi, gratifikasi, dan penanganan konflik kepentingan.`, link: `twk.html` },
+      { id: `twk-3`, test: `TWK`, group: `TWK`, num: `TWK 03`, title: `Bela Negara`, updated: false, badge: ``, desc: `Nilai dasar bela negara, hak dan kewajiban warga negara, kedaulatan, ketahanan nasional, dan peran warga dalam menjaga NKRI.`, link: `twk.html` },
+      { id: `twk-4`, test: `TWK`, group: `TWK`, num: `TWK 04`, title: `Empat Konsensus Kebangsaan`, updated: true, badge: `Pembaruan 2026`, desc: `Pancasila (perumusan, kedudukan, penerapan sila); UUD 1945 (Pembukaan, pasal, amandemen, HAM, lembaga negara, pemisahan kekuasaan); NKRI (bentuk negara, otonomi, keutuhan wilayah); Bhinneka Tunggal Ika (toleransi dan persatuan).`, link: `twk.html` },
+      { id: `twk-5`, test: `TWK`, group: `TWK`, num: `TWK 05`, title: `Bahasa Indonesia`, updated: true, badge: `Pembaruan 2026`, desc: `Ide pokok, simpulan, informasi tersurat/tersirat, evaluasi informasi, kalimat efektif, kata baku, ejaan, tanda baca, dan kepaduan paragraf.`, link: `twk.html` },
+
+      { id: `tiu-1`, test: `TIU`, group: `TIU Verbal`, num: `TIU 01`, title: `Silogisme (Verbal)`, updated: false, badge: ``, desc: `Penarikan kesimpulan deduktif dari premis, hubungan implikasi, ekuivalensi logis, dan negasi pernyataan.`, link: `tiu.html` },
+      { id: `tiu-2`, test: `TIU`, group: `TIU Verbal`, num: `TIU 02`, title: `Penalaran Induktif (Verbal)`, updated: true, badge: `Baru di 2026`, desc: `Menggantikan analogi kata: membaca pola informasi, generalisasi, identifikasi tren, prediksi, dan simpulan berdasarkan bukti.`, link: `tiu.html` },
+      { id: `tiu-3`, test: `TIU`, group: `TIU Verbal`, num: `TIU 03`, title: `Analitis (Verbal)`, updated: false, badge: ``, desc: `Pemecahan masalah urutan, posisi duduk/antrean, jadwal, pengelompokan, aturan bersyarat, dan kombinasi syarat.`, link: `tiu.html` },
+      { id: `tiu-4`, test: `TIU`, group: `TIU Numerik`, num: `TIU 04`, title: `Berhitung (Numerik)`, updated: false, badge: ``, desc: `Operasi hitung campuran, pecahan, desimal, persen, bentuk akar, dan perpangkatan secara cepat dan tepat.`, link: `tiu.html` },
+      { id: `tiu-5`, test: `TIU`, group: `TIU Numerik`, num: `TIU 05`, title: `Deret Angka (Numerik)`, updated: false, badge: ``, desc: `Analisis pola selisih, rasio, deret bertingkat, pola berselang-seling, hingga kombinasi beberapa operasi bilangan.`, link: `tiu.html` },
+      { id: `tiu-6`, test: `TIU`, group: `TIU Numerik`, num: `TIU 06`, title: `Perbandingan Kuantitatif (Numerik)`, updated: false, badge: ``, desc: `Membandingkan nilai dua atau tiga data kuantitatif, rasio, persamaan aljabar, serta pertidaksamaan.`, link: `tiu.html` },
+      { id: `tiu-7`, test: `TIU`, group: `TIU Numerik`, num: `TIU 07`, title: `Soal Cerita (Numerik)`, updated: false, badge: ``, desc: `Aplikasi proporsi, rata-rata, untung-rugi, diskon, jarak-waktu-kecepatan, kerja bersama, dan perbandingan usia.`, link: `tiu.html` },
+      { id: `tiu-8`, test: `TIU`, group: `TIU Figural`, num: `TIU 08`, title: `Serial (Figural)`, updated: false, badge: ``, desc: `Melanjutkan urutan pola gambar berdasarkan rotasi, refleksi/pencerminan, perubahan jumlah, posisi elemen, dan arsiran.`, link: `tiu.html` },
+      { id: `tiu-9`, test: `TIU`, group: `TIU Figural`, num: `TIU 09`, title: `Analogi (Figural)`, updated: false, badge: ``, desc: `Menemukan hubungan logis dan pola transformasi antara sepasang gambar untuk diterapkan pada gambar target.`, link: `tiu.html` },
+      { id: `tiu-10`, test: `TIU`, group: `TIU Figural`, num: `TIU 10`, title: `Penalaran Matriks (Figural)`, updated: true, badge: `Baru di 2026`, desc: `Menggantikan ketidaksamaan gambar: melengkapi pola gambar dalam kisi (grid) berdasarkan hubungan konsisten baris dan kolom.`, link: `tiu.html` },
+
+      { id: `tkp-1`, test: `TKP`, group: `TKP`, num: `TKP 01`, title: `Pelayanan Publik`, updated: false, badge: ``, desc: `Empati, keramahan, respons cepat, keadilan tanpa diskriminasi, penanganan keluhan, dan peningkatan kualitas layanan.`, link: `tkp.html` },
+      { id: `tkp-2`, test: `TKP`, group: `TKP`, num: `TKP 02`, title: `Jejaring Kerja`, updated: false, badge: ``, desc: `Kolaborasi lintas pihak, komunikasi efektif, koordinasi tim, berbagi informasi, dan penyelesaian konflik secara konstruktif.`, link: `tkp.html` },
+      { id: `tkp-3`, test: `TKP`, group: `TKP`, num: `TKP 03`, title: `Sosial Budaya`, updated: false, badge: ``, desc: `Toleransi, penghargaan terhadap keberagaman, sikap inklusif, adaptasi lingkungan kerja, dan menjaga hubungan sosial yang harmonis.`, link: `tkp.html` },
+      { id: `tkp-4`, test: `TKP`, group: `TKP`, num: `TKP 04`, title: `Adaptasi terhadap Perkembangan TIK`, updated: true, badge: `Diperbarui 2026`, desc: `Pemanfaatan teknologi secara produktif, kemauan mempelajari sistem baru, etika digital, keamanan data, dan verifikasi informasi.`, link: `tkp.html` },
+      { id: `tkp-5`, test: `TKP`, group: `TKP`, num: `TKP 05`, title: `Profesionalisme`, updated: false, badge: ``, desc: `Kompetensi kerja, akuntabilitas, disiplin, integritas, penetapan prioritas tugas, kepatuhan SOP, dan komitmen mutu kerja.`, link: `tkp.html` },
+      { id: `tkp-6`, test: `TKP`, group: `TKP`, num: `TKP 06`, title: `Antiradikalisme`, updated: false, badge: ``, desc: `Menolak kekerasan dan pemaksaan kehendak, menghargai perbedaan pendapat, menjaga nilai Pancasila, dan bertindak sesuai prosedur hukum.`, link: `tkp.html` }
     ];
 
-    let appState = {
-      jalur: `umum`,
-      twk: 95,
-      tiu: 125,
-      tkp: 185,
-      skbScale: 500,
-      skb: 375,
-      checkedIds: []
-    };
+    let activeFormasi = `umum`;
+    let activeKisiFilter = `ALL`;
+    let activeKisiSearch = ``;
+    let passingChartInstance = null;
+    let checkedTopics = {};
 
-    function formatIdNumber(num, decimals) {
-      return num.toFixed(decimals).replace(`.`, `,`);
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
-    function clampValue(val, min, max) {
-      const parsed = Number(val);
-      if (Number.isNaN(parsed)) return min;
+    function selectFormasi(key) {
+      if (!FORMASI_DATA[key]) return;
+      activeFormasi = key;
+      document.querySelectorAll(`[data-formasi]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.formasi === key);
+      });
+      renderFormasiSection();
+    }
+
+    function renderFormasiSection() {
+      const data = FORMASI_DATA[activeFormasi];
+      const tbody = document.getElementById(`pg-table-body`);
+      const callout = document.getElementById(`formasi-callout-text`);
+      const titleEl = document.getElementById(`chart-title`);
+
+      if (tbody) {
+        tbody.innerHTML = data.rows.map(function(row) {
+          return `<tr class="${row.isTotal ? `row-total` : ``}">
+            <td><strong>${row.subtes}</strong></td>
+            <td class="num">${row.soal}</td>
+            <td class="num">${row.maks}</td>
+            <td class="num">${row.ambang}</td>
+            <td>${row.skoring}</td>
+          </tr>`;
+        }).join(``);
+      }
+      if (callout) callout.innerHTML = data.note;
+      if (titleEl) titleEl.textContent = data.title;
+
+      renderPassingChart(data);
+    }
+
+    function renderPassingChart(data) {
+      const canvas = document.getElementById(`passing-grade-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const subtesRows = data.rows.slice(0, 3);
+      const labels = subtesRows.map(function(r) { return r.subtes; });
+      const ambangVals = subtesRows.map(function(r) { return r.ambangNum; });
+      const sisaVals = subtesRows.map(function(r) { return Math.max(0, r.maks - r.ambangNum); });
+
+      const cPrimary = getToken(`--data-1`);
+      const cContext = getToken(`--data-context`);
+      const cText = getToken(`--on-surface-variant`);
+      const cInk = getToken(`--on-surface`);
+      const cGrid = getToken(`--outline-variant`);
+
+      if (passingChartInstance) {
+        passingChartInstance.destroy();
+      }
+
+      passingChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Ambang Batas Minimal`,
+              data: ambangVals,
+              backgroundColor: cPrimary,
+              borderRadius: 0,
+              barPercentage: 0.62
+            },
+            {
+              label: `Ruang Skor Maksimal`,
+              data: sisaVals,
+              backgroundColor: cContext,
+              borderRadius: 0,
+              barPercentage: 0.62
+            }
+          ]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              max: 240,
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              },
+              border: { color: cInk }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `Plus Jakarta Sans, sans-serif`, weight: `600`, size: 13 }
+              },
+              border: { color: cInk }
+            }
+          },
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                color: cInk,
+                boxWidth: 12,
+                font: { family: `Geist Mono, monospace`, size: 11 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const row = subtesRows[ctx.dataIndex];
+                  if (ctx.datasetIndex === 0) {
+                    return row.ambangNum > 0
+                      ? `Ambang Batas: ${row.ambangNum} poin`
+                      : `Ambang Batas: ${row.ambang}`;
+                  }
+                  return `Skor Maksimal: ${row.maks} poin`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setKisiFilter(filterKey) {
+      activeKisiFilter = filterKey;
+      document.querySelectorAll(`[data-kisi-filter]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.kisiFilter === filterKey);
+      });
+      renderKisiGrid();
+    }
+
+    function setKisiSearch(query) {
+      activeKisiSearch = String(query || ``).trim().toLowerCase();
+      renderKisiGrid();
+    }
+
+    function renderKisiGrid() {
+      const grid = document.getElementById(`syllabus-grid`);
+      const countLabel = document.getElementById(`kisi-count-label`);
+      if (!grid) return;
+
+      const filtered = KISI_DATA.filter(function(item) {
+        const matchFilter = activeKisiFilter === `ALL`
+          || (activeKisiFilter === `UPDATED` && item.updated)
+          || item.test === activeKisiFilter;
+        const matchSearch = !activeKisiSearch
+          || item.title.toLowerCase().includes(activeKisiSearch)
+          || item.desc.toLowerCase().includes(activeKisiSearch)
+          || item.group.toLowerCase().includes(activeKisiSearch);
+        return matchFilter && matchSearch;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Menampilkan ${filtered.length} dari ${KISI_DATA.length} materi`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">
+          <h3 class="module-title" style="margin-top: 0;">Materi tidak ditemukan</h3>
+          <p class="syllabus-desc" style="margin-bottom: var(--space-md);">Tidak ada topik kisi-kisi yang cocok dengan kata kunci atau filter yang dipilih.</p>
+          <button type="button" class="btn btn-secondary" onclick="resetKisiFilters()">Tampilkan Semua 21 Materi</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(item) {
+        const updatedChip = item.updated
+          ? `<span class="tag-chip">${item.badge}</span>`
+          : `<span class="dossier-meta">${item.group}</span>`;
+        return `<article class="syllabus-card ${item.updated ? `is-updated` : ``}">
+          <div class="syllabus-meta-row">
+            <span class="index-num">${item.num}</span>
+            ${updatedChip}
+          </div>
+          <h3 class="syllabus-title">${item.title}</h3>
+          <p class="syllabus-desc">${item.desc}</p>
+          <a class="syllabus-link" href="${item.link}">Latihan ${item.test} (${item.link}) →</a>
+        </article>`;
+      }).join(``);
+    }
+
+    function resetKisiFilters() {
+      const searchEl = document.getElementById(`kisi-search`);
+      if (searchEl) searchEl.value = ``;
+      activeKisiSearch = ``;
+      setKisiFilter(`ALL`);
+    }
+
+    /* Simulator Bidirectional Sync */
+    function clampInt(val, min, max) {
+      const parsed = parseInt(val, 10);
+      if (isNaN(parsed)) return min;
       return Math.min(max, Math.max(min, parsed));
     }
 
-    function syncFromSlider(field, rawVal) {
-      const limits = getLimits(field);
-      const val = clampValue(rawVal, limits.min, limits.max);
-      appState[field] = val;
-      const numEl = document.getElementById(`input-${field}`);
+    function syncTwkFromSlider(val) {
+      const numEl = document.getElementById(`num-twk`);
       if (numEl) numEl.value = val;
-      updateCalculator();
-      persistState();
+      updateSimulator();
+    }
+    function syncTwkFromNumber(val) {
+      const clamped = clampInt(val, 0, 30);
+      const sliderEl = document.getElementById(`slider-twk`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateSimulator();
     }
 
-    function syncFromNumber(field, rawVal) {
-      const limits = getLimits(field);
-      const val = clampValue(rawVal, limits.min, limits.max);
-      appState[field] = val;
-      const sliderEl = document.getElementById(`slider-${field}`);
-      if (sliderEl) sliderEl.value = val;
-      updateCalculator();
-      persistState();
+    function syncTiuFromSlider(val) {
+      const numEl = document.getElementById(`num-tiu`);
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncTiuFromNumber(val) {
+      const clamped = clampInt(val, 0, 35);
+      const sliderEl = document.getElementById(`slider-tiu`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateSimulator();
     }
 
-    function getLimits(field) {
-      if (field === `twk`) return { min: 0, max: 150 };
-      if (field === `tiu`) return { min: 0, max: 175 };
-      if (field === `tkp`) return { min: 0, max: 225 };
-      if (field === `skb`) return { min: 0, max: appState.skbScale };
-      return { min: 0, max: 100 };
+    function syncTkpFromSlider(val) {
+      const numEl = document.getElementById(`num-tkp`);
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncTkpFromNumber(val) {
+      const clamped = clampInt(val, 45, 225);
+      const sliderEl = document.getElementById(`slider-tkp`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateSimulator();
     }
 
-    function onJalurChange(val) {
-      if (!PASSING_GRADES[val]) return;
-      appState.jalur = val;
-      updateCalculator();
-      persistState();
+    function applySimPreset(twkBenar, tiuBenar, tkpSkor) {
+      const sTwk = document.getElementById(`slider-twk`);
+      const nTwk = document.getElementById(`num-twk`);
+      const sTiu = document.getElementById(`slider-tiu`);
+      const nTiu = document.getElementById(`num-tiu`);
+      const sTkp = document.getElementById(`slider-tkp`);
+      const nTkp = document.getElementById(`num-tkp`);
+
+      if (sTwk) sTwk.value = twkBenar;
+      if (nTwk) nTwk.value = twkBenar;
+      if (sTiu) sTiu.value = tiuBenar;
+      if (nTiu) nTiu.value = tiuBenar;
+      if (sTkp) sTkp.value = tkpSkor;
+      if (nTkp) nTkp.value = tkpSkor;
+      updateSimulator();
     }
 
-    function onSkbScaleChange(newScaleRaw) {
-      const newScale = Number(newScaleRaw) === 100 ? 100 : 500;
-      const oldScale = appState.skbScale || 500;
-      if (oldScale !== newScale) {
-        const ratio = appState.skb / oldScale;
-        appState.skbScale = newScale;
-        appState.skb = Math.round(ratio * newScale);
-      }
-      applySkbScaleDom();
-      updateCalculator();
-      persistState();
-    }
+    function updateSimulator() {
+      const formasiEl = document.getElementById(`sim-formasi`);
+      const durasiEl = document.getElementById(`sim-durasi`);
+      const numTwkEl = document.getElementById(`num-twk`);
+      const numTiuEl = document.getElementById(`num-tiu`);
+      const numTkpEl = document.getElementById(`num-tkp`);
 
-    function applySkbScaleDom() {
-      const scale = appState.skbScale;
-      const slider = document.getElementById(`slider-skb`);
-      const num = document.getElementById(`input-skb`);
-      const rangeLbl = document.getElementById(`skb-range-label`);
-      const scaleSel = document.getElementById(`select-skb-scale`);
-      if (scaleSel) scaleSel.value = String(scale);
-      if (rangeLbl) rangeLbl.textContent = `0–${scale}`;
-      if (slider) {
-        slider.max = String(scale);
-        slider.step = scale === 100 ? `1` : `5`;
-        slider.value = String(clampValue(appState.skb, 0, scale));
-      }
-      if (num) {
-        num.max = String(scale);
-        num.value = String(clampValue(appState.skb, 0, scale));
-      }
-    }
+      const formasi = formasiEl ? formasiEl.value : `umum`;
+      const durasiMenit = durasiEl ? clampInt(durasiEl.value, 100, 130) : 100;
+      const twkBenar = numTwkEl ? clampInt(numTwkEl.value, 0, 30) : 20;
+      const tiuBenar = numTiuEl ? clampInt(numTiuEl.value, 0, 35) : 24;
+      const tkpSkor = numTkpEl ? clampInt(numTkpEl.value, 45, 225) : 185;
 
-    function applyPreset(key) {
-      const p = PRESETS[key];
-      if (!p) return;
-      appState.jalur = p.jalur;
-      appState.twk = p.twk;
-      appState.tiu = p.tiu;
-      appState.tkp = p.tkp;
-      appState.skbScale = p.skbScale;
-      appState.skb = p.skb;
-      syncDomFromState();
-      updateCalculator();
-      persistState();
-    }
+      const twkSkor = twkBenar * 5;
+      const tiuSkor = tiuBenar * 5;
+      const totalSkor = twkSkor + tiuSkor + tkpSkor;
 
-    function resetCalculator(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Klik lagi untuk atur ulang`;
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.textContent = `Atur Ulang Simulasi`;
-      applyPreset(`kompetitif`);
-    }
+      let passTwk = true;
+      let passTiu = true;
+      let passTkp = true;
+      let passTotal = true;
+      let minTotal = 311;
 
-    function syncDomFromState() {
-      const jalurSel = document.getElementById(`select-jalur`);
-      if (jalurSel) jalurSel.value = appState.jalur;
-      [`twk`, `tiu`, `tkp`].forEach(function (f) {
-        const sl = document.getElementById(`slider-${f}`);
-        const nm = document.getElementById(`input-${f}`);
-        if (sl) sl.value = String(appState[f]);
-        if (nm) nm.value = String(appState[f]);
-      });
-      applySkbScaleDom();
-    }
-
-    function updateCalculator() {
-      const twk = clampValue(appState.twk, 0, 150);
-      const tiu = clampValue(appState.tiu, 0, 175);
-      const tkp = clampValue(appState.tkp, 0, 225);
-      const skbScale = appState.skbScale === 100 ? 100 : 500;
-      const skb = clampValue(appState.skb, 0, skbScale);
-      const skdTotal = twk + tiu + tkp;
-
-      const skdWeighted = (skdTotal / 550) * 40;
-      const skbWeighted = (skb / skbScale) * 60;
-      const finalScore = skdWeighted + skbWeighted;
-
-      const pg = PASSING_GRADES[appState.jalur] || PASSING_GRADES.umum;
-      const passTwk = twk >= pg.twk;
-      const passTiu = tiu >= pg.tiu;
-      const passTkp = tkp >= pg.tkp;
-      const passTotal = skdTotal >= pg.total;
-      const overallPass = pg.perSubtest ? (passTwk && passTiu && passTkp) : (passTiu && passTotal);
-
-      const finalEl = document.getElementById(`out-final-score`);
-      const badgeEl = document.getElementById(`out-pg-badge`);
-      const summaryEl = document.getElementById(`out-pg-summary`);
-      const skdTotalEl = document.getElementById(`out-skd-total`);
-      const twkEl = document.getElementById(`out-status-twk`);
-      const tiuEl = document.getElementById(`out-status-tiu`);
-      const tkpEl = document.getElementById(`out-status-tkp`);
-      const skdWEl = document.getElementById(`out-skd-weighted`);
-      const skbWEl = document.getElementById(`out-skb-weighted`);
-
-      if (finalEl) finalEl.textContent = formatIdNumber(finalScore, 2);
-      if (skdTotalEl) skdTotalEl.textContent = `${skdTotal} / 550`;
-      if (skdWEl) skdWEl.textContent = `${formatIdNumber(skdWeighted, 2)} poin`;
-      if (skbWEl) skbWEl.textContent = `${formatIdNumber(skbWeighted, 2)} poin`;
-
-      if (badgeEl) {
-        badgeEl.className = overallPass ? `status-tag status-tag--positive` : `status-tag status-tag--error`;
-        badgeEl.textContent = overallPass ? `Memenuhi Passing Grade` : `Belum Memenuhi Passing Grade`;
+      if (formasi === `umum`) {
+        passTwk = twkSkor >= 65;
+        passTiu = tiuSkor >= 80;
+        passTkp = tkpSkor >= 166;
+        passTotal = passTwk && passTiu && passTkp;
+        minTotal = 311;
+      } else if (formasi === `cumlaude`) {
+        passTiu = tiuSkor >= 85;
+        passTotal = totalSkor >= 311 && passTiu;
+        minTotal = 311;
+      } else if (formasi === `disabilitas`) {
+        passTiu = tiuSkor >= 60;
+        passTotal = totalSkor >= 286 && passTiu;
+        minTotal = 286;
       }
 
-      if (summaryEl) {
-        if (overallPass) {
-          summaryEl.textContent = `Nilai SKD memenuhi ambang batas ${pg.label}. Kelulusan ke SKB tetap ditentukan oleh peringkat terbaik kuota formasi.`;
-        } else {
-          const failed = [];
-          if (pg.perSubtest && !passTwk) failed.push(`TWK (< ${pg.twk})`);
-          if (!passTiu) failed.push(`TIU (< ${pg.tiu})`);
-          if (pg.perSubtest && !passTkp) failed.push(`TKP (< ${pg.tkp})`);
-          if (!pg.perSubtest && !passTotal) failed.push(`Kumulatif SKD (< ${pg.total})`);
-          summaryEl.textContent = `Belum lolos ambang batas ${pg.label} pada: ${failed.join(`, `)}.`;
-        }
+      const overallBadge = document.getElementById(`sim-overall-badge`);
+      const totalOut = document.getElementById(`sim-total-score`);
+      const overallDesc = document.getElementById(`sim-overall-desc`);
+
+      if (totalOut) totalOut.textContent = `${totalSkor} / 550`;
+      if (overallBadge) {
+        overallBadge.className = `status-badge ${passTotal ? `is-pass` : `is-fail`}`;
+        overallBadge.textContent = passTotal ? `Memenuhi Ambang Batas` : `Belum Memenuhi`;
+      }
+      if (overallDesc) {
+        const diff = totalSkor - minTotal;
+        const diffText = diff >= 0 ? `+${diff} poin di atas total acuan (${minTotal})` : `${diff} poin dari total acuan (${minTotal})`;
+        overallDesc.textContent = passTotal
+          ? `Target skor memenuhi syarat formasi (${diffText}).`
+          : `Perbaiki skor subtes yang belum mencapai ambang batas (${diffText}).`;
       }
 
-      if (twkEl) {
-        if (pg.twk === 0) {
-          twkEl.className = ``;
-          twkEl.textContent = `${twk} (Tanpa batas khusus)`;
-        } else {
-          twkEl.className = passTwk ? `subtest-status-ok` : `subtest-status-fail`;
-          twkEl.textContent = `${twk} (${passTwk ? `Lulus` : `Kurang`} ≥ ${pg.twk})`;
-        }
+      const twkOut = document.getElementById(`sim-twk-out`);
+      const twkStatus = document.getElementById(`sim-twk-status`);
+      if (twkOut) twkOut.textContent = `${twkSkor} / 150`;
+      if (twkStatus) {
+        twkStatus.textContent = formasi === `umum`
+          ? (passTwk ? `Lolos (Ambang 65)` : `Kurang ${65 - twkSkor} poin (Min. 65)`)
+          : `Akumulatif ke total`;
       }
 
-      if (tiuEl) {
-        tiuEl.className = passTiu ? `subtest-status-ok` : `subtest-status-fail`;
-        tiuEl.textContent = `${tiu} (${passTiu ? `Lulus` : `Kurang`} ≥ ${pg.tiu})`;
+      const tiuOut = document.getElementById(`sim-tiu-out`);
+      const tiuStatus = document.getElementById(`sim-tiu-status`);
+      const minTiu = formasi === `cumlaude` ? 85 : (formasi === `disabilitas` ? 60 : 80);
+      if (tiuOut) tiuOut.textContent = `${tiuSkor} / 175`;
+      if (tiuStatus) {
+        tiuStatus.textContent = passTiu
+          ? `Lolos (Ambang ${minTiu})`
+          : `Kurang ${minTiu - tiuSkor} poin (Min. ${minTiu})`;
       }
 
-      if (tkpEl) {
-        if (pg.tkp === 0) {
-          tkpEl.className = ``;
-          tkpEl.textContent = `${tkp} (Tanpa batas khusus)`;
-        } else {
-          tkpEl.className = passTkp ? `subtest-status-ok` : `subtest-status-fail`;
-          tkpEl.textContent = `${tkp} (${passTkp ? `Lulus` : `Kurang`} ≥ ${pg.tkp})`;
-        }
+      const tkpOut = document.getElementById(`sim-tkp-out`);
+      const tkpStatus = document.getElementById(`sim-tkp-status`);
+      if (tkpOut) tkpOut.textContent = `${tkpSkor} / 225`;
+      if (tkpStatus) {
+        tkpStatus.textContent = formasi === `umum`
+          ? (passTkp ? `Lolos (Ambang 166)` : `Kurang ${166 - tkpSkor} poin (Min. 166)`)
+          : `Akumulatif ke total`;
       }
 
-      renderCalcSvg(skdWeighted, skbWeighted, finalScore, twk, tiu, tkp, pg);
+      const paceOut = document.getElementById(`sim-pace-out`);
+      const paceDetail = document.getElementById(`sim-pace-detail`);
+      const secPerQuestion = ((durasiMenit * 60) / 110).toFixed(1).replace(`.`, `,`);
+      const mTwk = Math.round((30 / 110) * durasiMenit);
+      const mTiu = Math.round((35 / 110) * durasiMenit);
+      const mTkp = durasiMenit - mTwk - mTiu;
+      if (paceOut) paceOut.textContent = `${secPerQuestion} dtk/soal`;
+      if (paceDetail) paceDetail.textContent = `${mTwk} mnt TWK • ${mTiu} mnt TIU • ${mTkp} mnt TKP`;
+
+      persistAppState();
     }
 
-    function renderCalcSvg(skdW, skbW, finalScore, twk, tiu, tkp, pg) {
-      const wrap = document.getElementById(`calc-svg-wrap`);
-      if (!wrap) return;
-
-      const W = 440;
-      const barMaxW = 280;
-      const startX = 115;
-
-      const skdWidth = (skdW / 100) * barMaxW;
-      const skbWidth = (skbW / 100) * barMaxW;
-
-      const twkPct = twk / 150;
-      const tiuPct = tiu / 175;
-      const tkpPct = tkp / 225;
-
-      const twkMarkX = startX + (pg.twk / 150) * barMaxW;
-      const tiuMarkX = startX + (pg.tiu / 175) * barMaxW;
-      const tkpMarkX = startX + (pg.tkp / 225) * barMaxW;
-
-      wrap.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 175" width="100%" role="img" aria-label="Grafik batang komposisi nilai akhir dan subtes SKD">
-          <!-- Stacked Final Score Bar -->
-          <text x="0" y="18" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Nilai Akhir</text>
-          <rect x="${startX}" y="6" width="${barMaxW}" height="18" fill="var(--surface-container)" />
-          <rect x="${startX}" y="6" width="${skdWidth.toFixed(1)}" height="18" fill="var(--data-1)" />
-          <rect x="${(startX + skdWidth).toFixed(1)}" y="6" width="${skbWidth.toFixed(1)}" height="18" fill="var(--data-3)" />
-          <text x="${startX + barMaxW + 8}" y="19" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" fill="var(--on-surface)">${formatIdNumber(finalScore, 1)}%</text>
-
-          <!-- Legend inline labels -->
-          <rect x="${startX}" y="31" width="10" height="10" fill="var(--data-1)" />
-          <text x="${startX + 15}" y="40" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">SKD 40% (${formatIdNumber(skdW, 1)})</text>
-          <rect x="${startX + 120}" y="31" width="10" height="10" fill="var(--data-3)" />
-          <text x="${startX + 135}" y="40" font-family="Public Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">SKB 60% (${formatIdNumber(skbW, 1)})</text>
-
-          <line x1="0" y1="54" x2="${W}" y2="54" stroke="var(--outline-variant)" stroke-width="1" />
-
-          <!-- TWK Bar -->
-          <text x="0" y="80" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TWK (Maks 150)</text>
-          <rect x="${startX}" y="68" width="${barMaxW}" height="16" fill="var(--surface-container)" />
-          <rect x="${startX}" y="68" width="${(twkPct * barMaxW).toFixed(1)}" height="16" fill="${twk >= pg.twk ? `var(--data-1)` : `var(--error)`}" />
-          ${pg.twk > 0 ? `<line x1="${twkMarkX.toFixed(1)}" y1="64" x2="${twkMarkX.toFixed(1)}" y2="88" stroke="var(--on-surface)" stroke-width="2" />` : ``}
-          <text x="${startX + barMaxW + 8}" y="80" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${twk}</text>
-
-          <!-- TIU Bar -->
-          <text x="0" y="114" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TIU (Maks 175)</text>
-          <rect x="${startX}" y="102" width="${barMaxW}" height="16" fill="var(--surface-container)" />
-          <rect x="${startX}" y="102" width="${(tiuPct * barMaxW).toFixed(1)}" height="16" fill="${tiu >= pg.tiu ? `var(--data-1)` : `var(--error)`}" />
-          ${pg.tiu > 0 ? `<line x1="${tiuMarkX.toFixed(1)}" y1="98" x2="${tiuMarkX.toFixed(1)}" y2="122" stroke="var(--on-surface)" stroke-width="2" />` : ``}
-          <text x="${startX + barMaxW + 8}" y="114" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${tiu}</text>
-
-          <!-- TKP Bar -->
-          <text x="0" y="148" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TKP (Maks 225)</text>
-          <rect x="${startX}" y="136" width="${barMaxW}" height="16" fill="var(--surface-container)" />
-          <rect x="${startX}" y="136" width="${(tkpPct * barMaxW).toFixed(1)}" height="16" fill="${tkp >= pg.tkp ? `var(--data-1)` : `var(--error)`}" />
-          ${pg.tkp > 0 ? `<line x1="${tkpMarkX.toFixed(1)}" y1="132" x2="${tkpMarkX.toFixed(1)}" y2="156" stroke="var(--on-surface)" stroke-width="2" />` : ``}
-          <text x="${startX + barMaxW + 8}" y="148" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${tkp}</text>
-
-          <text x="${startX}" y="170" font-family="Public Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Garis vertikal hitam = batas minimal (passing grade) jalur terpilih</text>
-        </svg>
-      `;
-    }
-
+    /* Checklist Persistence */
     function renderChecklist() {
-      const listEl = document.getElementById(`checklist-items`);
-      if (!listEl) return;
-      listEl.innerHTML = CHECKLIST_DATA.map(function (item) {
-        const checked = appState.checkedIds.includes(item.id) ? `checked` : ``;
-        return `
-          <li class="checklist-row">
-            <input type="checkbox" id="${item.id}" ${checked} onchange="toggleChecklistItem('${item.id}', this.checked)">
-            <label for="${item.id}">
-              <span class="checklist-row__title">${item.title}</span>
-              <span class="checklist-row__detail">${item.detail}</span>
-            </label>
-          </li>
-        `;
+      const container = document.getElementById(`checklist-columns`);
+      if (!container) return;
+
+      const groups = [
+        { label: `TWK (5 Materi)`, items: KISI_DATA.filter(function(i) { return i.test === `TWK`; }) },
+        { label: `TIU (10 Materi)`, items: KISI_DATA.filter(function(i) { return i.test === `TIU`; }) },
+        { label: `TKP (6 Materi)`, items: KISI_DATA.filter(function(i) { return i.test === `TKP`; }) }
+      ];
+
+      container.innerHTML = groups.map(function(grp) {
+        const listHtml = grp.items.map(function(item) {
+          const isDone = Boolean(checkedTopics[item.id]);
+          return `<label class="check-item ${isDone ? `is-done` : ``}">
+            <input type="checkbox" ${isDone ? `checked` : ``} onchange="toggleTopicChecklist('${item.id}', this.checked)">
+            <span>${item.title}${item.updated ? ` (2026)` : ``}</span>
+          </label>`;
+        }).join(``);
+        return `<div>
+          <h4 class="check-group-title">${grp.label}</h4>
+          <div class="check-list">${listHtml}</div>
+        </div>`;
       }).join(``);
-      updateChecklistProgress();
+
+      updateChecklistSummary();
     }
 
-    function toggleChecklistItem(id, isChecked) {
-      const idx = appState.checkedIds.indexOf(id);
-      if (isChecked && idx === -1) {
-        appState.checkedIds.push(id);
-      } else if (!isChecked && idx !== -1) {
-        appState.checkedIds.splice(idx, 1);
+    function toggleTopicChecklist(id, isChecked) {
+      checkedTopics[id] = Boolean(isChecked);
+      renderChecklist();
+      persistAppState();
+    }
+
+    function updateChecklistSummary() {
+      const total = KISI_DATA.length;
+      const done = KISI_DATA.filter(function(i) { return Boolean(checkedTopics[i.id]); }).length;
+      const pct = Math.round((done / total) * 100);
+
+      const counterEl = document.getElementById(`checklist-counter`);
+      const fillEl = document.getElementById(`checklist-progress-fill`);
+      const statusEl = document.getElementById(`checklist-status-text`);
+
+      if (counterEl) counterEl.textContent = `${done} / ${total} (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (statusEl) {
+        if (done === 0) {
+          statusEl.textContent = `Belum ada materi yang ditandai. Centang materi yang sudah Anda kuasai di bawah ini.`;
+        } else if (done === total) {
+          statusEl.textContent = `Seluruh 21 materi resmi SKD 2026 telah ditandai siap. Lanjutkan latihan soal berwaktu pada twk.html, tiu.html, dan tkp.html.`;
+        } else {
+          statusEl.textContent = `${done} dari ${total} materi sudah ditandai siap (${pct}%). Teruskan ke materi berikutnya.`;
+        }
       }
-      updateChecklistProgress();
-      persistState();
     }
 
-    function updateChecklistProgress() {
-      const progEl = document.getElementById(`checklist-progress-text`);
-      if (progEl) {
-        progEl.textContent = `${appState.checkedIds.length} dari ${CHECKLIST_DATA.length} persyaratan siap`;
-      }
-    }
-
-    function resetChecklist(btn) {
+    function handleResetChecklist(btn) {
       if (!btn) return;
       if (btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`;
         btn.textContent = `Klik lagi untuk reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Checklist`;
+          }
+        }, 3500);
         return;
       }
       btn.dataset.armed = `false`;
-      btn.textContent = `Reset Daftar`;
-      appState.checkedIds = [];
+      btn.textContent = `Reset Checklist`;
+      checkedTopics = {};
       renderChecklist();
-      persistState();
+      persistAppState();
     }
 
-    async function persistState() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          await window.notebookAppApi.setAppState(appState);
-        }
-      } catch (e) {
-        // Safe fallback when hosted statically on GitHub Pages
-      }
-    }
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      const formasiEl = document.getElementById(`sim-formasi`);
+      const durasiEl = document.getElementById(`sim-durasi`);
+      const numTwkEl = document.getElementById(`num-twk`);
+      const numTiuEl = document.getElementById(`num-tiu`);
+      const numTkpEl = document.getElementById(`num-tkp`);
 
-    async function initApp() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (saved.jalur && PASSING_GRADES[saved.jalur]) appState.jalur = saved.jalur;
-            if (typeof saved.twk === `number`) appState.twk = saved.twk;
-            if (typeof saved.tiu === `number`) appState.tiu = saved.tiu;
-            if (typeof saved.tkp === `number`) appState.tkp = saved.tkp;
-            if (saved.skbScale === 100 || saved.skbScale === 500) appState.skbScale = saved.skbScale;
-            if (typeof saved.skb === `number`) appState.skb = saved.skb;
-            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+        await window.notebookAppApi.setAppState({
+          checkedTopics: checkedTopics,
+          activeFormasi: activeFormasi,
+          sim: {
+            formasi: formasiEl ? formasiEl.value : `umum`,
+            durasi: durasiEl ? durasiEl.value : `100`,
+            twk: numTwkEl ? numTwkEl.value : `20`,
+            tiu: numTiuEl ? numTiuEl.value : `24`,
+            tkp: numTkpEl ? numTkpEl.value : `185`
           }
-        }
-      } catch (e) {
-        // Ignore storage load errors
-      }
-
-      syncDomFromState();
-      updateCalculator();
-      renderChecklist();
-
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-          window.notebookAppApi.notifyAppReady();
-        }
-      } catch (e) {
-        // No-op on static host
+        });
+      } catch (err) {
+        // Ignore persistence failures outside sandbox host
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initApp);
+    async function restoreAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved) return;
+        if (saved.checkedTopics && typeof saved.checkedTopics === `object`) {
+          checkedTopics = saved.checkedTopics;
+        }
+        if (saved.activeFormasi && FORMASI_DATA[saved.activeFormasi]) {
+          activeFormasi = saved.activeFormasi;
+          document.querySelectorAll(`[data-formasi]`).forEach(function(btn) {
+            btn.classList.toggle(`is-active`, btn.dataset.formasi === activeFormasi);
+          });
+        }
+        if (saved.sim) {
+          const formasiEl = document.getElementById(`sim-formasi`);
+          const durasiEl = document.getElementById(`sim-durasi`);
+          const sTwk = document.getElementById(`slider-twk`);
+          const nTwk = document.getElementById(`num-twk`);
+          const sTiu = document.getElementById(`slider-tiu`);
+          const nTiu = document.getElementById(`num-tiu`);
+          const sTkp = document.getElementById(`slider-tkp`);
+          const nTkp = document.getElementById(`num-tkp`);
+
+          if (formasiEl && saved.sim.formasi) formasiEl.value = saved.sim.formasi;
+          if (durasiEl && saved.sim.durasi) durasiEl.value = saved.sim.durasi;
+          if (sTwk && saved.sim.twk !== undefined) sTwk.value = saved.sim.twk;
+          if (nTwk && saved.sim.twk !== undefined) nTwk.value = saved.sim.twk;
+          if (sTiu && saved.sim.tiu !== undefined) sTiu.value = saved.sim.tiu;
+          if (nTiu && saved.sim.tiu !== undefined) nTiu.value = saved.sim.tiu;
+          if (sTkp && saved.sim.tkp !== undefined) sTkp.value = saved.sim.tkp;
+          if (nTkp && saved.sim.tkp !== undefined) nTkp.value = saved.sim.tkp;
+        }
+      } catch (err) {
+        // Ignore restore failures
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      await restoreAppState();
+      renderFormasiSection();
+      renderKisiGrid();
+      renderChecklist();
+      updateSimulator();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
   </script>
 </body>
 </html>
