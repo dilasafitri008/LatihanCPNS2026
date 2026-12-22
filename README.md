@@ -2,40 +2,6 @@
 
 Situs statis untuk GitHub Pages. Paket A–F masing-masing berisi **110 soal** dalam urutan **30 TWK, 35 TIU, dan 45 TKP**. Satu file paket dipakai untuk empat mode. Paket yang sama pada mode TWK, TIU, atau TKP mengambil bagian yang bersesuaian dari SKD Lengkap.
 
-Contoh satu soal TWK di dalam `questions`:
-
-```json
-{
-  "id": 1,
-  "section": "twk",
-  "topic": "Integritas",
-  "question": "Petugas menemukan satu angka laporan berbeda dari bukti transaksi. Apa langkah awal yang tepat?",
-  "options": [
-    "Memeriksa bukti dan mencatat dasar koreksi.",
-    "Menyesuaikan angka agar target tercapai.",
-    "Menghapus baris yang berbeda.",
-    "Menunggu sampai laporan selesai dibagikan.",
-    "Menyalin angka dari laporan lama."
-  ],
-  "answer": 0,
-  "explanation": "Pemeriksaan bukti memastikan koreksi dapat ditelusuri dan dipertanggungjawabkan.",
-  "tip": "Bandingkan data dengan bukti sebelum mengubah laporan."
-}
-```
-
-Contoh urutan bobot TKP `"scores": [2, 5, 4, 1, 3]` dengan `"answer": 1`. Jika memperbaiki soal, kunci, atau bobot paket yang sudah terbit, naikkan `revision` paket itu supaya sesi lama dan kunci baru tidak tercampur.
-
-## Jalankan dan periksa di komputer
-
-Buka PowerShell di folder situs, lalu jalankan:
-
-```powershell
-python scripts/cek-paket.py
-python -m http.server 8080 --bind 127.0.0.1
-```
-
-Buka [http://127.0.0.1:8080](http://127.0.0.1:8080). Tekan **Ctrl+C** di PowerShell untuk menghentikan server. Perintah pertama memeriksa komposisi, urutan nomor, opsi, kunci, bobot TKP, pembahasan, dan keberadaan gambar. Ketika menjalankan dari komputer, buka situs melalui alamat server agar data JSON dapat dimuat browser.
-
 ## Struktur folder
 
 | Lokasi | Isi |
