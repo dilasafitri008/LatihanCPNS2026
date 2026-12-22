@@ -2,25 +2,6 @@
 
 Situs statis untuk GitHub Pages. Paket A–F masing-masing berisi **110 soal** dalam urutan **30 TWK, 35 TIU, dan 45 TKP**. Satu file paket dipakai untuk empat mode. Paket yang sama pada mode TWK, TIU, atau TKP mengambil bagian yang bersesuaian dari SKD Lengkap.
 
-## Terbitkan ulang di GitHub Pages
-
-1. Ekstrak ZIP. Buka folder yang langsung berisi `index.html` dan folder `assets` serta `data`.
-2. Siapkan salinan versi lama jika ingin menyimpannya. Di [repositori LatihanCPNS2026](https://github.com/dilasafitri008/LatihanCPNS2026), ganti file situs lama dengan **isi** folder baru. Letakkan `index.html` di tingkat teratas cabang `main`. Sertakan `.nojekyll` bila menggunakan Git atau GitHub Desktop. Hapus file situs lama yang sudah tidak diperlukan dalam commit penggantian yang sama. Pertahankan pengaturan yang masih digunakan repositori.
-3. Di **Settings → Pages**, pilih **Deploy from a branch → main → /(root)** jika sumber terbit sebelumnya berbeda. Simpan pengaturan dan tunggu proses Pages selesai di tab **Actions**.
-4. Buka [LatihanCPNS2026](https://dilasafitri008.github.io/LatihanCPNS2026/). Dari **Simulasi**, pilih satu paket. Cek halaman persiapan, klik **Mulai simulasi**, jawab satu soal, lalu akhiri untuk memeriksa pembahasan.
-
-Dengan GitHub Desktop, buat perubahan di folder repositori yang sudah di-*clone*, tinjau daftar **Changes**, lalu **Commit to main** dan **Push origin**. Melalui web GitHub, unggah isi folder di **Add file → Upload files**, termasuk subfoldernya. Jika previu masih memuat versi sebelumnya, muat ulang setelah proses Pages berhasil.
-
-[Dokumentasi pengaturan sumber GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-## Tambah Paket G atau paket berikutnya
-
-1. Di `data/paket/`, salin **paket-f.json** menjadi **paket-g.json**. Ubah `"id": "F"` menjadi `"id": "G"` dan set `revision` menjadi `1` untuk paket baru.
-2. Ganti seluruh soal di `questions`. Isi nomor 1–30 dengan `section: "twk"`, 31–65 dengan `"tiu"`, dan 66–110 dengan `"tkp"`. Pertahankan penomoran urut.
-3. Tiap soal memiliki lima `options` berurutan A–E dan satu `explanation`. Indeks `answer` dimulai dari 0, sehingga A=0, B=1, C=2, D=3, E=4. Khusus TKP, isi juga `scores` berisi bobot A–E, masing-masing 1 sampai 5. Indeks `answer` menunjuk bobot 5. `topic` dan `tip` opsional.
-4. Jika soal memakai gambar, simpan gambar di `assets/soal/g/`, lalu isi `figure`, misalnya `"assets/soal/g/figural-57.webp"`. Gunakan nama huruf kecil dan tanda hubung.
-5. Tambahkan `{"id": "G"}` di bagian akhir `data/paket.json`. Sisipkan koma setelah entri sebelumnya. Unggah file paket, katalog yang diperbarui, dan gambar baru. Paket G muncul di SKD Lengkap, TWK, TIU, dan TKP. `index.html` cukup dipakai seperti biasa.
-
 Contoh satu soal TWK di dalam `questions`:
 
 ```json
